@@ -1,0 +1,15 @@
+PySide6-Essentials==6.8.3
+shiboken6==6.8.3
+psutil==7.0.0
+tzdata==2025.2
+PyAudioWPatch==0.2.12.7; sys_platform == "win32"
+winrt-runtime==3.2.1; sys_platform == "win32"
+winrt-Windows.Media.Control==3.2.1; sys_platform == "win32"
+winrt-Windows.Foundation==3.2.1; sys_platform == "win32"
+winrt-Windows.Storage.Streams==3.2.1; sys_platform == "win32"
+winrt-Windows.Media==3.2.1; sys_platform == "win32"
+typing_extensions==4.16.0; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==3.2.1; sys_platform == "win32"
+winrt-Windows.System==3.2.1; sys_platform == "win32"
+winrt-Windows.Graphics==3.2.1; sys_platform == "win32"
+winrt-Windows.ApplicationModel==3.2.1; sys_platform == "win32"

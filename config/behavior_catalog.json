@@ -1,0 +1,951 @@
+{
+  "schema_version": "1.0.0",
+  "document_type": "desktop_pet_behavior_catalog",
+  "status": "implementation_specification_not_runtime_certification",
+  "language": "zh-CN",
+  "default_character": "penguin",
+  "character_ids": [
+    "penguin",
+    "otter",
+    "dragon",
+    "lumi"
+  ],
+  "units": {
+    "duration": "milliseconds",
+    "temperature": "celsius",
+    "wind": "meters_per_second",
+    "anchors": "normalized_0_to_1"
+  },
+  "asset_contract": {
+    "canvas_px": {
+      "width": 768,
+      "height": 768
+    },
+    "format": "RGBA PNG with real alpha",
+    "pose_names": [
+      "idle",
+      "blink",
+      "walk",
+      "drag",
+      "sleep",
+      "read"
+    ],
+    "pose_path_template": "assets/characters/{character_id}/poses/{pose}.png",
+    "walk_frame_path_template": "assets/characters/{character_id}/walk/{frame:02d}.png",
+    "walk_candidate_frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "walk_candidate_loop_verified": false,
+    "target_ground_anchor": {
+      "x": 0.5,
+      "y": 0.9,
+      "status": "production_target_not_measured_per_image"
+    },
+    "required_per_pose_metadata": [
+      "alpha_bounds",
+      "facing",
+      "ground",
+      "ground_reference",
+      "body_center",
+      "head",
+      "hand_left",
+      "hand_right",
+      "prop_grip",
+      "prop_origin"
+    ],
+    "missing_anchor_representation": null,
+    "must_measure_anchors_before_runtime_use": true,
+    "source_pose_images_are_complete_animations": false,
+    "source_pose_field_meaning": "art_reference_not_blind_runtime_image_switch; local_overlays_retain_current_base_pose_and_anchors",
+    "no_substitution_with": [
+      "emoji",
+      "unrelated_stock_characters",
+      "simplified_SVG_redraw",
+      "unrelated_web_images"
+    ]
+  },
+  "state_priorities": {
+    "drag": 100,
+    "drop": 95,
+    "wake": 85,
+    "pet": 80,
+    "welcome": 80,
+    "manual_easter_egg": 80,
+    "read": 70,
+    "sleep": 60,
+    "weather": 50,
+    "easter_egg": 40,
+    "walk": 20,
+    "stretch": 20,
+    "yawn": 20,
+    "idle": 0
+  },
+  "modes": {
+    "normal": {
+      "base_state": "idle",
+      "automatic_walk": true,
+      "automatic_weather_reactions": true,
+      "automatic_easter_eggs": true,
+      "micro_motion": true
+    },
+    "quiet": {
+      "base_state": "idle",
+      "automatic_walk": false,
+      "automatic_weather_reactions": false,
+      "automatic_easter_eggs": false,
+      "micro_motion": true
+    },
+    "focus": {
+      "base_state": "read",
+      "automatic_walk": false,
+      "automatic_weather_reactions": false,
+      "automatic_easter_eggs": false,
+      "micro_motion": true
+    },
+    "paused": {
+      "base_state": "last_stable_pose",
+      "automatic_walk": false,
+      "automatic_weather_reactions": false,
+      "automatic_easter_eggs": false,
+      "micro_motion": false,
+      "background_tools_continue": true,
+      "system_notifications": "independent_notification_and_do_not_disturb_policy"
+    },
+    "hidden": {
+      "base_state": null,
+      "automatic_walk": false,
+      "automatic_weather_reactions": false,
+      "automatic_easter_eggs": false,
+      "micro_motion": false,
+      "background_tools_continue": true,
+      "system_notifications": "independent_notification_and_do_not_disturb_policy"
+    }
+  },
+  "state_machine_rules": {
+    "base_channel_concurrency": 1,
+    "priority_comparison": "within_same_channel",
+    "drag_interrupts_immediately": true,
+    "drag_never_waits_for_animation_end": true,
+    "cancel_interrupted_automatic_action": true,
+    "resume_interrupted_easter_egg": false,
+    "restore_after_drop_or_one_shot": [
+      "respect_hidden_or_paused",
+      "read_if_focus",
+      "sleep_if_user_rest_or_current_auto_sleep_eligible",
+      "idle"
+    ],
+    "same_priority_user_event": "latest_valid_intent_wins",
+    "same_priority_automatic_event": "keep_current_action",
+    "manual_easter_egg_priority": 80,
+    "manual_preview_does_not_pause_focus_timer": true,
+    "character_switch_during_drag": "defer_until_release",
+    "control_events_outside_animation_priority": [
+      "quit",
+      "hide",
+      "pause",
+      "display_configuration_changed"
+    ]
+  },
+  "scheduler": {
+    "random_source": "seedable",
+    "sample_next_interval": "after_action_completion_not_each_frame",
+    "max_pending_automatic_events": 1,
+    "pending_event_ttl_ms": 10000,
+    "minimum_gap_between_automatic_base_actions_ms": 20000,
+    "no_resume_catch_up": true,
+    "suppress_automatic_actions_while": [
+      "drag",
+      "drop",
+      "menu_open",
+      "panel_interaction",
+      "hidden",
+      "paused",
+      "screen_locked",
+      "fullscreen_hidden"
+    ],
+    "micro_motion_exempt_from_base_action_gap": [
+      "breath",
+      "blink",
+      "look"
+    ],
+    "weather_event_deduplication": "provider_observation_timestamp_plus_normalized_transition",
+    "no_hidden_animation_event_backlog": true,
+    "welcome_max_per_local_date": 1,
+    "welcome_date_timezone": "user_configured_routine_timezone",
+    "welcome_persisted_state_key": "last_greet_date",
+    "welcome_date_format": "YYYY-MM-DD",
+    "welcome_eligibility": "first_visible_start_when_current_routine_local_date_differs_from_persisted_last_greet_date",
+    "welcome_persist_when": "first_visible_greeting_begins",
+    "welcome_repeat_after_same_day_process_restart": false,
+    "welcome_repeat_after_same_day_character_switch_or_visibility_restore": false
+  },
+  "time_contract": {
+    "animation_clock": "monotonic",
+    "in_process_cooldown_clock": "monotonic",
+    "focus_timer_clock": "monotonic_elapsed_with_explicit_resume_policy",
+    "persisted_timestamps": "UTC_ISO8601",
+    "clock_rollback_policy": "clamp_unreasonable_future_cooldowns_do_not_permanently_lock",
+    "pet_routine_timezone": "device_timezone_or_user_override",
+    "weather_day_night_timezone": "selected_weather_city",
+    "quiet_night_local": {
+      "start": "22:00",
+      "end": "07:00",
+      "enabled": true,
+      "user_editable": true
+    },
+    "night_mode_interrupts_focus": false,
+    "auto_sleep_idle_threshold_ms": 600000,
+    "auto_sleep_requires": [
+      "mode_normal_or_quiet",
+      "no_active_pointer_interaction",
+      "no_focus_timer_active"
+    ],
+    "auto_sleep_idle_threshold_user_editable": true,
+    "auto_sleep_setting_independent_from_weather_and_egg_cooldowns": true
+  },
+  "weather_contract": {
+    "categories": [
+      "clear",
+      "cloudy",
+      "rain",
+      "snow",
+      "windy",
+      "fog",
+      "thunderstorm",
+      "unknown"
+    ],
+    "source_fields": [
+      "city",
+      "observation_time",
+      "available",
+      "is_current",
+      "category",
+      "temperature_c",
+      "wind_m_s",
+      "city_is_day"
+    ],
+    "primary_visual_precedence": [
+      "thunderstorm",
+      "snow",
+      "rain",
+      "windy",
+      "temperature",
+      "clear_or_cloudy_or_fog"
+    ],
+    "cold_band": {
+      "enter_at_or_below_c": 5,
+      "exit_at_or_above_c": 7
+    },
+    "hot_band": {
+      "enter_at_or_above_c": 28,
+      "exit_at_or_below_c": 26
+    },
+    "wind_band": {
+      "enter_at_or_above_m_s": 5.5,
+      "exit_at_or_below_m_s": 4.5
+    },
+    "threshold_purpose": "character_animation_only_not_health_or_weather_warning_levels",
+    "minimum_reaction_cooldown_ms": 600000,
+    "unknown_or_stale_natural_easter_egg_policy": "do_not_trigger_weather_dependent_eggs",
+    "cached_weather_label_required": true,
+    "season_source": "selected_city_hemisphere_and_month_or_user_override",
+    "thunderstorm_effects": {
+      "screen_flash": false,
+      "rapid_strobe": false,
+      "loud_surprise_sound": false
+    },
+    "aurora_is_real_forecast": false
+  },
+  "interaction_contract": {
+    "drag_threshold": "platform_or_application_logical_pixel_threshold",
+    "cancel_pending_click_when_drag_starts": true,
+    "drag_grip_offset_tracks_pointer": true,
+    "cancel_drag_on_capture_loss": true,
+    "movement_bounds": "user_allowed_region_intersect_display_work_area",
+    "turning_off_walk_preserves_micro_motion": true,
+    "default_audio_enabled": false,
+    "default_audio_scope": "pet_decorative_audio_only_not_background_system_notifications",
+    "do_not_move_desktop_files_or_other_windows": true,
+    "automatic_small_range_walk_default_enabled": true,
+    "automatic_taskbar_activity_default": "low_frequency",
+    "suppress_walk_in_modes": [
+      "quiet",
+      "focus",
+      "paused",
+      "hidden"
+    ],
+    "suppress_walk_during_do_not_disturb": true
+  },
+  "rendering": {
+    "active_target_fps": 30,
+    "acceptable_active_design_range_fps": [
+      24,
+      30
+    ],
+    "performance_measured": false,
+    "hidden_or_paused_animation_fps": 0,
+    "runtime_sampling": "elapsed_time_not_frame_counter",
+    "reduced_motion": {
+      "disable": [
+        "automatic_walk",
+        "jumping",
+        "large_elastic_drag_effects",
+        "dense_particles"
+      ],
+      "preserve": [
+        "low_amplitude_breath",
+        "gentle_transition"
+      ],
+      "manual_eggs_use_simplified_variant": true
+    },
+    "character_switch_transition_ms": [
+      200,
+      400
+    ],
+    "costume_slots": [
+      "head",
+      "neck",
+      "handheld",
+      "back",
+      "weather_effect"
+    ],
+    "one_item_per_slot": true,
+    "keep_ui_text_outside_mirrored_character": true,
+    "baked_accessory_replacement": {
+      "affected_default_characters": [
+        "penguin",
+        "lumi"
+      ],
+      "before_new_scarf": [
+        "remove_or_split_baked_original_scarf",
+        "repair_occluded_body_or_fur",
+        "align_replacement_to_neck_anchor"
+      ],
+      "alternative": "verified_scarf_free_base",
+      "stack_second_scarf_on_original": false,
+      "keep_old_scarf_knot_after_hiding_only_tails": false,
+      "recheck": [
+        "neck_silhouette",
+        "shadow",
+        "grip_points",
+        "mirrored_facing"
+      ]
+    }
+  },
+  "behaviors": [
+    {
+      "id": "welcome",
+      "channel": "base",
+      "priority": 80,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 1200,
+        "max": 2400
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "app_visible_start"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "朝用户轻轻抬手/翅或点头；需要局部运动",
+        "按用户配置作息时区的本地日期每天首次可见启动一次，持久化 last_greet_date",
+        "同一本地日期退出重启、切换角色和隐藏恢复不重复；不能以每进程首次替代每天首次"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "idle",
+      "channel": "base",
+      "priority": 0,
+      "source_pose": "idle",
+      "duration_ms": null,
+      "repeat_while_active": true,
+      "trigger_events": [
+        "fallback"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "保持落地锚点稳定",
+        "与呼吸、眨眼、视线等兼容局部层合成"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "breath",
+      "channel": "local_body",
+      "priority": 10,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 3400,
+        "max": 5600
+      },
+      "repeat_while_active": true,
+      "trigger_events": [
+        "compatible_base_entered"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [
+        "idle",
+        "read",
+        "sleep",
+        "pet"
+      ],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "胸腹局部缩放约 1–2.5%，肩头轻微协同",
+        "保持脚底/身体接触点稳定；整图升降不能充当实现"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "blink",
+      "channel": "face",
+      "priority": 20,
+      "source_pose": "blink",
+      "duration_ms": {
+        "min": 110,
+        "max": 220
+      },
+      "repeat_while_active": false,
+      "trigger_events": [],
+      "candidate_interval_ms": {
+        "min": 3000,
+        "max": 7000
+      },
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [
+        "idle",
+        "read",
+        "walk"
+      ],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "从 blink 姿势提取/修整眼部，不直接切换整个不同构图",
+        "大多数单眨；双眨概率 0.12，第二次延迟 130–220 毫秒",
+        "睡眠闭眼期间不再叠加眨眼"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "look",
+      "channel": "gaze",
+      "priority": 15,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 200,
+        "max": 400
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "pointer_nearby_changed"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet"
+      ],
+      "compatible_base_states": [
+        "idle"
+      ],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "靠近停留后小幅追踪头/瞳孔，限制转动角度",
+        "离开后自然回正，不能追着指针移动窗口"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "walk",
+      "channel": "base",
+      "priority": 20,
+      "source_pose": "walk",
+      "duration_ms": {
+        "min": 3000,
+        "max": 8000
+      },
+      "repeat_while_active": false,
+      "trigger_events": [],
+      "candidate_interval_ms": {
+        "min": 45000,
+        "max": 120000
+      },
+      "allowed_modes": [
+        "normal"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 20000,
+      "implementation_required": [
+        "使用 walk/00.png..07.png 候选序列，逐帧锚点对齐并检查循环",
+        "必须看得到交替脚步/承重，不能仅平移整张图",
+        "根据真实步长调整位移速度，脚接地期间不滑步"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "stretch",
+      "channel": "base",
+      "priority": 20,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 1500,
+        "max": 3000
+      },
+      "repeat_while_active": false,
+      "trigger_events": [],
+      "candidate_interval_ms": {
+        "min": 90000,
+        "max": 240000
+      },
+      "allowed_modes": [
+        "normal"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 20000,
+      "implementation_required": [
+        "补齐头、手/翅、背的先后运动",
+        "各角色支点连续，动作结束回到原落地点"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "yawn",
+      "channel": "base",
+      "priority": 20,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 1300,
+        "max": 2600
+      },
+      "repeat_while_active": false,
+      "trigger_events": [],
+      "candidate_interval_ms": {
+        "min": 120000,
+        "max": 300000
+      },
+      "allowed_modes": [
+        "normal"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 20000,
+      "implementation_required": [
+        "眼睛、口部与身体先后配合",
+        "小龙可用少量暖烟，无闪光、无突然大音效"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "pet",
+      "channel": "base",
+      "priority": 80,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 800,
+        "max": 1800
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "pet_click"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 300,
+      "implementation_required": [
+        "根据触点轻抬头/微眯眼，手脚与轮廓不跳变",
+        "单击与拖动阈值分开，拖动不应累计为抚摸"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "drag",
+      "channel": "base",
+      "priority": 100,
+      "source_pose": "drag",
+      "duration_ms": null,
+      "repeat_while_active": true,
+      "trigger_events": [
+        "drag_started"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "鼠标捕获与抓取偏移始终稳定",
+        "四肢、尾巴、围巾/翼膜小幅滞后；运动只影响内部图层",
+        "失去捕获时必须退出本状态"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "drop",
+      "channel": "base",
+      "priority": 95,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 250,
+        "max": 550
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "drag_released",
+        "drag_cancelled"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "将落地点约束到有效活动区域",
+        "局部压缩缓冲后恢复当前模式，不从中间恢复被取消彩蛋"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "sleep",
+      "channel": "base",
+      "priority": 60,
+      "source_pose": "sleep",
+      "duration_ms": null,
+      "repeat_while_active": true,
+      "trigger_events": [
+        "user_rest_requested",
+        "auto_sleep_eligible"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "入睡过渡需要 800–1800 毫秒，中间姿势要连续",
+        "慢呼吸和极少耳尾动作；眼睛保持闭合",
+        "天气更新不自动叫醒",
+        "无操作睡眠默认 600 秒，设置可调；与彩蛋/天气间隔独立"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "wake",
+      "channel": "base",
+      "priority": 85,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 800,
+        "max": 1800
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "user_activity_resumed",
+        "sleep_interaction",
+        "rest_cancelled"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "先睁眼后抬头/伸展，保留落地点",
+        "用户拖动可以立即抢占"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "read",
+      "channel": "base",
+      "priority": 70,
+      "source_pose": "read",
+      "duration_ms": null,
+      "repeat_while_active": true,
+      "trigger_events": [
+        "focus_started",
+        "restore_focus"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "focus"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "专注时作为持续基础姿势，保留呼吸眨眼",
+        "手持书和眼睛有局部运动，15–40 秒候选一次翻页",
+        "杯子/书/雨伞按槽位协调，不在同一只手上叠满道具"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "weather",
+      "channel": "base",
+      "priority": 50,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 2000,
+        "max": 4500
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "weather_category_changed",
+        "weather_temperature_band_changed",
+        "weather_wind_band_changed"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 600000,
+      "implementation_required": [
+        "角色执行短天气反应，使用统一归一化真实天气",
+        "只在空闲机会播放；缓存/无数据不能伪装实时观测",
+        "雷雨不使用闪屏或高亮脉冲"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "weather_transition",
+      "channel": "accessory",
+      "priority": 30,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 300,
+        "max": 700
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "weather_visual_changed"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [
+        "idle",
+        "read",
+        "sleep"
+      ],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "仅让天气配饰取放/淡入淡出，不硬切身体",
+        "睡眠可静默更新配饰，拖动时延迟到松手后"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "music",
+      "channel": "music_local",
+      "priority": 5,
+      "source_pose": "idle",
+      "duration_ms": null,
+      "repeat_while_active": true,
+      "trigger_events": [
+        "music_opt_in_changed",
+        "playback_state_changed"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal"
+      ],
+      "compatible_base_states": [
+        "idle"
+      ],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "仅在用户开启音乐联动且得到播放状态时使用局部轻摆",
+        "没有可靠节拍数据时不得宣称精准跟拍",
+        "演示律动要标注演示，不冒充系统正在播放音乐"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "costume_transition",
+      "channel": "accessory",
+      "priority": 40,
+      "source_pose": "idle",
+      "duration_ms": {
+        "min": 300,
+        "max": 700
+      },
+      "repeat_while_active": false,
+      "trigger_events": [
+        "costume_selected"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [
+        "idle",
+        "read",
+        "sleep"
+      ],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "使用头/颈/手持/背部槽位和逐图锚点",
+        "文字不镜像，围巾结/杯把/书脊处理朝向差异",
+        "拖动中延迟替换；换装不重置功能状态",
+        "新围巾入场前先拆除/遮罩修复原图烘焙围巾或使用核准的无围巾基底，不能叠第二条围巾"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "easter_egg",
+      "channel": "base",
+      "priority": 40,
+      "source_pose": "idle",
+      "duration_ms": null,
+      "repeat_while_active": false,
+      "trigger_events": [
+        "easter_egg_eligible",
+        "manual_easter_egg_preview",
+        "developer_easter_egg_preview"
+      ],
+      "candidate_interval_ms": null,
+      "allowed_modes": [
+        "normal",
+        "quiet",
+        "focus"
+      ],
+      "compatible_base_states": [],
+      "cooldown_ms": 0,
+      "implementation_required": [
+        "从 config/easter_eggs.json 读取角色专属流程",
+        "自动优先级 40；明确手动预览临时优先级 80",
+        "结束后恢复上下文基础状态，被拖动抢占时取消，不补播"
+      ],
+      "runtime_verified": false
+    }
+  ],
+  "character_variations": {
+    "penguin": {
+      "default_accessory": "mustard_scarf",
+      "gait": "alternating_short_steps_with_weight_transfer_and_flipper_swing",
+      "idle_detail": "scarf_tip_and_small_weight_shift",
+      "drag_detail": "feet_hanging_flippers_open_scarf_lag",
+      "sleep_detail": "belly_rest_or_head_down",
+      "read_detail": "short_flippers_hold_book"
+    },
+    "otter": {
+      "default_accessory": "cream_botanical_mug_when_compatible",
+      "gait": "small_steps_tail_following_set_mug_down_if_needed",
+      "idle_detail": "hands_adjust_mug_whisker_or_ear_micro_motion",
+      "drag_detail": "hold_mug_securely_or_open_empty_hands",
+      "sleep_detail": "belly_down_or_supine_as_separate_variant",
+      "read_detail": "mug_beside_body_hands_on_book"
+    },
+    "dragon": {
+      "default_accessory": "brown_botanical_book_when_compatible",
+      "gait": "visible_foot_contacts_tail_balance_folded_wings",
+      "idle_detail": "look_at_book_wing_root_tail_tip",
+      "drag_detail": "secure_or_close_book_wings_partly_open",
+      "sleep_detail": "closed_book_folded_wings_tail_around_body",
+      "read_detail": "reference_read_pose_with_real_page_motion"
+    },
+    "lumi": {
+      "default_accessory": "pale_blue_scarf",
+      "gait": "four_leg_steps_with_tail_balance",
+      "idle_detail": "ear_turn_and_tail_tip",
+      "drag_detail": "paws_hang_tail_bends",
+      "sleep_detail": "tail_wraps_body_nose_into_fur",
+      "read_detail": "front_paws_hold_page_head_down",
+      "identity": {
+        "eyes": "deep_blue",
+        "forehead_moon_mark": false
+      }
+    }
+  },
+  "required_asset_processing": [
+    "validate_real_alpha",
+    "measure_per_pose_anchors",
+    "align_walk_candidates",
+    "inspect_walk_loop_seam",
+    "repair_local_anatomy_without_changing_identity",
+    "create_local_layers_or_masks",
+    "make_pose_transitions",
+    "check_mirrored_accessories_and_text",
+    "remove_or_replace_baked_accessory_before_costume"
+  ],
+  "acceptance_invariants": [
+    "all_four_characters_have_full_core_behavior",
+    "foot_contact_does_not_slide_during_walk",
+    "breathing_and_blinking_have_internal_local_motion",
+    "drag_interrupts_any_non_control_animation",
+    "switching_characters_preserves_position_mode_weather_and_focus_progress",
+    "automatic_weather_and_eggs_do_not_interrupt_focus",
+    "no_flash_or_surprise_sound",
+    "reference_art_is_not_runtime_certification",
+    "greeting_once_per_routine_local_date_persisted_across_process_restarts",
+    "default_auto_sleep_idle_threshold_is_600_seconds_user_editable",
+    "hidden_or_paused_pet_does_not_globally_disable_background_system_notifications",
+    "replacement_scarf_never_stacks_over_baked_original"
+  ],
+  "notification_contract": {
+    "scope": "independent_from_pet_animation_visibility",
+    "hidden_or_paused_stops": [
+      "pet_animation",
+      "decorative_effects",
+      "decorative_sound",
+      "character_speech_bubbles",
+      "easter_eggs"
+    ],
+    "hidden_or_paused_keeps_background_tools_running": [
+      "focus_timer",
+      "user_enabled_schedule_tracking"
+    ],
+    "user_enabled_system_notification_policy": "independent_notification_preferences_and_do_not_disturb_policy",
+    "pet_hidden_or_paused_is_global_notification_mute": false,
+    "never_replay_hidden_character_bubble_backlog": true,
+    "system_notification_catch_up_and_deduplication": "owned_by_notification_subsystem_not_animation_scheduler"
+  }
+}

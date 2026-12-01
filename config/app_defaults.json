@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "status": "implementation_defaults",
+  "product_name": "Lumi & Friends",
+  "executable": "LumiFriends.exe",
+  "language": "zh-CN",
+  "character": {
+    "active_id": "penguin",
+    "available_ids": [
+      "penguin",
+      "otter",
+      "dragon",
+      "lumi"
+    ],
+    "visible_height_dip": 160,
+    "size_min_dip": 80,
+    "size_max_dip": 300,
+    "default_accessory": {
+      "penguin": "mustard_scarf",
+      "otter": "botanical_cup",
+      "dragon": "book_when_reading",
+      "lumi": "ice_blue_scarf"
+    }
+  },
+  "window": {
+    "mode": "always_on_top",
+    "click_through": false,
+    "close_control_center": "hide_control_center_only",
+    "close_pet": "hide_pet_keep_tray",
+    "tray_click": "show_pet",
+    "tray_double_click": "show_pet",
+    "quit_action": "explicit_exit_only",
+    "restore_hotkey_suggestion": "Ctrl+Alt+L",
+    "single_instance": true,
+    "remember_position": true,
+    "fullscreen_auto_hide": true,
+    "maximize_auto_hide": false,
+    "restore_respects_manual_hide": true
+  },
+  "startup": {
+    "show_pet": true,
+    "show_control_center": false,
+    "show_nonblocking_first_run_tip": true,
+    "autostart": false,
+    "default_city_is_preset_not_location": true
+  },
+  "behavior": {
+    "automatic_walk": true,
+    "wander_radius_dip": 180,
+    "cross_display_autowalk": false,
+    "taskbar_edge_walk_enabled": true,
+    "taskbar_walk_requires_near_edge": true,
+    "idle_sleep_after_seconds": 600,
+    "greeting_once_per_local_date": true,
+    "sound_enabled": false,
+    "reduce_motion": false,
+    "easter_eggs_enabled": true,
+    "weather_accessories_enabled": true
+  },
+  "weather": {
+    "provider": "open_meteo",
+    "city_preset": {
+      "name": "高密",
+      "query": "Gaomi",
+      "country_code": "CN",
+      "admin1_hint": "Shandong",
+      "coordinates": null,
+      "timezone": "Asia/Shanghai",
+      "requires_geocoding_validation": true
+    },
+    "temperature_unit": "celsius",
+    "wind_speed_unit": "ms",
+    "precipitation_unit": "mm",
+    "refresh_seconds": 900,
+    "manual_refresh_deduplicate_seconds": 30,
+    "search_debounce_ms": 350,
+    "connect_timeout_seconds": 5,
+    "total_timeout_seconds": 12,
+    "forecast_days": 7,
+    "hourly_visible_hours": 24,
+    "source_mode": "live",
+    "test_mode_default": false,
+    "rain_reminder_enabled": true,
+    "show_capsule": true
+  },
+  "clock": {
+    "user_schedule_timezone": "system_iana_or_explicit",
+    "weather_timezone": "selected_city_iana",
+    "favorite_city_queries": [
+      {
+        "name": "高密",
+        "query": "Gaomi",
+        "country": "CN",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "name": "临沂",
+        "query": "Linyi",
+        "country": "CN",
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "name": "温哥华",
+        "query": "Vancouver",
+        "country": "CA",
+        "timezone": "America/Vancouver"
+      },
+      {
+        "name": "伦敦",
+        "query": "London",
+        "country": "GB",
+        "timezone": "Europe/London"
+      }
+    ]
+  },
+  "focus": {
+    "work_minutes": 25,
+    "short_break_minutes": 5,
+    "long_break_minutes": 15,
+    "rounds_before_long_break": 4,
+    "auto_start_next": false,
+    "pet_reads_during_focus": true,
+    "allow_wandering_during_focus": false
+  },
+  "reminders": {
+    "hydration_enabled": false,
+    "hydration_interval_minutes": 60,
+    "movement_enabled": false,
+    "movement_interval_minutes": 60,
+    "eye_rest_enabled": false,
+    "eye_rest_interval_minutes": 30,
+    "sound_enabled": false,
+    "dnd_enabled": false,
+    "dnd_schedule": {
+      "start": "22:00",
+      "end": "08:00"
+    },
+    "hidden_pet_does_not_disable_enabled_system_reminders": true
+  },
+  "music": {
+    "enabled": false,
+    "mode": "playback_state",
+    "available_modes": [
+      "playback_state",
+      "loopback_energy_rhythm"
+    ],
+    "microphone_capture": false,
+    "save_audio": false,
+    "upload_audio": false
+  },
+  "ai": {
+    "enabled": false,
+    "provider": null,
+    "base_url": null,
+    "model": null,
+    "secret_storage": "os_credential_store",
+    "include_current_conversation": true,
+    "include_weather": false,
+    "include_notes": false,
+    "read_other_apps": false
+  },
+  "monitoring": {
+    "refresh_seconds": 3,
+    "battery_alert_enabled": false
+  },
+  "privacy": {
+    "telemetry_enabled": false,
+    "screen_reading": false,
+    "clipboard_reading": false,
+    "automatic_precise_geolocation": false
+  }
+}

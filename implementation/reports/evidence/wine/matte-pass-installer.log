@@ -1,0 +1,12 @@
+0480a9b90a49905de21bf97beeb8554fa32095fd73755f5da8fd50a4310e16fa  <project>/dist/LumiFriends-Setup-1.0.0.exe
+NSIS installer exit code 0
+Default user-local installation and Start menu shortcut
+55a1c8f07b37e5a7135554cb8ff74516baffa5f02c9f288dfeaebfb8e5a23609  <appdata>/Local/Programs/LumiFriends/LumiFriends.exe
+<appdata>/Roaming/Microsoft/Windows/Start Menu/Programs/Lumi & Friends.lnk
+GnuTLS error: The requested data were not available.
+{"center": null, "pet": {"hwnd": 262260, "pid": 296, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 296, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": null, "pet": {"hwnd": 262260, "pid": 296, "visible": false, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 296, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": null, "pet": {"hwnd": 262260, "pid": 296, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 296, "visible": false, "bounds": [0, 0, 1080, 675]}}
+     0xa00007 "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": null, "pet": null, "tray": null}
+Uninstalled app and shortcut; SQLite and settings hashes unchanged

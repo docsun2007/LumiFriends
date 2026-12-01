@@ -1,0 +1,1540 @@
+{
+  "schema_version": "1.0",
+  "product": "Lumi & Friends",
+  "default_character_id": "penguin",
+  "asset_status": "key_poses_and_walk_candidates_not_final_animation",
+  "canvas_px": [
+    768,
+    768
+  ],
+  "characters": [
+    {
+      "id": "penguin",
+      "display_name": "B 小企鹅",
+      "original_board_panel": "B",
+      "design_status": "selected_original_identity",
+      "source_keyposes": "assets/characters/penguin/keyposes_source.png",
+      "source_walk": "assets/characters/penguin/walk_source.png",
+      "poses": {
+        "idle": {
+          "file": "assets/characters/penguin/poses/idle.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "content_bbox_px": [
+            109,
+            64,
+            657,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "blink": {
+          "file": "assets/characters/penguin/poses/blink.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "content_bbox_px": [
+            109,
+            64,
+            658,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "drag": {
+          "file": "assets/characters/penguin/poses/drag.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "content_bbox_px": [
+            96,
+            78,
+            672,
+            690
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 0,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "sleep": {
+          "file": "assets/characters/penguin/poses/sleep.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "content_bbox_px": [
+            109,
+            232,
+            658,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 0,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "read": {
+          "file": "assets/characters/penguin/poses/read.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "content_bbox_px": [
+            108,
+            95,
+            659,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "walk": {
+          "file": "assets/characters/penguin/poses/walk.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "content_bbox_px": [
+            105,
+            83,
+            663,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 0,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        }
+      },
+      "walk": {
+        "frames": [
+          {
+            "file": "assets/characters/penguin/walk/00.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "content_bbox_px": [
+              99,
+              68,
+              667,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/01.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              0,
+              887,
+              444
+            ],
+            "content_bbox_px": [
+              104,
+              73,
+              662,
+              684
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/02.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              0,
+              1330,
+              444
+            ],
+            "content_bbox_px": [
+              113,
+              73,
+              655,
+              684
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/03.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              0,
+              1774,
+              444
+            ],
+            "content_bbox_px": [
+              109,
+              65,
+              657,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/04.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              444,
+              444,
+              887
+            ],
+            "content_bbox_px": [
+              106,
+              70,
+              662,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/05.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              444,
+              887,
+              887
+            ],
+            "content_bbox_px": [
+              109,
+              86,
+              660,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/06.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              444,
+              1330,
+              887
+            ],
+            "content_bbox_px": [
+              109,
+              84,
+              661,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/penguin/walk/07.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              444,
+              1774,
+              887
+            ],
+            "content_bbox_px": [
+              102,
+              75,
+              664,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          }
+        ],
+        "suggested_fps": 8,
+        "loop": true,
+        "status": "candidate_requires_alignment_and_loop_polish"
+      },
+      "extra_runtime_animation_required": [
+        "local_breath",
+        "blink_transition",
+        "look_at_pointer",
+        "pet",
+        "stretch",
+        "yawn",
+        "drop",
+        "wake",
+        "weather_props",
+        "music",
+        "costumes",
+        "easter_eggs"
+      ],
+      "precise_prop_anchors": "must_be_measured_per_pose_in_implementation"
+    },
+    {
+      "id": "otter",
+      "display_name": "C 小水獭",
+      "original_board_panel": "C",
+      "design_status": "selected_original_identity",
+      "source_keyposes": "assets/characters/otter/keyposes_source.png",
+      "source_walk": "assets/characters/otter/walk_source.png",
+      "poses": {
+        "idle": {
+          "file": "assets/characters/otter/poses/idle.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "content_bbox_px": [
+            197,
+            122,
+            571,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "blink": {
+          "file": "assets/characters/otter/poses/blink.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "content_bbox_px": [
+            197,
+            121,
+            570,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "drag": {
+          "file": "assets/characters/otter/poses/drag.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "content_bbox_px": [
+            240,
+            74,
+            527,
+            694
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "sleep": {
+          "file": "assets/characters/otter/poses/sleep.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "content_bbox_px": [
+            133,
+            374,
+            636,
+            687
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "read": {
+          "file": "assets/characters/otter/poses/read.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "content_bbox_px": [
+            155,
+            154,
+            613,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "walk": {
+          "file": "assets/characters/otter/poses/walk.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "content_bbox_px": [
+            131,
+            138,
+            636,
+            687
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        }
+      },
+      "walk": {
+        "frames": [
+          {
+            "file": "assets/characters/otter/walk/00.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "content_bbox_px": [
+              163,
+              123,
+              604,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/01.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              0,
+              887,
+              444
+            ],
+            "content_bbox_px": [
+              162,
+              133,
+              607,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/02.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              0,
+              1330,
+              444
+            ],
+            "content_bbox_px": [
+              169,
+              134,
+              597,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/03.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              0,
+              1774,
+              444
+            ],
+            "content_bbox_px": [
+              179,
+              126,
+              589,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/04.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              444,
+              444,
+              887
+            ],
+            "content_bbox_px": [
+              172,
+              130,
+              595,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/05.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              444,
+              887,
+              887
+            ],
+            "content_bbox_px": [
+              166,
+              135,
+              602,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/06.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              444,
+              1330,
+              887
+            ],
+            "content_bbox_px": [
+              174,
+              131,
+              595,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/otter/walk/07.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              444,
+              1774,
+              887
+            ],
+            "content_bbox_px": [
+              169,
+              125,
+              598,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 0,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          }
+        ],
+        "suggested_fps": 8,
+        "loop": true,
+        "status": "candidate_requires_alignment_and_loop_polish"
+      },
+      "extra_runtime_animation_required": [
+        "local_breath",
+        "blink_transition",
+        "look_at_pointer",
+        "pet",
+        "stretch",
+        "yawn",
+        "drop",
+        "wake",
+        "weather_props",
+        "music",
+        "costumes",
+        "easter_eggs"
+      ],
+      "precise_prop_anchors": "must_be_measured_per_pose_in_implementation"
+    },
+    {
+      "id": "dragon",
+      "display_name": "E 小龙",
+      "original_board_panel": "E",
+      "design_status": "selected_original_identity",
+      "source_keyposes": "assets/characters/dragon/keyposes_source.png",
+      "source_walk": "assets/characters/dragon/walk_source.png",
+      "poses": {
+        "idle": {
+          "file": "assets/characters/dragon/poses/idle.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "content_bbox_px": [
+            201,
+            97,
+            566,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "blink": {
+          "file": "assets/characters/dragon/poses/blink.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "content_bbox_px": [
+            201,
+            97,
+            567,
+            687
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "drag": {
+          "file": "assets/characters/dragon/poses/drag.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "content_bbox_px": [
+            168,
+            73,
+            599,
+            695
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "sleep": {
+          "file": "assets/characters/dragon/poses/sleep.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "content_bbox_px": [
+            164,
+            343,
+            602,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 0,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "read": {
+          "file": "assets/characters/dragon/poses/read.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "content_bbox_px": [
+            168,
+            109,
+            599,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "walk": {
+          "file": "assets/characters/dragon/poses/walk.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "content_bbox_px": [
+            171,
+            121,
+            596,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        }
+      },
+      "walk": {
+        "frames": [
+          {
+            "file": "assets/characters/dragon/walk/00.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "content_bbox_px": [
+              181,
+              103,
+              587,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/01.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              0,
+              887,
+              444
+            ],
+            "content_bbox_px": [
+              173,
+              116,
+              595,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 2,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/02.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              0,
+              1330,
+              444
+            ],
+            "content_bbox_px": [
+              172,
+              108,
+              595,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 2,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/03.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              0,
+              1774,
+              444
+            ],
+            "content_bbox_px": [
+              172,
+              103,
+              596,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/04.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              444,
+              444,
+              887
+            ],
+            "content_bbox_px": [
+              168,
+              107,
+              600,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/05.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              444,
+              887,
+              887
+            ],
+            "content_bbox_px": [
+              179,
+              116,
+              588,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/06.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              444,
+              1330,
+              887
+            ],
+            "content_bbox_px": [
+              180,
+              104,
+              588,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 2,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/dragon/walk/07.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              444,
+              1774,
+              887
+            ],
+            "content_bbox_px": [
+              179,
+              96,
+              587,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          }
+        ],
+        "suggested_fps": 8,
+        "loop": true,
+        "status": "candidate_requires_alignment_and_loop_polish"
+      },
+      "extra_runtime_animation_required": [
+        "local_breath",
+        "blink_transition",
+        "look_at_pointer",
+        "pet",
+        "stretch",
+        "yawn",
+        "drop",
+        "wake",
+        "weather_props",
+        "music",
+        "costumes",
+        "easter_eggs"
+      ],
+      "precise_prop_anchors": "must_be_measured_per_pose_in_implementation"
+    },
+    {
+      "id": "lumi",
+      "display_name": "Lumi 北极狐",
+      "original_board_panel": null,
+      "design_status": "first_formal_design_in_this_handoff",
+      "source_keyposes": "assets/characters/lumi/keyposes_source.png",
+      "source_walk": "assets/characters/lumi/walk_source.png",
+      "poses": {
+        "idle": {
+          "file": "assets/characters/lumi/poses/idle.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "content_bbox_px": [
+            188,
+            133,
+            580,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "blink": {
+          "file": "assets/characters/lumi/poses/blink.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "content_bbox_px": [
+            187,
+            137,
+            579,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "drag": {
+          "file": "assets/characters/lumi/poses/drag.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "content_bbox_px": [
+            211,
+            73,
+            557,
+            695
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "sleep": {
+          "file": "assets/characters/lumi/poses/sleep.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "content_bbox_px": [
+            174,
+            291,
+            595,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "read": {
+          "file": "assets/characters/lumi/poses/read.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "content_bbox_px": [
+            170,
+            139,
+            599,
+            685
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        },
+        "walk": {
+          "file": "assets/characters/lumi/poses/walk.png",
+          "canvas_px": [
+            768,
+            768
+          ],
+          "source_cell_px": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "content_bbox_px": [
+            92,
+            229,
+            676,
+            686
+          ],
+          "nominal_ground_anchor_px": [
+            384,
+            690
+          ],
+          "source_cell_edge_alpha_max": 1,
+          "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+        }
+      },
+      "walk": {
+        "frames": [
+          {
+            "file": "assets/characters/lumi/walk/00.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "content_bbox_px": [
+              122,
+              251,
+              645,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/01.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              0,
+              887,
+              444
+            ],
+            "content_bbox_px": [
+              121,
+              249,
+              646,
+              685
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/02.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              0,
+              1330,
+              444
+            ],
+            "content_bbox_px": [
+              122,
+              248,
+              647,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/03.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              0,
+              1774,
+              444
+            ],
+            "content_bbox_px": [
+              120,
+              241,
+              648,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/04.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              0,
+              444,
+              444,
+              887
+            ],
+            "content_bbox_px": [
+              120,
+              235,
+              648,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/05.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              444,
+              444,
+              887,
+              887
+            ],
+            "content_bbox_px": [
+              119,
+              242,
+              648,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/06.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              887,
+              444,
+              1330,
+              887
+            ],
+            "content_bbox_px": [
+              120,
+              239,
+              648,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          },
+          {
+            "file": "assets/characters/lumi/walk/07.png",
+            "canvas_px": [
+              768,
+              768
+            ],
+            "source_cell_px": [
+              1330,
+              444,
+              1774,
+              887
+            ],
+            "content_bbox_px": [
+              121,
+              235,
+              648,
+              686
+            ],
+            "nominal_ground_anchor_px": [
+              384,
+              690
+            ],
+            "source_cell_edge_alpha_max": 1,
+            "anchor_status": "automatic_bbox_alignment_requires_runtime_art_review"
+          }
+        ],
+        "suggested_fps": 8,
+        "loop": true,
+        "status": "candidate_requires_alignment_and_loop_polish"
+      },
+      "extra_runtime_animation_required": [
+        "local_breath",
+        "blink_transition",
+        "look_at_pointer",
+        "pet",
+        "stretch",
+        "yawn",
+        "drop",
+        "wake",
+        "weather_props",
+        "music",
+        "costumes",
+        "easter_eggs"
+      ],
+      "precise_prop_anchors": "must_be_measured_per_pose_in_implementation"
+    }
+  ]
+}

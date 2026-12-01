@@ -1,0 +1,1 @@
+{"default": "penguin", "drag": true, "focus": true, "pet_render_combinations": 20, "egg_preview_paths": 16, "ai_simulated_requests": 3, "explicit_exit": true, "tray_api_available": false, "live_weather": true, "platform": "linux", "qt_platform": "xcb", "status": "PASS"}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "original_files_restored": 117,
+  "all_original_file_SHA256_identical": true,
+  "PNG_pixel_and_alpha_identical": true,
+  "original_PNG_metadata_and_chunks_preserved": true,
+  "original_handoff_checks": 292,
+  "restored_directory": "<source>",
+  "next_action": "Read AGENTS.md and execute CODEX_TASK.md in the restored directory. This is still the same authorized development task."
+}

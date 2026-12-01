@@ -1,0 +1,17 @@
+state,seconds,cpu_percent_of_one_core,linux_rss_mib
+visible,1.0,4.0,244.98
+visible,2.0,4.0,244.98
+visible,3.0,4.0,244.98
+visible,4.0,3.0,244.98
+visible,5.0,4.0,244.98
+visible,6.0,4.0,244.98
+visible,7.0,3.0,244.98
+visible,8.0,4.0,244.98
+hidden,1.0,0.0,244.98
+hidden,2.0,0.0,244.98
+hidden,3.0,0.0,244.98
+hidden,4.0,0.0,244.98
+hidden,5.0,0.0,244.98
+hidden,6.0,1.0,244.98
+hidden,7.0,0.0,244.98
+hidden,8.0,0.0,244.98

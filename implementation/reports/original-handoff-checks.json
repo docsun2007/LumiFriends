@@ -1,0 +1,1190 @@
+{
+  "scope": "handoff_files_only_not_Windows_application",
+  "status": "PASS",
+  "feature_count": 105,
+  "character_count": 4,
+  "pose_and_walk_png_count": 56,
+  "accessory_count": 8,
+  "easter_egg_count": 16,
+  "acceptance_test_plan_count": 73,
+  "check_count": 292,
+  "checksums_checked": true,
+  "errors": [],
+  "checks": [
+    {
+      "check": "required:README.md",
+      "passed": true
+    },
+    {
+      "check": "required:00_START_HERE_CN.txt",
+      "passed": true
+    },
+    {
+      "check": "required:SEND_TO_CODEX.txt",
+      "passed": true
+    },
+    {
+      "check": "required:CODEX_TASK.md",
+      "passed": true
+    },
+    {
+      "check": "required:AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "required:ASSET_GALLERY.html",
+      "passed": true
+    },
+    {
+      "check": "required:docs/PRODUCT_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/FEATURE_COVERAGE.csv",
+      "passed": true
+    },
+    {
+      "check": "required:docs/TECHNICAL_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/UI_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/WEATHER_BEHAVIOR_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/ART_DIRECTION.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/ANIMATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/ACCEPTANCE_CRITERIA.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/DELIVERY_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/ASSET_STATUS.md",
+      "passed": true
+    },
+    {
+      "check": "required:docs/SOURCES_TECHNICAL.md",
+      "passed": true
+    },
+    {
+      "check": "required:config/app_defaults.json",
+      "passed": true
+    },
+    {
+      "check": "required:config/character_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "required:config/props_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "required:config/weather_rules.json",
+      "passed": true
+    },
+    {
+      "check": "required:config/weather_test_fixtures.json",
+      "passed": true
+    },
+    {
+      "check": "required:config/behavior_catalog.json",
+      "passed": true
+    },
+    {
+      "check": "required:config/easter_eggs.json",
+      "passed": true
+    },
+    {
+      "check": "required:research/ART_PROVENANCE.json",
+      "passed": true
+    },
+    {
+      "check": "required:assets/icons/app.ico",
+      "passed": true
+    },
+    {
+      "check": "JSON configuration and provenance parse",
+      "passed": true
+    },
+    {
+      "check": "105 unique consecutive feature IDs",
+      "passed": true
+    },
+    {
+      "check": "Product markdown and CSV feature IDs agree",
+      "passed": true
+    },
+    {
+      "check": "Every feature has executable requirements and acceptance",
+      "passed": true
+    },
+    {
+      "check": "Four characters with penguin default",
+      "passed": true
+    },
+    {
+      "check": "penguin: six poses",
+      "passed": true
+    },
+    {
+      "check": "penguin: eight walk candidates",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/penguin/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/penguin/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "otter: six poses",
+      "passed": true
+    },
+    {
+      "check": "otter: eight walk candidates",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/otter/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/otter/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "dragon: six poses",
+      "passed": true
+    },
+    {
+      "check": "dragon: eight walk candidates",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/dragon/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/dragon/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "lumi: six poses",
+      "passed": true
+    },
+    {
+      "check": "lumi: eight walk candidates",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "RGBA768:assets/characters/lumi/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "Alpha margins:assets/characters/lumi/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "Eight distinct accessory assets",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:umbrella",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:sun",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:snowflake",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:rain_cloud",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:moon",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:sleep_cap",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:autumn_leaf",
+      "passed": true
+    },
+    {
+      "check": "Accessory RGBA512:party_hat",
+      "passed": true
+    },
+    {
+      "check": "ICO contains tray and application sizes",
+      "passed": true
+    },
+    {
+      "check": "16 unique easter eggs",
+      "passed": true
+    },
+    {
+      "check": "Four easter eggs for every character",
+      "passed": true
+    },
+    {
+      "check": "Behavior catalog character IDs agree",
+      "passed": true
+    },
+    {
+      "check": "Weather codes unique and include reviewed thunderstorm mapping",
+      "passed": true
+    },
+    {
+      "check": "Default character and tray behavior agree",
+      "passed": true
+    },
+    {
+      "check": "Sleep timeout and live-weather defaults",
+      "passed": true
+    },
+    {
+      "check": "73 unique planned acceptance tests",
+      "passed": true
+    },
+    {
+      "check": "Python syntax:prepare_assets.py",
+      "passed": true
+    },
+    {
+      "check": "Python syntax:validate_handoff.py",
+      "passed": true
+    },
+    {
+      "check": "Python syntax:prepare_props.py",
+      "passed": true
+    },
+    {
+      "check": "Gallery resource:assets/icons/app_icon.png",
+      "passed": true
+    },
+    {
+      "check": "Gallery resource:assets/reference/original_character_board.png",
+      "passed": true
+    },
+    {
+      "check": "Gallery resource:assets/characters/lumi/keyposes_source.png",
+      "passed": true
+    },
+    {
+      "check": "Gallery resource:README.md",
+      "passed": true
+    },
+    {
+      "check": "Gallery resource:CODEX_TASK.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:00_START_HERE_CN.txt",
+      "passed": true
+    },
+    {
+      "check": "SHA256:AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:ASSET_GALLERY.html",
+      "passed": true
+    },
+    {
+      "check": "SHA256:CODEX_TASK.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:CODEX_TASK.txt",
+      "passed": true
+    },
+    {
+      "check": "SHA256:README.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:SEND_TO_CODEX.txt",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/keyposes_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/dragon/walk_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/keyposes_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/lumi/walk_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/keyposes_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/otter/walk_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/keyposes_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/poses/blink.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/poses/drag.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/poses/idle.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/poses/read.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/poses/sleep.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/poses/walk.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/00.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/01.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/02.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/03.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/04.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/05.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/06.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk/07.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/characters/penguin/walk_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/app.ico",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/app_icon.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/app_icon_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/tray_16.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/tray_20.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/tray_24.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/tray_32.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/tray_48.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/icons/tray_64.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/autumn_leaf.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/moon.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/party_hat.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/rain_cloud.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/sleep_cap.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/snowflake.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/sun.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/umbrella.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/props/weather_props_source.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/reference/original_character_board.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:assets/reference/user_system_tray_reference.png",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/app_defaults.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/behavior_catalog.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/character_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/easter_eggs.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/props_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/weather_rules.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:config/weather_test_fixtures.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/ACCEPTANCE_CRITERIA.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/ANIMATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/ART_DIRECTION.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/ASSET_STATUS.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/DELIVERY_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/FEATURE_COVERAGE.csv",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/PRODUCT_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/SOURCES_TECHNICAL.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/TECHNICAL_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/UI_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:docs/WEATHER_BEHAVIOR_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "SHA256:research/ART_PROVENANCE.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:research/asset_extraction_report.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:research/gallery_validation.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:research/handoff_validation.json",
+      "passed": true
+    },
+    {
+      "check": "SHA256:tools/prepare_assets.py",
+      "passed": true
+    },
+    {
+      "check": "SHA256:tools/prepare_props.py",
+      "passed": true
+    },
+    {
+      "check": "SHA256:tools/validate_handoff.py",
+      "passed": true
+    }
+  ],
+  "not_certified": [
+    "Windows app implementation",
+    "Windows executable build",
+    "live weather connection",
+    "runtime animation polish",
+    "device-dependent audio/AI tests"
+  ]
+}

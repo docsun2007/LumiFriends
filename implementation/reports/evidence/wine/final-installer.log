@@ -1,0 +1,16 @@
+c4d95533a1bf970cb9a66d7344f80aa7b421901f80a084d5e8ed5746e30fc97d  <project>/dist/LumiFriends-Setup-1.0.0.exe
+ef77ceb5267e0ec5e2ddabe3afe147b15b7c5ef9480dbf9851cff6e19e2272d6  <test-drive>/Lumi 交付 安装/LumiFriends.exe
+Current-user shortcut registered. Desktop shortcut defaults to off.
+Retry: Wine start reported Invalid name for the Chinese-path .lnk. Its UTF-16 target is intact.
+{"center": null, "pet": {"hwnd": 262296, "pid": 304, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65686, "pid": 304, "visible": false, "bounds": [0, 0, 1080, 675]}}
+Running guard returned 2
+     0x1200007 "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+note rows 1
+     0x120000b "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": null, "pet": null, "tray": null}
+Chinese-path direct launch and uninstall passed; settings and SQLite hashes retained.
+GnuTLS error: The requested data were not available.
+{"center": null, "pet": {"hwnd": 524396, "pid": 412, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 393334, "pid": 412, "visible": false, "bounds": [0, 0, 1080, 675]}}
+     0x1200007 "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": null, "pet": null, "tray": null}
+Default-path Start menu launch and uninstall passed.

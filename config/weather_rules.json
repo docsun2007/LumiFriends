@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "status": "implementation_rules",
+  "source_document": "docs/WEATHER_BEHAVIOR_SPEC.md",
+  "provider": "open_meteo",
+  "forecast_endpoint": "https://api.open-meteo.com/v1/forecast",
+  "geocoding_endpoint": "https://geocoding-api.open-meteo.com/v1/search",
+  "request_defaults": {
+    "forecast_days": 7,
+    "timezone": "auto",
+    "timeformat": "unixtime",
+    "temperature_unit": "celsius",
+    "wind_speed_unit": "ms",
+    "precipitation_unit": "mm",
+    "current": [
+      "temperature_2m",
+      "apparent_temperature",
+      "relative_humidity_2m",
+      "is_day",
+      "precipitation",
+      "rain",
+      "showers",
+      "snowfall",
+      "weather_code",
+      "cloud_cover",
+      "wind_speed_10m",
+      "wind_direction_10m",
+      "wind_gusts_10m"
+    ],
+    "hourly": [
+      "temperature_2m",
+      "apparent_temperature",
+      "precipitation_probability",
+      "precipitation",
+      "weather_code",
+      "wind_speed_10m"
+    ],
+    "daily": [
+      "weather_code",
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "sunrise",
+      "sunset",
+      "precipitation_probability_max",
+      "precipitation_sum",
+      "wind_speed_10m_max"
+    ]
+  },
+  "categories": {
+    "clear": [
+      0,
+      1
+    ],
+    "cloudy": [
+      2,
+      3
+    ],
+    "fog": [
+      45,
+      48
+    ],
+    "drizzle": [
+      51,
+      53,
+      55
+    ],
+    "freezing_rain": [
+      56,
+      57,
+      66,
+      67
+    ],
+    "rain": [
+      61,
+      63,
+      65,
+      80,
+      81,
+      82
+    ],
+    "snow": [
+      71,
+      73,
+      75,
+      77,
+      85,
+      86
+    ],
+    "thunderstorm": [
+      95,
+      96,
+      97,
+      99
+    ]
+  },
+  "unknown_category": "unknown",
+  "missing_number_policy": "null_not_zero",
+  "overlays": {
+    "cold": {
+      "enter_apparent_c_lte": 5,
+      "exit_apparent_c_gte": 7,
+      "fallback_temperature_c": true
+    },
+    "hot": {
+      "enter_apparent_c_gte": 30,
+      "exit_apparent_c_lte": 28,
+      "fallback_temperature_c": true
+    },
+    "windy": {
+      "enter_wind_m_s_gte": 8,
+      "enter_gust_m_s_gte": 12,
+      "enter_operator": "any",
+      "exit_wind_m_s_lt": 6,
+      "exit_gust_m_s_lt": 10,
+      "exit_operator": "all_available",
+      "both_missing_result": false
+    },
+    "night": {
+      "primary_field": "is_day",
+      "night_when": 0,
+      "fallback": "verified_city_sunrise_sunset",
+      "missing_result": "unknown"
+    }
+  },
+  "rain_reminder": {
+    "future_hours": 3,
+    "probability_percent_gte": 60,
+    "forecast_precipitation_mm_gte": 0.1,
+    "requires_both_fields": true,
+    "cooldown_seconds": 10800,
+    "suppressed_when_stale": true,
+    "message_must_include_uncertainty": true
+  },
+  "freshness": {
+    "fresh_max_age_seconds": 1800,
+    "weather_action_max_age_seconds": 3600,
+    "display_cache_max_age_seconds": 86400,
+    "failed_fetch_does_not_update_timestamp": true
+  },
+  "animation": {
+    "main_reaction_cooldown_seconds": 600,
+    "continuous_weather_particles_max": 12,
+    "no_fullscreen_lightning": true,
+    "no_default_thunder_audio": true,
+    "main_weather_does_not_preempt": [
+      "drag",
+      "drop",
+      "read",
+      "sleep",
+      "manual_hidden",
+      "fullscreen_hidden",
+      "session_locked"
+    ],
+    "fictional_aurora_separate": true
+  },
+  "provider_docs_verified_date": "2026-12-01",
+  "technical_sources": [
+    "https://open-meteo.com/en/docs",
+    "https://open-meteo.com/en/docs/geocoding-api",
+    "https://open-meteo.com/en/terms"
+  ]
+}

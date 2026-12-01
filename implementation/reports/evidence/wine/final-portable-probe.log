@@ -1,0 +1,15 @@
+ef77ceb5267e0ec5e2ddabe3afe147b15b7c5ef9480dbf9851cff6e19e2272d6  <test-directory>/LumiFriends/LumiFriends.exe
+{"center": null, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 262324, "pid": 32, "visible": true, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 262324, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+dragged [609, 368, 919, 690]
+{"center": {"hwnd": 262324, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": false, "bounds": [609, 368, 919, 690]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 262324, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [609, 368, 919, 690]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+     0xa0000a "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": {"hwnd": 262324, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": false, "bounds": [609, 368, 919, 690]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+Timer still running with both windows hidden
+     0xa0000b "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": null, "pet": null, "tray": null}
+2026-12-01 21:04:22,099 INFO Lumi & Friends 1.0.0 started, platform=win32, developer=False
+2026-12-01 21:04:22,886 WARNING Weather request failed: HTTP=503 status=服务返回 HTTP 503
+2026-12-01 21:05:20,185 INFO Lumi & Friends exited

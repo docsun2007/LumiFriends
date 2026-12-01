@@ -1,0 +1,23 @@
+MakeNSIS v3.11-1 - Copyright 1999-2025 Contributors
+See the file COPYING for license details.
+Credits can be found in the Users Manual.
+
+Processing script file: "packaging/LumiFriends.nsi" (UTF8)
+
+Processed 1 file, writing output (amd64-unicode):
+
+Output: "<project>/dist/LumiFriends-Setup-1.0.0.exe"
+Install: 5 pages (320 bytes), 2 sections (1 required) (8240 bytes), 1777 instructions (49756 bytes), 1124 strings (27574 bytes), 1 language table (334 bytes).
+Uninstall: 2 pages (192 bytes), 1 section (4120 bytes), 94 instructions (2632 bytes), 115 strings (2526 bytes), 1 language table (254 bytes).
+Datablock optimizer saved 2842 KiB (~1.8%).
+
+Using lzma (compress whole) compression.
+
+EXE header size:              221184 / 103424 bytes
+Install code:                          (82636 bytes)
+Install data:                          (154889176 bytes)
+Uninstall code+data:                   (149287 bytes)
+Compressed data:            79122864 / 155121099 bytes
+CRC (0x8158231F):                  4 / 4 bytes
+
+Total size:                 79344052 / 155224527 bytes (51.1%)

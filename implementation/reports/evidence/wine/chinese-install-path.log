@@ -1,0 +1,9 @@
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\LumiFriends
+    InstallLocation    REG_SZ    C:\Lumi ?? ??
+
+GnuTLS error: The requested data were not available.
+{"center": null, "pet": {"hwnd": 262260, "pid": 320, "visible": true, "bounds": [1063, 578, 1373, 900]}, "tray": {"hwnd": 65650, "pid": 320, "visible": false, "bounds": [0, 0, 1080, 675]}}
+     0xa00007 "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": null, "pet": null, "tray": null}
+App launched from Chinese and space path, then uninstalled with settings and SQLite preserved.

@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "canvas_px": [
+    512,
+    512
+  ],
+  "props": [
+    {
+      "id": "umbrella",
+      "file": "assets/props/umbrella.png",
+      "content_bbox_px": [
+        36,
+        52,
+        476,
+        461
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_cell_edge_alpha_max": 2
+    },
+    {
+      "id": "sun",
+      "file": "assets/props/sun.png",
+      "content_bbox_px": [
+        36,
+        38,
+        477,
+        474
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_cell_edge_alpha_max": 2
+    },
+    {
+      "id": "snowflake",
+      "file": "assets/props/snowflake.png",
+      "content_bbox_px": [
+        52,
+        35,
+        461,
+        476
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "source_cell_edge_alpha_max": 2
+    },
+    {
+      "id": "rain_cloud",
+      "file": "assets/props/rain_cloud.png",
+      "content_bbox_px": [
+        36,
+        65,
+        477,
+        446
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "source_cell_edge_alpha_max": 2
+    },
+    {
+      "id": "moon",
+      "file": "assets/props/moon.png",
+      "content_bbox_px": [
+        49,
+        36,
+        463,
+        475
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_cell_edge_alpha_max": 1
+    },
+    {
+      "id": "sleep_cap",
+      "file": "assets/props/sleep_cap.png",
+      "content_bbox_px": [
+        35,
+        88,
+        477,
+        423
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_cell_edge_alpha_max": 1
+    },
+    {
+      "id": "autumn_leaf",
+      "file": "assets/props/autumn_leaf.png",
+      "content_bbox_px": [
+        46,
+        36,
+        464,
+        476
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "source_cell_edge_alpha_max": 1
+    },
+    {
+      "id": "party_hat",
+      "file": "assets/props/party_hat.png",
+      "content_bbox_px": [
+        87,
+        36,
+        424,
+        476
+      ],
+      "attachment_anchor_status": "measure_per_character_pose_at_runtime",
+      "source_cell_px": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "source_cell_edge_alpha_max": 1
+    }
+  ]
+}

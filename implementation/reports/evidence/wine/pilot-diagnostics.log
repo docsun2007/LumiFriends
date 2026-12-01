@@ -1,0 +1,3 @@
+2026-12-01 20:36:52,288 INFO Lumi & Friends 1.0.0 started, platform=win32, developer=True
+2026-12-01 20:37:03,239 WARNING Weather request failed: HTTP=0 status=请求超时
+2026-12-01 20:43:51,876 INFO Lumi & Friends exited

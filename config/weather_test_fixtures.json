@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "DEVELOPMENT_TEST_ONLY_NOT_REAL_CURRENT_WEATHER",
+  "must_not_load_in_production_live_mode": true,
+  "cases": [
+    {
+      "id": "category_clear",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 0,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "clear"
+      }
+    },
+    {
+      "id": "category_cloudy",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 3,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "cloudy"
+      }
+    },
+    {
+      "id": "category_fog",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 45,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "fog"
+      }
+    },
+    {
+      "id": "category_drizzle",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 53,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "drizzle"
+      }
+    },
+    {
+      "id": "category_freezing_rain",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 67,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "freezing_rain"
+      }
+    },
+    {
+      "id": "category_rain",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 63,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "rain"
+      }
+    },
+    {
+      "id": "category_snow",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 75,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "snow"
+      }
+    },
+    {
+      "id": "category_thunderstorm",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 97,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "thunderstorm"
+      }
+    },
+    {
+      "id": "category_unknown",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 999,
+        "is_day": 1,
+        "apparent_temperature_c": 15,
+        "wind_m_s": 2,
+        "gust_m_s": 3,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "unknown"
+      }
+    },
+    {
+      "id": "night_in_selected_city",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 0,
+        "is_day": 0,
+        "timezone": "America/Vancouver",
+        "user_schedule_timezone": "Asia/Shanghai",
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "clear",
+        "night_overlay": true,
+        "force_user_sleep": false
+      }
+    },
+    {
+      "id": "rain_and_wind_together",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 61,
+        "wind_m_s": 9,
+        "gust_m_s": 13,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "rain",
+        "windy": true
+      }
+    },
+    {
+      "id": "unknown_values_not_zero",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": null,
+        "temperature_c": null,
+        "apparent_temperature_c": null,
+        "is_day": null,
+        "age_seconds": 0
+      },
+      "expected": {
+        "category": "unknown",
+        "cold": false,
+        "hot": false,
+        "temperature_display": "暂无数据"
+      }
+    },
+    {
+      "id": "stale_no_new_alert",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 63,
+        "age_seconds": 2000
+      },
+      "expected": {
+        "freshness": "stale",
+        "new_rain_reminder": false
+      }
+    },
+    {
+      "id": "old_cache_neutral_pet",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 75,
+        "age_seconds": 4000
+      },
+      "expected": {
+        "freshness": "stale",
+        "weather_actions": false
+      }
+    },
+    {
+      "id": "test_is_never_live",
+      "source_mode": "test",
+      "snapshot": {
+        "weather_code": 0,
+        "age_seconds": 0
+      },
+      "expected": {
+        "test_badge_visible": true,
+        "publish_as_real_weather": false
+      }
+    }
+  ],
+  "additional_required_tests": [
+    "all_codes_in_weather_rules",
+    "cold_hot_wind_hysteresis",
+    "unit_conversion",
+    "out_of_order_city_responses",
+    "429_timeout_bad_json",
+    "DST_2027_spring_fall_for_Vancouver_London",
+    "all_four_characters_in_clear_rain_snow_wind_night"
+  ]
+}

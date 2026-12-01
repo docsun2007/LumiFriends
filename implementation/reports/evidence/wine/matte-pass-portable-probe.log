@@ -1,0 +1,19 @@
+Final portable SHA256 and initial B penguin
+55a1c8f07b37e5a7135554cb8ff74516baffa5f02c9f288dfeaebfb8e5a23609  <test-directory>/LumiFriends/LumiFriends.exe
+{"center": null, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+Second and third launch use original native process
+{"center": {"hwnd": 458894, "pid": 32, "visible": true, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 458894, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+dragged to [594, 308, 904, 630]
+{"center": {"hwnd": 458894, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": false, "bounds": [594, 308, 904, 630]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 458894, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [594, 308, 904, 630]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+     0xa0000a "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+running focus before hide
+{"center": {"hwnd": 458894, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": false, "bounds": [594, 308, 904, 630]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+running focus while hidden
+     0xa0000b "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+{"center": null, "pet": null, "tray": null}
+2026-12-01 20:55:42,570 INFO Lumi & Friends 1.0.0 started, platform=win32, developer=False
+2026-12-01 20:55:43,187 WARNING Weather request failed: HTTP=503 status=服务返回 HTTP 503
+2026-12-01 20:56:18,279 WARNING Weather request failed: HTTP=503 status=服务返回 HTTP 503
+2026-12-01 20:56:50,363 INFO Lumi & Friends exited

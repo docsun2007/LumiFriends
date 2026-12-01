@@ -1,0 +1,11 @@
+otter
+dragon
+lumi
+penguin
+Traceback (most recent call last):
+  File "<project>\tests\windows_probe.py", line 61, in <module>
+    main()
+  File "<project>\tests\windows_probe.py", line 54, in main
+    assert not any(result.values()), result
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'center': {'hwnd': 262328, 'pid': 32, 'visible': True, 'bounds': [206, 70, 1234, 804]}, 'pet': {'hwnd': 262358, 'pid': 32, 'visible': False, 'bounds': [669, 363, 1208, 449]}, 'tray': {'hwnd': 65650, 'pid': 32, 'visible': False, 'bounds': [0, 0, 1080, 675]}}

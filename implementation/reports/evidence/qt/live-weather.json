@@ -1,0 +1,61 @@
+{
+  "at_utc": "2026-12-01T12:40:16.156123+00:00",
+  "city": {
+    "id": "1810458",
+    "name": "高密",
+    "admin": "山东 · 潍坊",
+    "country": "中国",
+    "lat": 36.38333,
+    "lon": 119.75278,
+    "timezone": "Asia/Shanghai",
+    "preset": true
+  },
+  "quality": "fresh",
+  "model": {
+    "time": 1796128200,
+    "interval": 900,
+    "temperature_2m": 8.3,
+    "apparent_temperature": 5.0,
+    "relative_humidity_2m": 74,
+    "is_day": 0,
+    "precipitation": 0.0,
+    "rain": 0.0,
+    "showers": 0.0,
+    "snowfall": 0.0,
+    "weather_code": 2,
+    "cloud_cover": 51,
+    "wind_speed_10m": 3.6,
+    "wind_direction_10m": 92,
+    "wind_gusts_10m": 6.7
+  },
+  "units": {
+    "time": "unixtime",
+    "interval": "seconds",
+    "temperature_2m": "°C",
+    "apparent_temperature": "°C",
+    "relative_humidity_2m": "%",
+    "is_day": "",
+    "precipitation": "mm",
+    "rain": "mm",
+    "showers": "mm",
+    "snowfall": "cm",
+    "weather_code": "wmo code",
+    "cloud_cover": "%",
+    "wind_speed_10m": "m/s",
+    "wind_direction_10m": "°",
+    "wind_gusts_10m": "m/s"
+  },
+  "animation_environment": {
+    "category": "cloudy",
+    "temperature": 5.0,
+    "wind": 3.6,
+    "cold": true,
+    "hot": false,
+    "windy": false,
+    "night": true,
+    "current": true,
+    "available": true
+  },
+  "hours": 168,
+  "days": 7
+}

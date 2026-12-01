@@ -1,0 +1,17 @@
+T001 portable startup with default character
+{"center": null, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+penguin
+T003 relaunches wake one process and open center
+{"center": {"hwnd": 262328, "pid": 32, "visible": true, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+T005 close control center only
+{"center": {"hwnd": 262328, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+T022 drag with actual desktop pointer
+[594, 308, 904, 630]
+T004 close pet only, same process and tray stay alive
+{"center": {"hwnd": 262328, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": false, "bounds": [594, 308, 904, 630]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+T006 double-click actual Wine tray icon
+{"center": {"hwnd": 262328, "pid": 32, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 262260, "pid": 32, "visible": true, "bounds": [594, 308, 904, 630]}, "tray": {"hwnd": 65650, "pid": 32, "visible": false, "bounds": [0, 0, 1080, 675]}}
+T006 tray menu
+     0xa0000a "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  165x451+10+37  +10+37
+     0xa00006 "Lumi & Friends": ("lumifriends.exe" "lumifriends.exe")  310x322+594+308  +594+308
+     0xa00008 "Lumi & Friends · 控制中心": ("lumifriends.exe" "lumifriends.exe")  1020x700+210+100  +210+100

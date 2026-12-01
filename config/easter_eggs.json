@@ -1,0 +1,1213 @@
+{
+  "schema_version": "1.0.0",
+  "document_type": "desktop_pet_easter_egg_catalog",
+  "status": "implementation_specification_not_runtime_certification",
+  "language": "zh-CN",
+  "units": {
+    "time": "milliseconds",
+    "temperature": "celsius",
+    "wind": "meters_per_second"
+  },
+  "condition_language": {
+    "node_forms": [
+      "all",
+      "any",
+      "predicate"
+    ],
+    "predicate_fields": [
+      "var",
+      "op",
+      "value"
+    ],
+    "operators": [
+      "eq",
+      "gte",
+      "lte"
+    ],
+    "missing_variable_result": false,
+    "evaluation": "once_per_eligible_event_not_each_render_frame",
+    "input_types": {
+      "weather.available": "boolean",
+      "weather.is_current": "boolean",
+      "weather.category": "weather_category_enum",
+      "weather.temperature_c": "number",
+      "weather.wind_m_s": "number",
+      "time.period": "morning|day|evening|night",
+      "session.visible_minutes": "number",
+      "interaction.pet_count_last_10s": "integer",
+      "focus.just_completed": "boolean"
+    },
+    "event_scoped_values": [
+      "focus.just_completed"
+    ],
+    "event_scoped_values_reset": "false_after_current_event_dispatch",
+    "manual_preview_skips_natural_conditions": true
+  },
+  "supported_natural_events": [
+    "weather_became_current",
+    "weather_category_changed",
+    "weather_temperature_band_changed",
+    "weather_wind_band_changed",
+    "local_period_changed",
+    "idle_opportunity",
+    "focus_completed",
+    "pet_interaction_completed"
+  ],
+  "automatic_policy": {
+    "allowed_modes": [
+      "normal"
+    ],
+    "allowed_base_states": [
+      "idle"
+    ],
+    "global_cooldown_ms": 600000,
+    "per_character_cooldown_ms": 900000,
+    "max_per_rolling_hour": 2,
+    "max_per_visible_session": 3,
+    "visible_session_resets_after_hidden_ms": 1800000,
+    "max_pending_events": 1,
+    "pending_event_ttl_ms": 10000,
+    "idle_opportunity_interval_ms": [
+      120000,
+      300000
+    ],
+    "choose_at_most_one_egg_per_event": true,
+    "eligible_selection": "weighted_or_uniform_after_filtering_guards_and_cooldowns_with_seedable_rng",
+    "same_event_cannot_trigger_repeatedly": true,
+    "no_show_while": [
+      "drag",
+      "drop",
+      "menu_open",
+      "screen_locked",
+      "fullscreen_hidden",
+      "hidden",
+      "paused"
+    ],
+    "cooldown_starts_when": "visible_animation_begins",
+    "interrupted_egg_consumes_cooldown": true,
+    "never_creates_permanent_unlock_requirement": true,
+    "no_character_bubble_or_egg_backlog": true,
+    "background_system_notifications": "outside_easter_egg_policy_use_independent_notification_and_do_not_disturb_preferences"
+  },
+  "manual_preview": {
+    "entry_point": "角色 → 彩蛋预览 → 试试看",
+    "all_ids_listed_from_first_run": true,
+    "requires_prior_random_discovery": false,
+    "skip_natural_conditions": true,
+    "skip_natural_probability": true,
+    "skip_automatic_cooldown": true,
+    "anti_repeat_interval_ms": 15000,
+    "counts_toward_automatic_budget": false,
+    "temporary_priority": 80,
+    "preserve_focus_timer": true,
+    "show_preview_label": true,
+    "blocked_while": [
+      "drag",
+      "drop",
+      "hidden",
+      "paused",
+      "screen_locked",
+      "fullscreen_hidden"
+    ],
+    "respect_reduced_motion": true
+  },
+  "developer_preview": {
+    "trigger_by_exact_id": true,
+    "supported_overrides": [
+      "character_id",
+      "mock_weather",
+      "mock_local_period",
+      "rng_seed"
+    ],
+    "skip_natural_conditions_probability_and_cooldown": true,
+    "fake_data_label_required": true,
+    "write_mock_data_to_real_weather_cache": false,
+    "never_bypass": [
+      "active_drag",
+      "active_drop",
+      "hidden_or_paused_state",
+      "screen_lock",
+      "display_bounds",
+      "reduced_motion_preference"
+    ]
+  },
+  "rendering_policy": {
+    "bounded_to_pet_effect_layer": true,
+    "can_modify_desktop_wallpaper_files_or_other_windows": false,
+    "default_sound_enabled": false,
+    "screen_flash_allowed": false,
+    "rapid_strobe_allowed": false,
+    "opaque_full_screen_overlay_allowed": false,
+    "prop_text_mirroring_allowed": false,
+    "preserve_character_identity": true,
+    "hidden_or_paused_blocks_only_pet_effects_and_character_bubbles": true,
+    "background_timer_or_schedule_notifications_are_independent": true
+  },
+  "easter_eggs": [
+    {
+      "id": "penguin.ice_glide",
+      "character_id": "penguin",
+      "title": "小冰面滑行",
+      "description": "企鹅看见脚边一小片装饰冰面，趴下滑一小段，拍一拍围巾再站稳。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_category_changed",
+          "weather_temperature_band_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "var": "weather.category",
+                  "op": "eq",
+                  "value": "snow"
+                },
+                {
+                  "var": "weather.temperature_c",
+                  "op": "lte",
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.4
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 6500,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "walk",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "看脚边，冰面柔和出现"
+        },
+        {
+          "at_ms": 1000,
+          "action": "身体降低并进入趴姿"
+        },
+        {
+          "at_ms": 1800,
+          "action": "在许可区域内短距离滑行，翅膀和脚同时有动作"
+        },
+        {
+          "at_ms": 4200,
+          "action": "减速，以脚/腹部支点缓冲"
+        },
+        {
+          "at_ms": 5200,
+          "action": "站起并整理围巾"
+        },
+        {
+          "at_ms": 6100,
+          "action": "冰面渐隐，保持落地点"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:penguin.ice_glide",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "penguin.scarf_gust",
+      "character_id": "penguin",
+      "title": "抓住围巾",
+      "description": "一阵装饰风吹起围巾末端，企鹅赶紧用短翅按住，再认真整理。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_wind_band_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "var": "weather.wind_m_s",
+              "op": "gte",
+              "value": 5.5
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.4
+      },
+      "automatic_cooldown_ms": 1800000,
+      "duration_ms": 4800,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "看向风来的方向"
+        },
+        {
+          "at_ms": 700,
+          "action": "围巾末端分层摆动，身体稳定"
+        },
+        {
+          "at_ms": 1600,
+          "action": "两翅按住围巾"
+        },
+        {
+          "at_ms": 2900,
+          "action": "整理结与末端"
+        },
+        {
+          "at_ms": 4300,
+          "action": "风线消散，回到自然站姿"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:penguin.scarf_gust",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "penguin.paper_boat",
+      "character_id": "penguin",
+      "title": "脚边的小纸船",
+      "description": "雨天在自己脚边的小水洼放一只纸船，认真看它漂一下。水洼只属于桌宠的装饰层。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_category_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "var": "weather.category",
+              "op": "eq",
+              "value": "rain"
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.35
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 6500,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "装饰小水洼出现"
+        },
+        {
+          "at_ms": 900,
+          "action": "拿出小纸船，手持锚点连续"
+        },
+        {
+          "at_ms": 2300,
+          "action": "俯身放船"
+        },
+        {
+          "at_ms": 3500,
+          "action": "眼睛跟随纸船缓慢移动"
+        },
+        {
+          "at_ms": 5300,
+          "action": "轻轻挥翅，船与水洼渐隐"
+        },
+        {
+          "at_ms": 6200,
+          "action": "回到待机"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:penguin.paper_boat",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "penguin.star_nap",
+      "character_id": "penguin",
+      "title": "围巾上的星星",
+      "description": "夜里一颗小小的幻想星星落到围巾上，企鹅揉眼，趴一会儿，再轻轻抬头。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "local_period_changed",
+          "idle_opportunity"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "var": "time.period",
+              "op": "eq",
+              "value": "night"
+            },
+            {
+              "var": "session.visible_minutes",
+              "op": "gte",
+              "value": 10
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.2
+      },
+      "automatic_cooldown_ms": 3600000,
+      "duration_ms": 6000,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "sleep",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "抬头看小星星"
+        },
+        {
+          "at_ms": 900,
+          "action": "星星缓慢落到围巾边"
+        },
+        {
+          "at_ms": 2200,
+          "action": "揉眼、降低身体"
+        },
+        {
+          "at_ms": 3300,
+          "action": "趴一会儿，局部慢呼吸"
+        },
+        {
+          "at_ms": 5000,
+          "action": "星星渐隐、抬头"
+        },
+        {
+          "at_ms": 5700,
+          "action": "根据上下文回待机或睡眠"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:penguin.star_nap",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "otter.cup_cloud",
+      "character_id": "otter",
+      "title": "杯口的一朵云",
+      "description": "水獭捧杯吹一口气，暖汽短暂像一朵小云，之后自然消散。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "focus_completed",
+          "idle_opportunity"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "var": "focus.just_completed",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "var": "session.visible_minutes",
+              "op": "gte",
+              "value": 20
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.4
+      },
+      "automatic_cooldown_ms": 1800000,
+      "duration_ms": 5200,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "双手捧稳杯子"
+        },
+        {
+          "at_ms": 900,
+          "action": "低头轻吹，口部有变化"
+        },
+        {
+          "at_ms": 1800,
+          "action": "杯口少量暖汽形成小云"
+        },
+        {
+          "at_ms": 3200,
+          "action": "目光追一下暖汽"
+        },
+        {
+          "at_ms": 4400,
+          "action": "暖汽消散，杯子回原位置"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:otter.cup_cloud",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "otter.precious_pebble",
+      "character_id": "otter",
+      "title": "珍藏的小石头",
+      "description": "被温柔互动几次后，水獭放好杯子，拿出一颗小石头擦一擦，给用户看，再收好。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "pet_interaction_completed"
+        ],
+        "conditions": {
+          "var": "interaction.pet_count_last_10s",
+          "op": "gte",
+          "value": 3
+        },
+        "chance_per_eligible_event": 1.0
+      },
+      "automatic_cooldown_ms": 1800000,
+      "duration_ms": 6200,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "先稳妥放下杯子"
+        },
+        {
+          "at_ms": 1000,
+          "action": "双手之间拿出一颗小石头"
+        },
+        {
+          "at_ms": 2100,
+          "action": "擦一擦石头，手部局部动作"
+        },
+        {
+          "at_ms": 3300,
+          "action": "举起来展示，表情开心"
+        },
+        {
+          "at_ms": 4900,
+          "action": "收好石头、拿回杯子"
+        },
+        {
+          "at_ms": 5900,
+          "action": "回到待机"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:otter.precious_pebble",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "otter.floating_break",
+      "character_id": "otter",
+      "title": "杯子放肚子上",
+      "description": "专注结束后，水獭仰躺，把杯子稳稳放在肚子上，晃一下小脚，随后坐起。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "focus_completed"
+        ],
+        "conditions": {
+          "var": "focus.just_completed",
+          "op": "eq",
+          "value": true
+        },
+        "chance_per_eligible_event": 0.45
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 7000,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "sleep",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "确认杯子握持"
+        },
+        {
+          "at_ms": 1000,
+          "action": "缓慢从坐姿过渡到仰躺"
+        },
+        {
+          "at_ms": 2500,
+          "action": "杯子放腹部，锚点跟随呼吸"
+        },
+        {
+          "at_ms": 3500,
+          "action": "小脚交替晃动一次"
+        },
+        {
+          "at_ms": 5000,
+          "action": "拿起杯子并坐起"
+        },
+        {
+          "at_ms": 6500,
+          "action": "恢复站/坐姿"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:otter.floating_break",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "otter.rain_on_cup",
+      "character_id": "otter",
+      "title": "接几滴雨",
+      "description": "水獭看装饰雨滴落进一个空杯，轻点杯沿，观察最后一圈小涟漪；默认没有声音。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_category_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "var": "weather.category",
+              "op": "eq",
+              "value": "rain"
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.35
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 5500,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "把空杯向前伸一点"
+        },
+        {
+          "at_ms": 1000,
+          "action": "几滴小雨落进杯口"
+        },
+        {
+          "at_ms": 2300,
+          "action": "爪子轻点杯沿"
+        },
+        {
+          "at_ms": 3300,
+          "action": "注视杯内的小涟漪"
+        },
+        {
+          "at_ms": 4600,
+          "action": "收杯，雨滴消散"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:otter.rain_on_cup",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "dragon.page_warmth",
+      "character_id": "dragon",
+      "title": "暖暖的书页",
+      "description": "小龙对书页轻轻呵气，少量暖烟使页角微卷又恢复，没有火焰，也不会烧坏书。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "idle_opportunity"
+        ],
+        "conditions": {
+          "var": "session.visible_minutes",
+          "op": "gte",
+          "value": 15
+        },
+        "chance_per_eligible_event": 0.3
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 5600,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "read",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "低头打开书"
+        },
+        {
+          "at_ms": 1200,
+          "action": "轻轻呼气，嘴与胸口局部变化"
+        },
+        {
+          "at_ms": 2100,
+          "action": "薄暖烟出现、页角轻微弯曲"
+        },
+        {
+          "at_ms": 3300,
+          "action": "眼睛看一下页角"
+        },
+        {
+          "at_ms": 4500,
+          "action": "暖烟消散、书页复原"
+        },
+        {
+          "at_ms": 5300,
+          "action": "合适时回到待机"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:dragon.page_warmth",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "dragon.sleepy_puff",
+      "character_id": "dragon",
+      "title": "困困的小烟圈",
+      "description": "小龙打哈欠时不小心吐出一个软软的小烟圈，睁眼看着它慢慢散掉。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "local_period_changed",
+          "idle_opportunity"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "var": "time.period",
+              "op": "eq",
+              "value": "night"
+            },
+            {
+              "var": "session.visible_minutes",
+              "op": "gte",
+              "value": 10
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.25
+      },
+      "automatic_cooldown_ms": 3600000,
+      "duration_ms": 5400,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "眼皮慢慢低下"
+        },
+        {
+          "at_ms": 900,
+          "action": "打哈欠，身体轻伸展"
+        },
+        {
+          "at_ms": 2000,
+          "action": "吐一个低亮度小烟圈"
+        },
+        {
+          "at_ms": 2900,
+          "action": "睁眼、歪头看烟圈"
+        },
+        {
+          "at_ms": 4200,
+          "action": "烟圈慢慢消散"
+        },
+        {
+          "at_ms": 5100,
+          "action": "恢复上下文姿势"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:dragon.sleepy_puff",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "dragon.leaf_bookmark",
+      "character_id": "dragon",
+      "title": "给今天夹一片书签",
+      "description": "专注结束后，小龙拿出一片植物形书签，夹在书页中，轻轻合上书。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "focus_completed"
+        ],
+        "conditions": {
+          "var": "focus.just_completed",
+          "op": "eq",
+          "value": true
+        },
+        "chance_per_eligible_event": 0.5
+      },
+      "automatic_cooldown_ms": 1800000,
+      "duration_ms": 5900,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "read",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "看一下读到的位置"
+        },
+        {
+          "at_ms": 900,
+          "action": "从书旁拿起植物形书签"
+        },
+        {
+          "at_ms": 2200,
+          "action": "书签插到页间，手与书保持接触"
+        },
+        {
+          "at_ms": 3600,
+          "action": "慢慢合书"
+        },
+        {
+          "at_ms": 4700,
+          "action": "满意地眨眼"
+        },
+        {
+          "at_ms": 5600,
+          "action": "回到待机"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:dragon.leaf_bookmark",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "dragon.wing_shelter",
+      "character_id": "dragon",
+      "title": "用翅膀护住书",
+      "description": "一阵装饰风掀起书页，小龙展开一侧翅膀挡一下，确认书页平稳后收翅。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_wind_band_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "var": "weather.wind_m_s",
+              "op": "gte",
+              "value": 5.5
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.35
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 6100,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "read",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "书页轻微抬起"
+        },
+        {
+          "at_ms": 900,
+          "action": "看向风向并稳住书"
+        },
+        {
+          "at_ms": 1900,
+          "action": "一侧翅膀分层展开，避免穿过身体"
+        },
+        {
+          "at_ms": 3500,
+          "action": "书页回落、风线消退"
+        },
+        {
+          "at_ms": 4700,
+          "action": "慢慢收翅"
+        },
+        {
+          "at_ms": 5800,
+          "action": "回到自然姿势"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:dragon.wing_shelter",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "lumi.tail_snowflake",
+      "character_id": "lumi",
+      "title": "尾巴上的雪花",
+      "description": "一片装饰雪花落在蓬松尾巴上，Lumi 回头看，轻抖一下尾巴，雪花飘走。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_category_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "var": "weather.category",
+              "op": "eq",
+              "value": "snow"
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.45
+      },
+      "automatic_cooldown_ms": 1800000,
+      "duration_ms": 5200,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "小雪花落向尾巴"
+        },
+        {
+          "at_ms": 1000,
+          "action": "雪花落定，耳朵转动"
+        },
+        {
+          "at_ms": 2000,
+          "action": "回头看尾巴"
+        },
+        {
+          "at_ms": 3200,
+          "action": "尾巴局部轻抖"
+        },
+        {
+          "at_ms": 4300,
+          "action": "雪花飘散、头转回"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:lumi.tail_snowflake",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "lumi.little_aurora",
+      "character_id": "lumi",
+      "title": "一小片幻想极光",
+      "description": "Lumi 身旁出现一小段柔和极光，仰头观看后渐隐。这是幻想动画，与真实极光观测和预报无关。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "local_period_changed",
+          "idle_opportunity"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "var": "time.period",
+              "op": "eq",
+              "value": "night"
+            },
+            {
+              "var": "session.visible_minutes",
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.2
+      },
+      "automatic_cooldown_ms": 3600000,
+      "duration_ms": 7500,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "idle",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "耳朵抬起、慢慢抬头"
+        },
+        {
+          "at_ms": 1300,
+          "action": "局部小范围青绿/淡紫极光柔和出现"
+        },
+        {
+          "at_ms": 3000,
+          "action": "极光缓慢流动，不闪白、不快速脉冲"
+        },
+        {
+          "at_ms": 5000,
+          "action": "Lumi 慢眨眼"
+        },
+        {
+          "at_ms": 6100,
+          "action": "极光逐渐消退"
+        },
+        {
+          "at_ms": 7200,
+          "action": "回到待机"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:lumi.little_aurora",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子",
+      "required_description_label": "幻想动画，不是真实极光预报"
+    },
+    {
+      "id": "lumi.frost_pawprints",
+      "character_id": "lumi",
+      "title": "转瞬即逝的小脚印",
+      "description": "Lumi 在自己的活动范围内走几小步，留下逐渐消退的霜色装饰脚印。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "weather_became_current",
+          "weather_category_changed",
+          "weather_temperature_band_changed"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "all": [
+                {
+                  "var": "weather.available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "var": "weather.is_current",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "var": "weather.temperature_c",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        "chance_per_eligible_event": 0.3
+      },
+      "automatic_cooldown_ms": 2700000,
+      "duration_ms": 6700,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "walk",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "向前看，准备迈步"
+        },
+        {
+          "at_ms": 800,
+          "action": "使用校准的步态走几步"
+        },
+        {
+          "at_ms": 1600,
+          "action": "每次真实脚接地处出现一个小霜脚印"
+        },
+        {
+          "at_ms": 4000,
+          "action": "停稳，回头看最后一个脚印"
+        },
+        {
+          "at_ms": 5000,
+          "action": "脚印按出现顺序淡出"
+        },
+        {
+          "at_ms": 6400,
+          "action": "回到待机"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:lumi.frost_pawprints",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    },
+    {
+      "id": "lumi.book_nest",
+      "character_id": "lumi",
+      "title": "尾巴围成的小窝",
+      "description": "专注结束后，Lumi 把书合好，用尾巴围成一个小窝，安心地眨眼，稍作停留后恢复。",
+      "always_available_in_preview_menu": true,
+      "natural_trigger": {
+        "events": [
+          "focus_completed"
+        ],
+        "conditions": {
+          "var": "focus.just_completed",
+          "op": "eq",
+          "value": true
+        },
+        "chance_per_eligible_event": 0.45
+      },
+      "automatic_cooldown_ms": 1800000,
+      "duration_ms": 6600,
+      "base_priority_automatic": 40,
+      "base_priority_manual": 80,
+      "primary_pose": "read",
+      "sequence": [
+        {
+          "at_ms": 0,
+          "action": "前爪轻合书页"
+        },
+        {
+          "at_ms": 1300,
+          "action": "把书放稳在身旁"
+        },
+        {
+          "at_ms": 2500,
+          "action": "尾巴局部绕身，身体缓缓降低"
+        },
+        {
+          "at_ms": 3900,
+          "action": "安心地慢眨眼"
+        },
+        {
+          "at_ms": 5000,
+          "action": "抬头、尾巴轻松开"
+        },
+        {
+          "at_ms": 6300,
+          "action": "恢复上下文状态"
+        }
+      ],
+      "end_state": "restore_context_base",
+      "cancel_on_drag": true,
+      "resume_after_interrupt": false,
+      "requires_animation_asset_work": true,
+      "runtime_verified": false,
+      "deterministic_test_id": "preview:lumi.book_nest",
+      "reduced_motion_variant": "使用相同主题的短小局部表情与淡入淡出；取消位移、弹跳和密集粒子"
+    }
+  ]
+}
