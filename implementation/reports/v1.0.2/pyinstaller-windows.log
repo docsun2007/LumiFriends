@@ -1,0 +1,84 @@
+534 INFO: PyInstaller: 6.13.0, contrib hooks: 2026.10
+534 INFO: Python: 3.12.10
+542 INFO: Platform: Windows-10-10.0.19043-SP0
+542 INFO: Python environment: Z:\tmp\lumi-win\python
+554 INFO: Removing temporary files and cleaning cache in C:\users\agent\AppData\Local\pyinstaller
+1970 INFO: Module search paths (PYTHONPATH):
+['Z:\\tmp\\lumi-win\\python\\python312.zip',
+ 'Z:\\tmp\\lumi-win\\python',
+ 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages',
+ 'Z:\\workspace\\LumiFriends\\implementation\\src',
+ 'Z:\\workspace\\LumiFriends\\implementation\\src']
+2838 INFO: Appending 'datas' from .spec
+3097 INFO: checking Analysis
+3097 INFO: Building Analysis because Analysis-00.toc is non existent
+3097 INFO: Running Analysis Analysis-00.toc
+3097 INFO: Target bytecode optimization level: 0
+3097 INFO: Initializing module dependency graph...
+3101 INFO: Initializing module graph hook caches...
+3133 INFO: Analyzing modules for base_library.zip ...
+5595 INFO: Processing standard module hook 'hook-encodings.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+7243 INFO: Processing standard module hook 'hook-pickle.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+8194 INFO: Processing standard module hook 'hook-heapq.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+8618 INFO: Caching module dependency graph...
+8649 INFO: Looking for Python shared library...
+8659 INFO: Using Python shared library: Z:\tmp\lumi-win\python\python312.dll
+8659 INFO: Analyzing Z:\workspace\LumiFriends\implementation\src\launch_lumi.py
+8741 INFO: Processing standard module hook 'hook-psutil.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+8817 INFO: Processing standard module hook 'hook-PySide6.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+9355 INFO: Processing standard module hook 'hook-shiboken6.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+9471 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+11031 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+12092 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+13488 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+14030 INFO: Processing standard module hook 'hook-sqlite3.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+14784 INFO: Processing standard module hook 'hook-platform.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+14802 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14820 INFO: Processing standard module hook 'hook-sysconfig.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+15230 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+15280 INFO: Processing standard module hook 'hook-xml.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+15683 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15688 INFO: SetuptoolsInfo: initializing cached setuptools info...
+18173 INFO: Processing module hooks (post-graph stage)...
+18230 INFO: Processing standard module hook 'hook-tzdata.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+20767 INFO: Performing binary vs. data reclassification (1202 entries)
+21698 INFO: Looking for ctypes DLLs
+21713 INFO: Analyzing run-time hooks ...
+21715 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21719 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21724 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21727 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21730 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+21736 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+21774 INFO: Creating base_library.zip...
+21791 INFO: Looking for dynamic libraries
+22681 INFO: Extra DLL search directories (AddDllDirectory): ['Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\shiboken6']
+22681 INFO: Extra DLL search directories (PATH): ['Z:\\tmp\\lumi-win\\python\\Lib\\site-packages\\PySide6']
+24950 INFO: Warnings written to Z:\workspace\LumiFriends\implementation\.build-102\LumiFriends\warn-LumiFriends.txt
+24975 INFO: Graph cross-reference written to Z:\workspace\LumiFriends\implementation\.build-102\LumiFriends\xref-LumiFriends.html
+25037 INFO: checking PYZ
+25037 INFO: Building PYZ because PYZ-00.toc is non existent
+25037 INFO: Building PYZ (ZlibArchive) Z:\workspace\LumiFriends\implementation\.build-102\LumiFriends\PYZ-00.pyz
+25256 INFO: Building PYZ (ZlibArchive) Z:\workspace\LumiFriends\implementation\.build-102\LumiFriends\PYZ-00.pyz completed successfully.
+25286 INFO: checking PKG
+25287 INFO: Building PKG because PKG-00.toc is non existent
+25287 INFO: Building PKG (CArchive) LumiFriends.pkg
+25337 INFO: Building PKG (CArchive) LumiFriends.pkg completed successfully.
+25338 INFO: Bootloader Z:\tmp\lumi-win\python\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+25338 INFO: checking EXE
+25338 INFO: Building EXE because EXE-00.toc is non existent
+25338 INFO: Building EXE from EXE-00.toc
+25339 INFO: Copying bootloader EXE to Z:\workspace\LumiFriends\implementation\.build-102\LumiFriends\LumiFriends.exe
+25346 INFO: Copying icon to EXE
+25350 INFO: Copying version information to EXE
+25356 INFO: Copying 0 resources to EXE
+25357 INFO: Embedding manifest in EXE
+25359 INFO: Appending PKG archive to EXE
+25364 INFO: Fixing EXE headers
+25425 INFO: Building EXE from EXE-00.toc completed successfully.
+25436 INFO: checking COLLECT
+25436 INFO: Building COLLECT because COLLECT-00.toc is non existent
+25437 INFO: Removing dir Z:\workspace\LumiFriends\implementation\dist\LumiFriends
+25560 INFO: Building COLLECT COLLECT-00.toc
+30241 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+30261 INFO: Build complete! The results are available in: Z:\workspace\LumiFriends\implementation\dist

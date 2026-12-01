@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "files_compared": 1263,
+  "scope": "Every portable file equals installed file byte for byte",
+  "executable_sha256": "4f0b0112b57687716b5725d00f1910b76c44fd9547f530666a1f8f090a030294",
+  "install_directory": "/tmp/lumi-upstream-prefix/drive_c/users/agent/AppData/Local/Programs/LumiFriends"
+}

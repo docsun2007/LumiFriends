@@ -1,0 +1,5 @@
+{"center": {"hwnd": 655512, "pid": 1328, "visible": true, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 47644820, "pid": 1328, "visible": false, "bounds": [1087, 578, 1397, 900]}, "tray": {"hwnd": 48693370, "pid": 1328, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 655512, "pid": 1328, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 47644820, "pid": 1328, "visible": false, "bounds": [1087, 578, 1397, 900]}, "tray": {"hwnd": 48693370, "pid": 1328, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 655512, "pid": 1328, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 47644820, "pid": 1328, "visible": true, "bounds": [1087, 578, 1397, 900]}, "tray": {"hwnd": 48693370, "pid": 1328, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": null, "pet": null, "tray": null}
+{"center": null, "pet": null, "tray": null}

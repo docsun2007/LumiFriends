@@ -198,7 +198,9 @@ class Controller(QObject):
         self.prev_tray = self.tray_available()
         self.app.commitDataRequest.connect(lambda _: self.shutdown())
         self.tick()
-        if not self.tray_available() or args.center:
+        if not self.weather.city() and not args.background:
+            self.open_center('weather')
+        elif not self.tray_available() or args.center:
             self.open_center('home')
         self.focus.tick()
         logging.info('Lumi & Friends %s started, platform=%s, developer=%s',

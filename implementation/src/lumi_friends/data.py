@@ -169,6 +169,22 @@ class Store:
                 raise ValueError('纬度超出范围')
             if 'lon' in city and not -180 <= float(city['lon']) <= 180:
                 raise ValueError('经度超出范围')
+        # Retire automatically inserted locations from pre-1.0.2 settings.
+        # Manual favorites and independently added clocks remain user choices.
+        legacy = {city['id'] for city in result.get('cities', [])
+                  if city.get('preset') and (city['id'] == '1810458'
+                  or city['name'].casefold() in ('高密', '临沂', 'gaomi', 'linyi'))}
+        if legacy:
+            result['cities'] = [city for city in result['cities'] if city['id'] not in legacy]
+            if result.get('active_city') in legacy:
+                result['active_city'] = None
+                result['default_city_resolved'] = False
+        if 'active_city' in result and not any(city['id'] == result['active_city']
+                                              for city in result.get('cities', [])):
+            result['active_city'] = None
+        result.setdefault('weather', {})['city_preset'] = None
+        result.setdefault('clock', {})['favorite_city_queries'] = copy.deepcopy(
+            config('app_defaults')['clock']['favorite_city_queries'])
         return result
 
     def save(self):

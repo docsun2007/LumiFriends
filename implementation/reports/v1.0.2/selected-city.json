@@ -1,0 +1,14 @@
+{
+  "active_city": "1796236",
+  "cities": [
+    {
+      "id": "1796236",
+      "name": "上海",
+      "admin": "上海市",
+      "country": "中国",
+      "lat": 31.22222,
+      "lon": 121.45806,
+      "timezone": "Asia/Shanghai"
+    }
+  ]
+}

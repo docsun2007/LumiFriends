@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 应用 | Lumi & Friends 1.0.1 |
+| 应用 | Lumi & Friends 1.0.2 |
 | 目标 | Windows 10 1809 或更高版本及 Windows 11，x64 |
 | 解释器 | 官方 Windows CPython 3.12.10 AMD64 嵌入发行件 |
 | Qt 与绑定 | Qt 6.8.3，PySide6 Essentials 6.8.3，Shiboken 6.8.3 |
@@ -14,7 +14,7 @@
 | 代码签名 | unsigned |
 | 独立重复构建 | `implementation/scripts/build-windows.ps1`，依赖为 implementation 中两份锁定文件 |
 | 原画和引用 | 公开源码包含原画、可复现的资源处理脚本与 `research/ART_PROVENANCE.json` |
-| QA 日志 | `pyinstaller-windows.log`、`nsis.log`、`distribution.json`、`core-tests.log`、`evidence` |
+| QA 日志 | `v1.0.2/` 下的构建、16 项逻辑测试、Qt 集成、实际 EXE 截图、安装一致性和天气响应；详见 `1.0.2-验收报告.md` |
 
 当前用户安装路径默认为 `%LOCALAPPDATA%\Programs\LumiFriends`。便携版与安装版共用 `%LOCALAPPDATA%\LumiFriends`，便于从便携使用迁移到安装版。便携运行所需 Windows Python 和 Qt 库在 `_internal` 中。安装器会在程序运行时阻止同一会话的升级或卸载，卸载会保留本地用户资料。
 

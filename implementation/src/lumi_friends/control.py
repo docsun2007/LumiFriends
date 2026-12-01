@@ -241,8 +241,18 @@ class Center(QWidget):
 
     def build_weather(self):
         layout = self.page('weather','天气与世界时钟',
-                           '预设高密可更改。Open‑Meteo 提供基于气象模型的天气数据，无需自动定位。')
-        tabs = QTabWidget()
+                           '选择你关注的城市。Open‑Meteo 提供基于气象模型的天气数据。')
+        self.city_setup = QFrame()
+        self.city_setup.setStyleSheet('QFrame { background: #eaf3f6; border-radius: 9px; }')
+        setup = QVBoxLayout(self.city_setup)
+        setup.addWidget(label('先选一座城市，让天气陪着你。', 'title'))
+        setup.addWidget(label('可以选择青岛、上海，或搜索其他城市。选好后才开始查询天气；也可以稍后再选。'))
+        self.suggested_cities = config('app_defaults')['weather']['suggested_cities']
+        choices = [(city['name'],lambda checked=False,city=city:self.choose_suggested_city(city))
+                   for city in self.suggested_cities]
+        buttons(setup, choices + [('搜索其他城市',self.show_city_search)])
+        layout.addWidget(self.city_setup)
+        self.weather_tabs = tabs = QTabWidget()
         layout.addWidget(tabs,1)
         panel = QWidget()
         p = QVBoxLayout(panel)
@@ -274,11 +284,9 @@ class Center(QWidget):
         self.search_timer.timeout.connect(lambda:self.weather.search(self.search.text()))
         self.search.textChanged.connect(self.schedule_search)
         p2.addWidget(self.search)
-        buttons(p2,[('高密',lambda:self.search.setText('Gaomi')),
-                    ('临沂',lambda:self.search.setText('Linyi')),
-                    ('温哥华',lambda:self.search.setText('Vancouver')),
-                    ('伦敦',lambda:self.search.setText('London')),
-                    ('手动坐标',self.custom_city)])
+        buttons(p2,[(city['name'],lambda checked=False,query=city['query']:self.search.setText(query))
+                    for city in config('app_defaults')['clock']['favorite_city_queries']]
+                   + [('手动坐标',self.custom_city)])
         self.results = QListWidget()
         self.results.itemDoubleClicked.connect(lambda _: self.add_city())
         self.search_status = label('输入城市名称并选择搜索结果。')
@@ -294,6 +302,19 @@ class Center(QWidget):
         buttons(p3,[('加入当前查看城市',self.add_clock),('新增时区',self.custom_clock),
                     ('↑',lambda:self.move_clock(-1)),('↓',lambda:self.move_clock(1)),('移除',self.remove_clock)])
         tabs.addTab(clockpanel,'世界时钟')
+        if not self.weather.city():
+            tabs.setCurrentIndex(1)
+
+    def show_city_search(self):
+        self.weather_tabs.setCurrentIndex(1)
+        self.search.setFocus()
+
+    def choose_suggested_city(self, city):
+        self.weather.add(dict(city))
+        self.weather.set_active(city['id'])
+        self.watch, self.watching_active = city['id'], True
+        self.weather_update()
+        self.weather_tabs.setCurrentIndex(0)
 
     def schedule_search(self, term):
         self.weather.http.cancel('city-search')
@@ -315,11 +336,14 @@ class Center(QWidget):
 
     def add_city(self):
         if city := self.selected_result():
+            first_choice = not self.weather.city()
             self.weather.add(city)
             self.watch, self.watching_active = city['id'], city['id'] == self.s['active_city']
             self.weather_update()
             self.weather.refresh(self.watch)
             self.search_status.setText(f"已收藏 {city['name']}")
+            if first_choice:
+                self.weather_tabs.setCurrentIndex(0)
 
     def custom_city(self):
         fields = [('地点名称',''),('纬度（-90 到 90）',''),('经度（-180 到 180）',''),('IANA 时区','Asia/Shanghai')]
@@ -339,10 +363,13 @@ class Center(QWidget):
             QMessageBox.warning(self,'地点格式错误','检查名称、经纬度和 IANA 时区，例如 Asia/Shanghai。')
             return
         city = dict(id='manual-'+uuid4().hex,name=name,lat=lat,lon=lon,timezone=zone)
+        first_choice = not self.weather.city()
         self.weather.add(city)
         self.watch,self.watching_active = city['id'],city['id'] == self.s['active_city']
         self.weather_update()
         self.weather.refresh(self.watch)
+        if first_choice:
+            self.weather_tabs.setCurrentIndex(0)
 
     def add_clock_result(self):
         if city := self.selected_result():
@@ -435,6 +462,7 @@ class Center(QWidget):
             self.weather.move(self.watch,step)
 
     def weather_update(self):
+        self.city_setup.setVisible(not self.weather.city())
         if self.watching_active or not self.weather.city(self.watch):
             self.watch = self.s['active_city']
         with QSignalBlocker(self.city_combo):
@@ -775,10 +803,17 @@ class Center(QWidget):
         reminders.addRow(self.reminder_status)
 
         ai = form_tab('AI 与数据')
+        guide = QLabel('准备服务商的 API 地址、模型 ID 和 API Key。'
+                       '<a href="https://github.com/docsun2007/LumiFriends#ai-设置教程">查看填写教程</a>')
+        guide.setWordWrap(True)
+        guide.setOpenExternalLinks(True)
+        ai.addRow(guide)
         self.check(ai,'启用 AI',('ai','enabled'))
         self.choose(ai,'服务类型',('ai','provider'),[('远程兼容服务','compatible'),('本机兼容服务','local')])
-        self.text_setting(ai,'兼容服务地址',('ai','base_url',))
-        self.text_setting(ai,'模型 ID',('ai','model'))
+        url = self.text_setting(ai,'兼容服务地址',('ai','base_url',))
+        url.setPlaceholderText('API 基础地址或完整的 /chat/completions 地址')
+        model = self.text_setting(ai,'模型 ID',('ai','model'))
+        model.setPlaceholderText('复制服务商模型列表中的准确 ID')
         self.check(ai,'流式回复',('ai','stream'))
         self.check(ai,'角色语气',('ai','persona'))
         self.check(ai,'发送当前会话上下文',('ai','include_current_conversation'))
@@ -874,6 +909,7 @@ class Center(QWidget):
         w.editingFinished.connect(save)
         form.addRow(title,w)
         self.setting_widgets.append((w,path,1,join))
+        return w
 
     def edit_time(self,form,title,path):
         from PySide6.QtCore import QTime

@@ -64,6 +64,11 @@ def main():
         assert post(handle['hwnd'],0x0010,0,0)
         time.sleep(.45)
     result = {role:state(title) for role,title in roles.items()}
+    if args.expect_exited:
+        deadline = time.monotonic() + 5
+        while any(result.values()) and time.monotonic() < deadline:
+            time.sleep(.1)
+            result = {role:state(title) for role,title in roles.items()}
     for role,expect in (('pet',args.pet_visible),('center',args.center_visible)):
         if expect:
             assert bool(result[role] and result[role]['visible']) == (expect == 'yes'), result

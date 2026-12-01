@@ -297,15 +297,12 @@ class Weather(QObject):
         return next((city for city in self.cities() if city['id'] == city_id), None)
 
     def bootstrap(self):
-        if self.cities():
-            self.tick()
-            return
-        if self.settings.get('default_city_resolved'):
-            self.changed.emit()
-            return
-        # ID, coordinates and IANA zone checked against Open-Meteo Geocoding.
-        self.add(dict(id='1810458', name='高密', admin='山东 · 潍坊', country='中国',
-                      lat=36.38333, lon=119.75278, timezone='Asia/Shanghai', preset=True))
+        # Weather starts only after an explicit city choice. Never guess a location.
+        if not self.city():
+            self.settings['active_city'] = None
+        self.store.save()
+        self.tick()
+        self.changed.emit()
 
     def add(self, city):
         if not self.city(city['id']):
@@ -322,7 +319,7 @@ class Weather(QObject):
         self.cache.pop(city_id, None)
         self.save_cache()
         if city_id == self.settings['active_city']:
-            self.set_active(self.cities()[0]['id'] if self.cities() else None)
+            self.set_active(None)
         else:
             self.store.save()
             self.changed.emit()
@@ -337,6 +334,8 @@ class Weather(QObject):
             self.changed.emit()
 
     def set_active(self, city_id):
+        if city_id is not None and not self.city(city_id):
+            return
         if city_id == self.settings['active_city']:
             return
         self.generation += 1

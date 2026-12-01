@@ -1,0 +1,21 @@
+{
+  "machine": {
+    "LumiFriends.exe": "AMD64",
+    "LumiFriends-Setup-1.0.2.exe": "AMD64"
+  },
+  "files": 1263,
+  "artifacts": {
+    "LumiFriends.exe": {
+      "bytes": 2645131,
+      "sha256": "4f0b0112b57687716b5725d00f1910b76c44fd9547f530666a1f8f090a030294"
+    },
+    "LumiFriends-Portable-1.0.2-win-x64.zip": {
+      "bytes": 97979426,
+      "sha256": "1c25dbcf05a0510f0a41d6deb869df9958a0a57cb671b78eeb521ed86a51f735"
+    },
+    "LumiFriends-Setup-1.0.2.exe": {
+      "bytes": 79334183,
+      "sha256": "b5e041e1d6a74cac90a334ed213e4cda4aba2a4c531216afec5e803107649f61"
+    }
+  }
+}

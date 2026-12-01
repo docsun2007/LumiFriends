@@ -59,15 +59,7 @@
   },
   "weather": {
     "provider": "open_meteo",
-    "city_preset": {
-      "name": "高密",
-      "query": "Gaomi",
-      "country_code": "CN",
-      "admin1_hint": "Shandong",
-      "coordinates": null,
-      "timezone": "Asia/Shanghai",
-      "requires_geocoding_validation": true
-    },
+    "city_preset": null,
     "temperature_unit": "celsius",
     "wind_speed_unit": "ms",
     "precipitation_unit": "mm",
@@ -81,21 +73,41 @@
     "source_mode": "live",
     "test_mode_default": false,
     "rain_reminder_enabled": true,
-    "show_capsule": true
+    "show_capsule": true,
+    "suggested_cities": [
+      {
+        "id": "1797929",
+        "name": "青岛",
+        "admin": "山东 · 青岛市",
+        "country": "中国",
+        "lat": 36.06488,
+        "lon": 120.38042,
+        "timezone": "Asia/Shanghai"
+      },
+      {
+        "id": "1796236",
+        "name": "上海",
+        "admin": "上海市",
+        "country": "中国",
+        "lat": 31.22222,
+        "lon": 121.45806,
+        "timezone": "Asia/Shanghai"
+      }
+    ]
   },
   "clock": {
     "user_schedule_timezone": "system_iana_or_explicit",
     "weather_timezone": "selected_city_iana",
     "favorite_city_queries": [
       {
-        "name": "高密",
-        "query": "Gaomi",
+        "name": "青岛",
+        "query": "Qingdao",
         "country": "CN",
         "timezone": "Asia/Shanghai"
       },
       {
-        "name": "临沂",
-        "query": "Linyi",
+        "name": "上海",
+        "query": "Shanghai",
         "country": "CN",
         "timezone": "Asia/Shanghai"
       },

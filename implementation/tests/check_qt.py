@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QPushButton
 
 from lumi_friends.app import Controller, SingleInstance
 from lumi_friends.behavior import EGGS
@@ -62,6 +62,20 @@ class CompatibleHandler(BaseHTTPRequestHandler):
 def verify(controller):
     c = controller
     pet = c.pet
+    assert c.center.stack.currentWidget() == c.center.pages['weather']
+    assert c.center.city_setup.isVisible()
+    assert c.weather.city() is None
+    assert not any(key.startswith('weather-') for key in c.http.active)
+    grab(c.center,'first-city-choice')
+    search_panel = c.center.weather_tabs.widget(1)
+    shanghai = next(b for b in search_panel.findChildren(QPushButton) if b.text() == '上海')
+    QTest.mouseClick(shanghai,Qt.MouseButton.LeftButton)
+    assert c.center.search.text() == 'Shanghai'
+    c.center.search.clear()
+    choose = next(b for b in c.center.city_setup.findChildren(QPushButton) if b.text() == '青岛')
+    QTest.mouseClick(choose,Qt.MouseButton.LeftButton)
+    assert c.weather.city()['id'] == '1797929'
+    assert not c.center.city_setup.isVisible()
     c.open_center('home')
     assert pet.isVisible()
     assert c.behavior.character == 'penguin'
@@ -85,7 +99,7 @@ def verify(controller):
         assert len(list(rows_by_time(real.get('daily')))) == 7
         assert len(list(rows_by_time(real.get('hourly')))) >= 7*24
         assert c.weather.environment.available
-        assert c.weather.city()['id']=='1810458'
+        assert c.weather.city()['id']=='1797929'
         c.open_center('weather')
         QTest.qWait(100)
         grab(c.center,'live-weather')
