@@ -1,0 +1,5 @@
+{"center": {"hwnd": 589942, "pid": 816, "visible": true, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 1441872, "pid": 816, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 1114218, "pid": 816, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 589942, "pid": 816, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 1441872, "pid": 816, "visible": true, "bounds": [1041, 578, 1351, 900]}, "tray": {"hwnd": 1114218, "pid": 816, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 589942, "pid": 816, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 1441872, "pid": 816, "visible": false, "bounds": [1053, 578, 1363, 900]}, "tray": {"hwnd": 1114218, "pid": 816, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": {"hwnd": 589942, "pid": 816, "visible": false, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 1441872, "pid": 816, "visible": true, "bounds": [1053, 578, 1363, 900]}, "tray": {"hwnd": 1114218, "pid": 816, "visible": false, "bounds": [0, 0, 1080, 675]}}
+{"center": null, "pet": null, "tray": null}

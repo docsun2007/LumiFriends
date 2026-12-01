@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "install_location": "%LOCALAPPDATA%\\Programs\\LumiFriends",
+  "version": "1.0.1",
+  "identical_to_portable": {
+    "LumiFriends.exe": "0737b615049bb2df558961c162ba50ca9140015e3adac5a3d276500f8c88d535",
+    "_internal/config/character_manifest.json": "05da4baa9a79d351451e54dd5f7c3612a81e580dca047cf71c714e6987a81053",
+    "用户说明.md": "40b056b0cb8aef5d745b9fedb21935d35038238bcbc76a19c88fb36ee719893a"
+  }
+}

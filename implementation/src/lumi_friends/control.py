@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDateEdit, QFileDialog, QFo
     QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QSpinBox, QStackedWidget, QTabWidget,
     QTableWidget, QTableWidgetItem, QTextEdit, QTimeEdit, QVBoxLayout, QWidget)
 
+from . import __version__
 from .behavior import CHARACTERS, EGGS
 from .data import BUNDLE, config, local_time
 from .notebook import EntryList, buttons, daily_sentence
@@ -570,7 +571,7 @@ class Center(QWidget):
         self.scarves = combo([('原画围巾',''),('莓果色','berry'),('松针色','pine')])
         form.addRow('围巾配色',self.scarves)
         self.hide_cup = QCheckBox('收起杯子')
-        form.addRow('水獭道具',self.hide_cup)
+        form.addRow('Milo 的杯子',self.hide_cup)
         self.outfit_lock = QCheckBox('锁定手动装扮')
         form.addRow(self.outfit_lock)
         for w in (self.hats,self.scarves):
@@ -809,7 +810,7 @@ class Center(QWidget):
         ai.addRow(clear)
 
         about = form_tab('关于')
-        about.addRow(label('Lumi & Friends 1.0.0 · Windows x64'))
+        about.addRow(label(f'Lumi & Friends {__version__} · Windows x64'))
         sources = QLabel('<a href="https://open-meteo.com/">天气数据：Open‑Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://open-meteo.com/en/terms">服务条款</a>')
         sources.setOpenExternalLinks(True)
         about.addRow(sources)

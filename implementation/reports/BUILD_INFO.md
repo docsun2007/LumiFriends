@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 应用 | Lumi & Friends 1.0.0 |
+| 应用 | Lumi & Friends 1.0.1 |
 | 目标 | Windows 10 1809 或更高版本及 Windows 11，x64 |
 | 解释器 | 官方 Windows CPython 3.12.10 AMD64 嵌入发行件 |
 | Qt 与绑定 | Qt 6.8.3，PySide6 Essentials 6.8.3，Shiboken 6.8.3 |

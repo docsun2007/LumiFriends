@@ -2,7 +2,7 @@
 Target amd64-unicode
 !include "MUI2.nsh"
 !define APP "Lumi & Friends"
-!define VERSION "1.0.0"
+!define VERSION "1.0.1"
 !define UNREG "Software\Microsoft\Windows\CurrentVersion\Uninstall\LumiFriends"
 
 Name "${APP}"
@@ -12,7 +12,7 @@ InstallDirRegKey HKCU "${UNREG}" "InstallLocation"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ManifestDPIAware true
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.0.1.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${APP}"
 VIAddVersionKey /LANG=2052 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=2052 "FileDescription" "Lumi & Friends 安装程序"

@@ -8,8 +8,8 @@ from zipfile import ZipFile
 project = Path(__file__).resolve().parents[1]
 dist = project/'dist'
 exe = dist/'LumiFriends'/'LumiFriends.exe'
-installer = dist/'LumiFriends-Setup-1.0.0.exe'
-portable = dist/'LumiFriends-Portable-1.0.0-win-x64.zip'
+installer = dist/'LumiFriends-Setup-1.0.1.exe'
+portable = dist/'LumiFriends-Portable-1.0.1-win-x64.zip'
 
 
 def pe_machine(path):

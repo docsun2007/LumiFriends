@@ -10,7 +10,7 @@
   "characters": [
     {
       "id": "penguin",
-      "display_name": "B 小企鹅",
+      "display_name": "Nori 小企鹅",
       "original_board_panel": "B",
       "design_status": "selected_original_identity",
       "source_keyposes": "assets/characters/penguin/keyposes_source.png",
@@ -392,7 +392,7 @@
     },
     {
       "id": "otter",
-      "display_name": "C 小水獭",
+      "display_name": "Milo 小水獭",
       "original_board_panel": "C",
       "design_status": "selected_original_identity",
       "source_keyposes": "assets/characters/otter/keyposes_source.png",
@@ -774,7 +774,7 @@
     },
     {
       "id": "dragon",
-      "display_name": "E 小龙",
+      "display_name": "Sora 小龙",
       "original_board_panel": "E",
       "design_status": "selected_original_identity",
       "source_keyposes": "assets/characters/dragon/keyposes_source.png",

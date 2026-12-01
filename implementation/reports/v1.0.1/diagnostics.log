@@ -1,0 +1,7 @@
+2026-12-01 22:09:19,579 INFO Lumi & Friends 1.0.1 started, platform=win32, developer=False
+2026-12-01 22:09:19,874 WARNING Weather request failed: HTTP=503 status=服务返回 HTTP 503
+2026-12-01 22:12:53,959 INFO Lumi & Friends exited
+2026-12-01 22:14:15,355 INFO Lumi & Friends 1.0.1 started, platform=win32, developer=False
+2026-12-01 22:14:15,600 WARNING Weather request failed: HTTP=503 status=服务返回 HTTP 503
+2026-12-01 22:14:49,692 WARNING Weather request failed: HTTP=503 status=服务返回 HTTP 503
+2026-12-01 22:14:51,904 INFO Lumi & Friends exited
