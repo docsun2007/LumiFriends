@@ -16,8 +16,8 @@
 
 | 版本 | 启动方式 |
 | --- | --- |
-| [Windows x64 安装版](https://github.com/docsun2007/LumiFriends/releases/download/v1.0.0/LumiFriends-Setup-1.0.0.exe) | 双击安装程序。从开始菜单启动，或在安装时选择创建桌面快捷方式。 |
-| [Windows x64 便携版](https://github.com/docsun2007/LumiFriends/releases/download/v1.0.0/LumiFriends-Portable-1.0.0-win-x64.zip) | 解压整个 ZIP，进入 `LumiFriends` 文件夹，双击 `LumiFriends.exe`。保留旁边的 `_internal` 文件夹。 |
+| [Windows x64 安装版](https://github.com/docsun2007/LumiFriends/raw/refs/tags/v1.0.0-downloads/LumiFriends-Setup-1.0.0.exe) | 双击安装程序。从开始菜单启动，或在安装时选择创建桌面快捷方式。 |
+| [Windows x64 便携版](https://github.com/docsun2007/LumiFriends/raw/refs/tags/v1.0.0-downloads/LumiFriends-Portable-1.0.0-win-x64.zip) | 解压整个 ZIP，进入 `LumiFriends` 文件夹，双击 `LumiFriends.exe`。保留旁边的 `_internal` 文件夹。 |
 
 首次启动会显示 **B 小企鹅**。按住角色即可拖动，右键角色或系统托盘图标可以打开控制中心、切换角色、开始专注。
 
