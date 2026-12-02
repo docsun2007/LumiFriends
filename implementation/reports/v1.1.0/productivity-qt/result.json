@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "platform": "linux",
+  "qt_platform": "offscreen",
+  "profile_choice_sync": true,
+  "profile_switch_cancels_private_context": true,
+  "history_preserved": true,
+  "local_action_confirmation_and_cancel": true,
+  "memory_confirm_opt_in_and_delete": true,
+  "shortcut_confirm_before_fixture_launch": true,
+  "selection_preview_before_explicit_send": true,
+  "voice_transcript_only_fills_draft": true,
+  "voice_preserves_existing_draft": true,
+  "hiding_pet_cancels_voice": true,
+  "inherited_font_family": true,
+  "backup_contains_no_keys": true,
+  "restart_persistence": true,
+  "intercepted_ai_requests": 7,
+  "external_ai_validation": false,
+  "native_selected_text_capture": false,
+  "microphone_and_speech_service": false,
+  "native_windows_validation": false
+}

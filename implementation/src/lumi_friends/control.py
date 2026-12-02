@@ -15,6 +15,8 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDateEdit, QFileDialog, QFo
 
 from . import __version__
 from .behavior import CHARACTERS, EGGS
+from .chat_window import ConversationInput, transcript_text
+from .ai_profiles import ProfilesWidget
 from .data import BUNDLE, config, local_time
 from .notebook import EntryList, buttons, daily_sentence
 from .weather import CODE_CATEGORY, NAMES, city_label, convert_temp, local_timestamp, measured, provider_day, rows_by_time
@@ -679,12 +681,13 @@ class Center(QWidget):
         lay.addStretch(1)
 
     def build_chat(self):
-        lay = self.page('chat','AI 对话','会话仅保留在当前进程。发送内容、启用的会话上下文及你勾选的资料会传给配置的服务。')
+        lay = self.page('chat','AI 对话与聊天记录','和聊天小窗共用本机记录，重启后保留。发送内容、启用的会话上下文及你勾选的资料会传给配置的服务。')
         self.chat_status = label('未连接，请在设置配置 AI。','card')
         lay.addWidget(self.chat_status)
         self.transcript = QTextEdit(readOnly=True)
         lay.addWidget(self.transcript,1)
-        self.chat_input = QTextEdit(placeholderText='输入消息…',acceptRichText=False)
+        self.chat_input = ConversationInput(placeholderText='输入消息… Enter 发送，Shift+Enter 换行')
+        self.chat_input.submitted.connect(self.chat_send)
         self.chat_input.setMaximumHeight(100)
         lay.addWidget(self.chat_input)
         self.chat_weather = QCheckBox('附带当前天气摘要')
@@ -694,7 +697,10 @@ class Center(QWidget):
         lay.addWidget(self.chat_task)
         lay.addWidget(self.chat_note)
         buttons(lay,[('发送',self.chat_send),('停止生成',self.chat.cancel),
-                     ('清空会话',self.chat.clear),('AI 服务设置',lambda:self.c.open_center('settings'))])
+                     ('清空聊天记录',self.clear_chat),('AI 服务设置',self.open_ai_settings)])
+        buttons(lay,[('打开聊天小窗',lambda:self.c.open_chat()),('创建桌面文件',lambda:self.c.create_desktop_file_dialog())])
+        buttons(lay,[('长期记忆',lambda:self.c.open_memory()),('快捷启动',lambda:self.c.open_shortcuts()),
+                     ('处理文字',lambda:self.c.open_selection()),('语音设置',lambda:self.c.open_voice_settings())])
 
     def chat_send(self):
         text = self.chat_input.toPlainText().strip()
@@ -713,23 +719,33 @@ class Center(QWidget):
             item = self.entries['note'].selected()
             if item:
                 context.append(item.get('body',''))
-        self.chat.request(text,self.c.behavior.character,context='\n'.join(context)[:5000])
-        if self.chat.busy:
+        accepted = self.c.send_chat(text,context='\n'.join(context)[:5000])
+        if accepted:
             self.chat_input.clear()
 
     def chat_update(self):
-        names = {'user':'你','assistant':'桌宠'}
-        text = '\n\n'.join(f"{names[x['role']]}\n{x['content']}" for x in self.chat.history)
-        if self.chat.partial and not self.chat.testing:
-            text += '\n\n桌宠\n'+self.chat.partial
+        text = transcript_text(self.chat,self.c.behavior.character)
         if text != self.chat_rows_text:
+            scroll = self.transcript.verticalScrollBar()
+            follow = self.chat_rows_text is None or scroll.value() >= scroll.maximum()-5
+            old = scroll.value()
             self.chat_rows_text = text
             self.transcript.setPlainText(text)
-            self.transcript.verticalScrollBar().setValue(self.transcript.verticalScrollBar().maximum())
+            scroll.setValue(scroll.maximum() if follow else old)
+
+    def clear_chat(self):
+        if QMessageBox.question(self,'清空聊天记录','删除本机保存的全部聊天记录？此操作会同时清空聊天小窗。',
+                                QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,
+                                QMessageBox.StandardButton.No) == QMessageBox.StandardButton.Yes:
+            self.chat.clear()
+
+    def open_ai_settings(self):
+        self.c.open_center('settings')
+        self.settings_tabs.setCurrentIndex(3)
 
     def build_settings(self):
         lay = self.page('settings','设置','更改会保存到当前用户的数据目录。',scroll=True)
-        tabs = QTabWidget()
+        self.settings_tabs = tabs = QTabWidget()
         lay.addWidget(tabs)
         def form_tab(name):
             panel = QWidget()
@@ -738,6 +754,9 @@ class Center(QWidget):
             tabs.addTab(panel,name)
             return form
         display = form_tab('显示')
+        quick_menu = QPushButton('编辑桌宠周围的六个快捷按钮')
+        quick_menu.clicked.connect(lambda:self.c.open_quick_menu_settings())
+        display.addRow('悬停快捷菜单',quick_menu)
         self.choose(display,'显示方式',('window','mode'),[('始终置顶','always_on_top'),('普通悬浮','floating'),('仅桌面前台显示','desktop')])
         self.spin(display,'角色高度（逻辑像素）',('character','visible_height_dip'),80,300)
         self.choose(display,'活动区域',('activity',),[('固定位置','fixed'),('附近活动','nearby'),
@@ -803,6 +822,12 @@ class Center(QWidget):
         reminders.addRow(self.reminder_status)
 
         ai = form_tab('AI 与数据')
+        self.profiles_widget = ProfilesWidget(self.c)
+        ai.addRow(self.profiles_widget)
+        self.check(ai,'允许桌宠主动问候',('companion','enabled'))
+        self.choose(ai,'主动问候频率',('companion','frequency'),
+                    [('适度 · 45–90 分钟','moderate'),('安静 · 2–3 小时','quiet'),('活跃 · 15–30 分钟','lively')])
+        ai.addRow(label('主动问候使用角色本地台词；专注、全屏和安静时段暂停，不会自动调用 AI。'))
         guide = QLabel('准备服务商的 API 地址、模型 ID 和 API Key。'
                        '<a href="https://github.com/docsun2007/LumiFriends#ai-设置教程">查看填写教程</a>')
         guide.setWordWrap(True)
@@ -833,6 +858,13 @@ class Center(QWidget):
         self.settings_ai_status = label('未连接')
         self.chat.status_changed.connect(self.settings_ai_status.setText)
         ai.addRow(self.settings_ai_status)
+        for title,callback in [('长期记忆',self.c.open_memory),('快捷启动',self.c.open_shortcuts),
+                               ('编辑环绕快捷按钮',self.c.open_quick_menu_settings),
+                               ('处理选中文字 · Ctrl+Alt+T',self.c.open_selection),
+                               ('语音服务设置',self.c.open_voice_settings)]:
+            button = QPushButton(title)
+            button.clicked.connect(lambda checked=False,fn=callback:fn())
+            ai.addRow(button)
         operations = QHBoxLayout()
         for title,fn in [('导出备份',self.export_data),('导入备份',self.import_data),
                          ('诊断日志',self.export_log),('清除成长记录',self.clear_growth)]:
@@ -988,6 +1020,9 @@ class Center(QWidget):
             self.problem('密钥删除失败',exc)
 
     def test_ai(self):
+        if self.secret.text().strip():
+            self.settings_ai_status.setText('新密钥尚未保存，请先点击“保存密钥”，再测试连接。')
+            return
         self.chat.request('',self.c.behavior.character,test=True)
 
     def problem(self,title,error):
@@ -997,6 +1032,7 @@ class Center(QWidget):
         name,_ = QFileDialog.getSaveFileName(self,'导出本地备份','LumiFriends-备份.json','JSON (*.json)')
         if name:
             try:
+                self.c.profiles.save_active()
                 self.store.export(Path(name))
             except (OSError,ValueError) as exc:
                 self.problem('备份导出失败',exc)
@@ -1038,14 +1074,23 @@ class Center(QWidget):
                 self.problem('无法导出日志',exc)
 
     def clear_content(self):
-        text = '这会删除本机的待办、日程、便签、书架、摘录、感悟和灵感。可先导出备份。'
+        text = '这会删除本机的待办、日程、便签、书架、摘录、感悟、灵感、聊天记录、长期记忆、快捷启动和快捷菜单中的注意事项。可先导出备份。'
         if QMessageBox.question(self,'清除本地用户内容',text,QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,
                                 QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
             return
         for note in tuple(self.c.notes.values()):
             note.close()
+        for dialog in tuple(self.c.tool_dialogs.values()):
+            dialog.close()
+        self.c.quick_menu.close_notes()
+        self.chat.clear()
         with self.store.db:
             self.store.db.execute("DELETE FROM entry WHERE kind <> 'focus'")
+        for slot in self.s.get('quick_menu',{}).get('slots',[]):
+            if slot.get('action') == 'note':
+                slot.update(target='',body='')
+        self.store.save()
+        self.c.memory.changed.emit()
         for page in self.entries.values():
             page.reload()
         self.content_changed()

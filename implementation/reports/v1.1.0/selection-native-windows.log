@@ -1,0 +1,16 @@
+Windows embedded Python + PySide6 under Wine 10 on isolated display :91
+Reproducible command: Windows python.exe tests/check_selection_windows.py
+Final checked-in helper rerun: exit 0; every boolean passed.
+Fixture: Wine Notepad, real Ctrl+Alt+T -> registered native event filter -> Ctrl+C -> preview callback.
+No AI request or upload was performed. Original clipboard was restored after test.
+{
+  "registered": true,
+  "foreground": true,
+  "callback": true,
+  "selected_matches": true,
+  "restored_text": true,
+  "restored_html": true,
+  "restored_custom": true,
+  "edit_found": true,
+  "status": "已读取选中文字；请选择操作后再发送。"
+}

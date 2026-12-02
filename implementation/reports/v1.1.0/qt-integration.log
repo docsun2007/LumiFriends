@@ -1,0 +1,8 @@
+qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support raise()
+{"default": "penguin", "drag": true, "focus": true, "pet_render_combinations": 20, "egg_preview_paths": 16, "ai_simulated_requests": 3, "explicit_exit": true, "tray_api_available": false, "live_weather": false, "platform": "linux", "qt_platform": "offscreen", "status": "PASS"}

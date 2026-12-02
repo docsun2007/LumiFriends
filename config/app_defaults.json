@@ -180,5 +180,68 @@
     "screen_reading": false,
     "clipboard_reading": false,
     "automatic_precise_geolocation": false
+  },
+  "companion": {
+    "enabled": true,
+    "frequency": "moderate"
+  },
+  "ai_profiles": [],
+  "active_ai_profile": "",
+  "memory": {
+    "enabled": false
+  },
+  "voice": {
+    "enabled": false,
+    "auto_read": false,
+    "base_url": "https://api.openai.com/v1",
+    "stt_model": "whisper-1",
+    "tts_model": "tts-1",
+    "voices": {
+      "penguin": "nova",
+      "otter": "alloy",
+      "dragon": "echo",
+      "lumi": "shimmer"
+    }
+  },
+  "quick_menu": {
+    "enabled": true,
+    "slots": [
+      {
+        "label": "聊天",
+        "action": "chat",
+        "target": "",
+        "body": ""
+      },
+      {
+        "label": "专注",
+        "action": "focus",
+        "target": "",
+        "body": ""
+      },
+      {
+        "label": "待办",
+        "action": "todos",
+        "target": "",
+        "body": ""
+      },
+      {
+        "label": "注意事项",
+        "action": "note",
+        "target": "",
+        "body": ""
+      },
+      {
+        "label": "快捷启动",
+        "action": "shortcut",
+        "target": "",
+        "body": ""
+      },
+      {
+        "label": "设置",
+        "action": "settings",
+        "target": "",
+        "body": ""
+      }
+    ]
   }
 }

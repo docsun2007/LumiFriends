@@ -50,6 +50,7 @@ class Pet(QWidget):
     weather_requested = Signal()
     interaction = Signal()
     menu_requested = Signal(QPoint)
+    chat_requested = Signal()
     opened = Signal()
 
     def __init__(self, behavior, settings):
@@ -76,6 +77,9 @@ class Pet(QWidget):
         self.weather_text = ''
         self.bubble_text = ''
         self.bubble_until = 0.
+        self.bubble_rect = QRectF()
+        self.click_timer = QTimer(self, singleShot=True)
+        self.click_timer.timeout.connect(self.interaction.emit)
         self.theme = ''
         self.low_battery = False
         self.preview_costume = None
@@ -151,14 +155,14 @@ class Pet(QWidget):
         event.ignore()
         self.hide_requested.emit()
 
-    def notify(self, text, force=False):
+    def notify(self, text, force=False, duration=4.8):
         if not self.isVisible() or self.behavior.paused or not self.settings['bubble']:
             return
         if not force and (self.behavior.quiet or not text):
             return
         if force or time.monotonic() >= self.bubble_until:
             self.bubble_text = text
-            self.bubble_until = time.monotonic() + 4.8
+            self.bubble_until = time.monotonic() + duration
             self.update()
 
     def restore_position(self, reset=False):
@@ -192,7 +196,10 @@ class Pet(QWidget):
             return
         if button != Qt.MouseButton.LeftButton:
             return
-        if self.close_rect.contains(local):
+        if self.bubble_rect.contains(local) and self.bubble_until > time.monotonic():
+            self.click_timer.stop()
+            self.chat_requested.emit()
+        elif self.close_rect.contains(local):
             self.hide_requested.emit()
         elif self.capsule.contains(local):
             if self.weather_text:
@@ -221,6 +228,7 @@ class Pet(QWidget):
             self.update()
             return
         if not self.dragging and (global_pos-self.press_at).manhattanLength() >= QApplication.startDragDistance():
+            self.click_timer.stop()
             self.dragging = True
             self.behavior.start_drag()
             self.configure_animation()
@@ -233,7 +241,7 @@ class Pet(QWidget):
         if self.dragging:
             self._cancel_drag(event.globalPosition().toPoint())
         elif self.hit_body(event.position()):
-            self.interaction.emit()
+            self.click_timer.start(QApplication.doubleClickInterval())
         self.pressed = None
 
     def _cancel_drag(self, screen_point=None):
@@ -249,11 +257,12 @@ class Pet(QWidget):
 
     def mouseDoubleClickEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton and self.hit_body(event.position()) and not self.dragging:
+            self.click_timer.stop()
             self.pressed = None
             self.opened_by_user()
 
     def opened_by_user(self):
-        self.menu_requested.emit(QCursor.pos())
+        self.chat_requested.emit()
 
     def animate(self):
         now = time.monotonic()
@@ -801,14 +810,26 @@ class Pet(QWidget):
             msg = '彩蛋预览 · ' + action.egg['title']
             if action.egg['id']=='lumi.little_aurora':
                 msg += '（幻想）'
+        self.bubble_rect = QRectF()
         if msg:
-            w = min(self.width()-12,p.fontMetrics().horizontalAdvance(msg)+22)
-            box = QRectF((self.width()-w)/2,5,w,26)
+            msg = ' '.join(msg.split())
+            metrics = p.fontMetrics()
+            w = min(self.width()-12,metrics.horizontalAdvance(msg)+22)
+            available = int(w-16)
+            first = ''
+            for character in msg:
+                if metrics.horizontalAdvance(first+character) > available:
+                    break
+                first += character
+            rest = msg[len(first):]
+            msg = first + ('\n' + metrics.elidedText(rest,Qt.TextElideMode.ElideRight,available) if rest else '')
+            box = QRectF((self.width()-w)/2,5,w,2*metrics.height()+8 if rest else metrics.height()+10)
+            self.bubble_rect = box
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QColor(249,247,235,244))
             p.drawRoundedRect(box,12,12)
             p.setPen(QColor('#3d4d54'))
-            p.drawText(box,Qt.AlignmentFlag.AlignCenter,p.fontMetrics().elidedText(msg,Qt.TextElideMode.ElideRight,int(w-14)))
+            p.drawText(box.adjusted(8,3,-8,-3),Qt.AlignmentFlag.AlignCenter,msg)
 
 
 IMAGE_CACHE = {}

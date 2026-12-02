@@ -194,12 +194,17 @@ class Credential:
 
     def set(self, value, persistent):
         if persistent:
+            self.file.parent.mkdir(parents=True, exist_ok=True)
             temp = self.file.with_suffix('.tmp')
             try:
                 temp.write_bytes(dpapi(value.encode(), True))
                 temp.replace(self.file)
             finally:
                 temp.unlink(missing_ok=True)
+        else:
+            # Session-only replacement must not resurrect an older persisted key
+            # on the next launch, including a different AI profile's credential.
+            self.file.unlink(missing_ok=True)
         self.session = value
 
     def delete(self):

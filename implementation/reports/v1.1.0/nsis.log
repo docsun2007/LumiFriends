@@ -1,0 +1,19 @@
+Processing script file: "packaging/LumiFriends.nsi" (UTF8)
+
+Processed 1 file, writing output (amd64-unicode):
+
+Output: "/workspace/LumiFriends/implementation/dist/LumiFriends-Setup-1.1.0.exe"
+Install: 5 pages (320 bytes), 2 sections (1 required) (8240 bytes), 1777 instructions (49756 bytes), 1124 strings (27574 bytes), 1 language table (334 bytes).
+Uninstall: 2 pages (192 bytes), 1 section (4120 bytes), 94 instructions (2632 bytes), 115 strings (2526 bytes), 1 language table (254 bytes).
+Datablock optimizer saved 2842 KiB (~1.8%).
+
+Using lzma (compress whole) compression.
+
+EXE header size:              221184 / 103424 bytes
+Install code:                          (82636 bytes)
+Install data:                          (155039346 bytes)
+Uninstall code+data:                   (149287 bytes)
+Compressed data:            79262458 / 155271269 bytes
+CRC (0xA9DDA418):                  4 / 4 bytes
+
+Total size:                 79483646 / 155374697 bytes (51.1%)

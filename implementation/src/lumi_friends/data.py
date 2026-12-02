@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 UTC = timezone.utc
 BUNDLE = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[3]))
 SETTINGS_VERSION = 1
-CONTENT_KINDS = frozenset(('task', 'event', 'note', 'book', 'quote', 'reflection', 'idea', 'focus'))
+CONTENT_KINDS = frozenset(('task', 'event', 'note', 'book', 'quote', 'reflection', 'idea', 'focus', 'chat_message', 'memory', 'shortcut'))
 
 
 @lru_cache
@@ -143,6 +143,11 @@ class Store:
                     result[key] = value
             return result
         result = allowed(values, default_settings())
+        from .ai_profiles import sanitize_profiles
+        result['ai_profiles'] = sanitize_profiles(result.get('ai_profiles', []))
+        if 'quick_menu' in result and 'slots' in result['quick_menu']:
+            from .quick_menu import validate_slots
+            result['quick_menu']['slots'] = validate_slots(result['quick_menu']['slots'])
         role = result.get('character',{})
         if ('visible_height_dip' in role and not 80 <= role['visible_height_dip'] <= 300
                 or 'active_id' in role and role['active_id'] not in default_settings()['character']['available_ids']):
@@ -228,6 +233,10 @@ class Store:
             settings.pop(key, None)
         if isinstance(settings.get('ai'),dict):
             settings['ai'] = {k:v for k,v in settings['ai'].items() if k in default_settings()['ai']}
+        from .ai_profiles import sanitize_profiles
+        settings['ai_profiles'] = sanitize_profiles(settings.get('ai_profiles', []))
+        if isinstance(settings.get('voice'),dict):
+            settings['voice'] = {k:v for k,v in settings['voice'].items() if k in default_settings()['voice']}
         settings['startup']['autostart'] = False
         settings['window']['click_through'] = False
         atomic_json(path, {'format': 'lumi-friends-backup', 'version': 1,
@@ -265,6 +274,27 @@ class Store:
         kind = entry['kind']
         if not entry['id'] or len(entry['id']) > 200:
             raise ValueError('条目 ID 无效')
+        if kind == 'memory':
+            if (not isinstance(entry.get('text'), str) or not entry['text'].strip()
+                    or len(entry['text']) > 2000 or type(entry.get('included')) is not bool):
+                raise ValueError('记忆内容格式无效')
+            return
+        if kind == 'shortcut':
+            from .shortcuts import validate_shortcut
+            validate_shortcut(entry, require_exists=False)
+            return
+        if kind == 'chat_message':
+            if (entry.get('role') not in ('user', 'assistant')
+                    or entry.get('character') not in ('penguin', 'otter', 'dragon', 'lumi')
+                    or not isinstance(entry.get('content'), str)
+                    or not entry['content'].strip() or len(entry['content']) > 32000
+                    or entry.get('message_kind', 'chat') not in ('chat', 'proactive', 'task')
+                    or entry.get('status', 'complete') not in ('complete', 'interrupted')):
+                raise ValueError('聊天记录格式无效')
+            at = datetime.fromisoformat(entry['at'])
+            if at.tzinfo is None:
+                raise ValueError('聊天记录时间缺少时区')
+            return
         if kind == 'focus':
             if entry.get('phase') not in ('work','short','long') or not isinstance(entry.get('total',0),(int,float)):
                 raise ValueError('专注记录无效')

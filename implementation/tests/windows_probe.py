@@ -25,7 +25,10 @@ process = api('GetWindowThreadProcessId', w.DWORD, w.HWND, ctypes.POINTER(w.DWOR
 
 
 def state(title):
-    window = find(None,title)
+    if isinstance(title, tuple):
+        window = next((handle for candidate in title if (handle := find(None,candidate))), None)
+    else:
+        window = find(None,title)
     if title == 'Lumi & Friends':
         candidates = []
         @callback
@@ -51,12 +54,15 @@ def state(title):
 
 def main():
     arguments = argparse.ArgumentParser()
-    arguments.add_argument('--close', choices=('center','pet'))
+    arguments.add_argument('--close', choices=('center','pet','chat'))
     arguments.add_argument('--pet-visible', choices=('yes','no'))
     arguments.add_argument('--center-visible', choices=('yes','no'))
+    arguments.add_argument('--chat-visible', choices=('yes','no'))
     arguments.add_argument('--expect-exited',action='store_true')
     args = arguments.parse_args()
-    roles = dict(center='Lumi & Friends · 控制中心',pet='Lumi & Friends',tray='QTrayIconMessageWindow')
+    roles = dict(center='Lumi & Friends · 控制中心',pet='Lumi & Friends',tray='QTrayIconMessageWindow',
+                 chat=('Lumi & Friends · 对话','Nori 小企鹅 · 对话','Milo 小水獭 · 对话',
+                       'Sora 小龙 · 对话','Lumi 北极狐 · 对话'))
     initial = {role:state(title) for role,title in roles.items()}
     if args.close:
         handle = initial[args.close]
@@ -69,7 +75,7 @@ def main():
         while any(result.values()) and time.monotonic() < deadline:
             time.sleep(.1)
             result = {role:state(title) for role,title in roles.items()}
-    for role,expect in (('pet',args.pet_visible),('center',args.center_visible)):
+    for role,expect in (('pet',args.pet_visible),('center',args.center_visible),('chat',args.chat_visible)):
         if expect:
             assert bool(result[role] and result[role]['visible']) == (expect == 'yes'), result
     if args.expect_exited:

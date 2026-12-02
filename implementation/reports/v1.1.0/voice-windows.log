@@ -1,0 +1,16 @@
+test_cancel_recording_and_pending_request_ignore_late_results (test_voice.VoiceTests.test_cancel_recording_and_pending_request_ignore_late_results) ... ok
+test_cancelling_does_not_open_second_mic_before_first_worker_exits (test_voice.VoiceTests.test_cancelling_does_not_open_second_mic_before_first_worker_exits) ... ok
+test_credential_origin_blocks_sending_old_key_after_service_change (test_voice.VoiceTests.test_credential_origin_blocks_sending_old_key_after_service_change) ... ok
+test_invalid_configuration_does_not_open_microphone (test_voice.VoiceTests.test_invalid_configuration_does_not_open_microphone) ... ok
+test_invalid_configuration_stops_existing_capture (test_voice.VoiceTests.test_invalid_configuration_stops_existing_capture) ... ok
+test_press_release_transcribes_for_review_and_never_auto_sends (test_voice.VoiceTests.test_press_release_transcribes_for_review_and_never_auto_sends) ... ok
+test_remote_errors_do_not_expose_raw_provider_body (test_voice.VoiceTests.test_remote_errors_do_not_expose_raw_provider_body) ... ok
+test_settings_key_is_separate_and_dialog_closure_cancels (test_voice.VoiceTests.test_settings_key_is_separate_and_dialog_closure_cancels) ... ok
+test_speech_uses_role_voice_optional_auto_read_and_cancellable_playback (test_voice.VoiceTests.test_speech_uses_role_voice_optional_auto_read_and_cancellable_playback) ... ok
+test_transport_forbids_redirect_and_aborts_without_callback (test_voice.VoiceTests.test_transport_forbids_redirect_and_aborts_without_callback) ... ok
+test_url_policy_and_multipart_contains_wav_and_model (test_voice.VoiceTests.test_url_policy_and_multipart_contains_wav_and_model) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.349s
+
+OK

@@ -1,0 +1,14 @@
+test_actions_route_only_user_bound_shortcuts (test_quick_menu.QuickMenuTests.test_actions_route_only_user_bound_shortcuts) ... ok
+test_editor_reorders_hides_icons_bindings_and_cancel (test_quick_menu.QuickMenuTests.test_editor_reorders_hides_icons_bindings_and_cancel) ... ok
+test_hover_delay_hold_departure_and_reduced_motion (test_quick_menu.QuickMenuTests.test_hover_delay_hold_departure_and_reduced_motion) ... ok
+test_mask_contains_only_enabled_buttons_and_preserves_pet_input (test_quick_menu.QuickMenuTests.test_mask_contains_only_enabled_buttons_and_preserves_pet_input) ... ok
+test_no_show_during_drag_dialog_recording_or_hidden_state (test_quick_menu.QuickMenuTests.test_no_show_during_drag_dialog_recording_or_hidden_state) ... ok
+test_note_starts_blank_and_saves_only_after_explicit_save (test_quick_menu.QuickMenuTests.test_note_starts_blank_and_saves_only_after_explicit_save) ... ok
+test_role_colors_and_all_explicit_icons (test_quick_menu.QuickMenuTests.test_role_colors_and_all_explicit_icons) ... ok
+test_six_buttons_fit_all_screen_corners_without_covering_pet (test_quick_menu.QuickMenuTests.test_six_buttons_fit_all_screen_corners_without_covering_pet) ... ok
+test_validation_fallback_and_shutdown (test_quick_menu.QuickMenuTests.test_validation_fallback_and_shutdown) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.114s
+
+OK

@@ -1,0 +1,2 @@
+{"center": {"hwnd": 786568, "pid": 436, "visible": true, "bounds": [206, 70, 1234, 804]}, "pet": {"hwnd": 393384, "pid": 436, "visible": true, "bounds": [1109, 578, 1419, 900]}, "tray": {"hwnd": 131180, "pid": 436, "visible": false, "bounds": [0, 0, 1080, 675]}, "chat": null}
+{"center": null, "pet": null, "tray": null, "chat": null}

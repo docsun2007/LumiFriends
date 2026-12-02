@@ -1,0 +1,13 @@
+test_backup_rejects_malformed_memory_records (test_memory.ExplicitMemory.test_backup_rejects_malformed_memory_records) ... ok
+test_backup_roundtrip_preserves_items_without_implicit_opt_in (test_memory.ExplicitMemory.test_backup_roundtrip_preserves_items_without_implicit_opt_in) ... ok
+test_chat_records_never_automatically_become_memory (test_memory.ExplicitMemory.test_chat_records_never_automatically_become_memory) ... ok
+test_default_off_and_explicit_add_does_not_enable_upload (test_memory.ExplicitMemory.test_default_off_and_explicit_add_does_not_enable_upload) ... ok
+test_draft_dialog_requires_save_and_inherits_parent_font (test_memory.ExplicitMemory.test_draft_dialog_requires_save_and_inherits_parent_font) ... ok
+test_limits_and_no_cross_kind_update_or_deletion (test_memory.ExplicitMemory.test_limits_and_no_cross_kind_update_or_deletion) ... ok
+test_parser_only_prepares_explicit_colon_request (test_memory.ExplicitMemory.test_parser_only_prepares_explicit_colon_request) ... ok
+test_selected_entries_edit_delete_and_restart (test_memory.ExplicitMemory.test_selected_entries_edit_delete_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.279s
+
+OK

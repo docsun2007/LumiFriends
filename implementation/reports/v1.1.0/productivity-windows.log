@@ -1,0 +1,16 @@
+test_concurrent_user_copy_is_never_overwritten (test_selection.SelectedText.test_concurrent_user_copy_is_never_overwritten) ... ok
+test_empty_original_stays_empty_instead_of_reusing_old_text (test_selection.SelectedText.test_empty_original_stays_empty_instead_of_reusing_old_text) ... ok
+test_large_clipboard_is_rejected_before_mutation (test_selection.SelectedText.test_large_clipboard_is_rejected_before_mutation) ... ok
+test_preview_limit_leaves_room_for_chat_instruction (test_selection.SelectedText.test_preview_limit_leaves_room_for_chat_instruction) ... ok
+test_rejected_send_retains_preview_and_text (test_selection.SelectedText.test_rejected_send_retains_preview_and_text) ... ok
+test_rich_formats_restored_when_copy_still_current (test_selection.SelectedText.test_rich_formats_restored_when_copy_still_current) ... ok
+test_apps_are_launched_as_one_argument_and_missing_target_is_rechecked (test_shortcuts.Shortcuts.test_apps_are_launched_as_one_argument_and_missing_target_is_rechecked) ... ok
+test_deleted_or_changed_preview_cannot_launch_stale_target (test_shortcuts.Shortcuts.test_deleted_or_changed_preview_cannot_launch_stale_target) ... ok
+test_exact_aliases_duplicate_protection_and_explicit_intent (test_shortcuts.Shortcuts.test_exact_aliases_duplicate_protection_and_explicit_intent) ... ok
+test_folder_and_url_use_desktop_services_without_a_shell (test_shortcuts.Shortcuts.test_folder_and_url_use_desktop_services_without_a_shell) ... ok
+test_imported_targets_reject_non_web_schemes_credentials_and_commands (test_shortcuts.Shortcuts.test_imported_targets_reject_non_web_schemes_credentials_and_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.173s
+
+OK

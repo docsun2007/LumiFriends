@@ -1,0 +1,11 @@
+test_chat_and_vague_requests_do_not_create_tasks (test_desktop_tasks.DesktopTasks.test_chat_and_vague_requests_do_not_create_tasks) ... ok
+test_contents_have_utf8_byte_limit (test_desktop_tasks.DesktopTasks.test_contents_have_utf8_byte_limit) ... ok
+test_no_symlink_files_or_parent_directory_escape (test_desktop_tasks.DesktopTasks.test_no_symlink_files_or_parent_directory_escape) ... skipped 'The environment did not create the requested symlinks'
+test_parse_explicit_requests_and_preserve_multiline_content (test_desktop_tasks.DesktopTasks.test_parse_explicit_requests_and_preserve_multiline_content) ... ok
+test_reject_paths_devices_executable_extensions_and_control_characters (test_desktop_tasks.DesktopTasks.test_reject_paths_devices_executable_extensions_and_control_characters) ... ok
+test_utf8_file_creation_and_collision_preserve_existing_bytes (test_desktop_tasks.DesktopTasks.test_utf8_file_creation_and_collision_preserve_existing_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK (skipped=1)
