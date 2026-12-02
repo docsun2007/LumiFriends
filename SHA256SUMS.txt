@@ -1,4 +1,3 @@
 7304ac4749aad1434f41b072f5832c7e208c32696ec51fedc95a7327f7a87008  LumiFriends-Portable-1.1.1-win-x64.zip
 7ef9afc7373dd8fe723d337331aa3c61f6ab7078893847d0c8b5fda233a989e5  LumiFriends-Setup-1.1.1.exe
-411900816f86a986394f13acd84aa49683f0931c251d0ab9f2b73e7726f1bc08  LumiFriends-Share-1.1.1.zip
-a00420bd915e79dddfadf0afee89d376c71a631cb1d079c02be3dc94e0727383  LumiFriends-Source-1.1.1.zip
+5511b00713a61c5be80c5f3add18831dbaac5fb23b948dec81d2f8267b264a02  LumiFriends-Source-1.1.1.zip
