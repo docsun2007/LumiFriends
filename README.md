@@ -33,7 +33,7 @@ Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支
 
 天气快速切城、过期预报显示、勿扰期间多项日程、托盘恢复、透明留白点击、语音静音和资料导入都重新检查并修复。文学日历可以「换一句」，季节新增跟随天气城市，聊天气泡可以单独关闭。卸载默认保留资料，也提供明确的清理选项。原有字体家族和四位角色素材继续保留。
 
-[本轮逐项验收](implementation/reports/1.1.1-验收报告.md) · [朋友圈截图与文案](docs/promo/README.md)
+[本轮逐项验收](implementation/reports/1.1.1-验收报告.md)
 
 ## 四位桌面伙伴
 
@@ -82,7 +82,7 @@ Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支
 
 双击桌宠，聊天小窗会出现在它身边。直接输入消息，**Enter 发送、Shift+Enter 换行**；生成中可以点“停止”。关闭小窗后桌宠继续陪伴，右键菜单的其他功能照常保留。
 
-![Nori 聊天小窗中的真实本地待办确认，保留消息时间与完整记录入口。](docs/promo/03-chat-task.png)
+![Nori 聊天小窗中的真实本地待办确认，保留消息时间与完整记录入口。](docs/images/chat-task-1.1.1.png)
 
 *1.1.1 Windows EXE 在 Wine 中实际运行：输入添加待办指令后先确认，确认前没有创建任务。此图展示本地功能，没有调用付费 AI。*
 
@@ -250,14 +250,14 @@ ChatGPT 与 OpenAI API 分别管理账单和额度。请以 API 控制台显示�
 
 ## 界面实拍
 
-![1.1.1 实际运行的专注计时、便签与阅读中的 Nori。](docs/promo/05-focus-notes.png)
+![1.1.1 实际运行的专注计时、便签与阅读中的 Nori。](docs/images/focus-notes-1.1.1.png)
 
-*1.1.1 的实际专注与便签界面。兼容环境可能使用字体回退，Windows 程序继续沿用原有字体设置。更多 [五张截图与朋友圈文案](docs/promo/README.md)。*
+*1.1.1 的实际专注与便签界面。兼容环境可能使用字体回退，Windows 程序继续沿用原有字体设置。*
 
 <details>
 <summary>展开天气页和托盘菜单截图</summary>
 
-![上海真实天气及来源、模型时刻与获取时刻。](docs/promo/04-weather.png)
+![上海真实天气及来源、模型时刻与获取时刻。](docs/images/weather-panel-1.1.1.png)
 
 *1.1.1 的上海真实天气查询，原始 API 响应保存在验收记录。首次启动仍由用户先选城市。*
 

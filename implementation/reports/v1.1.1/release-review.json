@@ -110,5 +110,15 @@
       "01-desktop-menu.png": "d3f9f1ee1046dc6c25268895b55b839647ae80d782e9ab5f0603f3297cf621af",
       "03-chat-task.png": "2683fab291b44d8808226a395c153245261737a3ae467068a3a65b859df7e7f7"
     }
+  },
+  "documentation_cleanup": {
+    "scope": "Current documentation cleanup after original release review; no application code change",
+    "removed_public_directory": "docs/promo",
+    "retained_function_images": {
+      "docs/promo/03-chat-task.png": "docs/images/chat-task-1.1.1.png",
+      "docs/promo/04-weather.png": "docs/images/weather-panel-1.1.1.png",
+      "docs/promo/05-focus-notes.png": "docs/images/focus-notes-1.1.1.png"
+    },
+    "note": "Earlier path and SHA records above describe the review at its recorded time, not current download links."
   }
 }

@@ -5,7 +5,6 @@
 - [便携 ZIP](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Portable-1.1.1-win-x64.zip)：完整解压后双击 LumiFriends/LumiFriends.exe，保留 _internal 文件夹。
 - [安装 EXE](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Setup-1.1.1.exe)：当前用户安装，可选桌面快捷方式，不需另装 Python。
 - [完整源码 ZIP](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Source-1.1.1.zip)、[SHA256SUMS](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/SHA256SUMS.txt)。
-- [朋友圈截图与文案](../docs/promo/README.md)；[素材 ZIP](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Share-1.1.1.zip)。
 
 关闭桌宠或控制中心后继续驻留托盘；从托盘显示、控制中心“找回桌宠”或 Ctrl+Alt+L 恢复，只有“退出程序”完全结束。升级前先退出，再安装或解压新版；用户内容继续保留。卸载默认保留内容，清除选项需明确勾选并再次确认。
 

@@ -1,146 +1,115 @@
 {
-  "at_utc": "2026-12-02T11:28:23.734332+00:00",
+  "at_utc": "2026-12-02T12:25:04.859524+00:00",
+  "scope": "Documentation-only cleanup; application tests not rerun",
   "file": "README.md",
   "relative_links": [
     {
       "link": "docs/images/lumi-friends-hero.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/用户说明.md",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/reports/1.1.1-验收报告.md",
-      "exists": false,
-      "expected_pending_root": true
+      "exists": true
     },
     {
       "link": "CHANGELOG.md",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/reports/1.1.1-验收报告.md",
-      "exists": false,
-      "expected_pending_root": true
-    },
-    {
-      "link": "docs/promo/README.md",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "docs/images/penguin.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "docs/images/otter.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "docs/images/dragon.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "docs/images/lumi.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
-      "link": "docs/images/ring-penguin.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/ring-penguin.png",
+      "exists": true
     },
     {
-      "link": "docs/images/ring-otter.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/ring-otter.png",
+      "exists": true
     },
     {
-      "link": "docs/images/ring-dragon.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/ring-dragon.png",
+      "exists": true
     },
     {
-      "link": "docs/images/ring-lumi.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/ring-lumi.png",
+      "exists": true
     },
     {
       "link": "docs/images/quick-menu-editor.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
-      "link": "docs/images/mini-chat.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/chat-task-1.1.1.png",
+      "exists": true
     },
     {
       "link": "docs/images/proactive-bubble.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "docs/images/weather-scenes.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/用户说明.md",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "docs/images/ai-settings.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
-      "link": "docs/images/control-center.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/focus-notes-1.1.1.png",
+      "exists": true
     },
     {
-      "link": "docs/images/weather-panel.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "link": "docs/images/weather-panel-1.1.1.png",
+      "exists": true
     },
     {
       "link": "docs/images/tray-menu.webp",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/reports/1.1.1-验收报告.md",
-      "exists": false,
-      "expected_pending_root": true
+      "exists": true
     },
     {
       "link": "implementation/reports/逐项功能矩阵.csv",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/reports/BUILD_INFO.md",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "implementation/THIRD_PARTY.md",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     },
     {
       "link": "research/ART_PROVENANCE.json",
-      "exists": true,
-      "expected_pending_root": false
+      "exists": true
     }
   ],
   "unexpected_missing": []
