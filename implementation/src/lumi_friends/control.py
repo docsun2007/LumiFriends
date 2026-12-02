@@ -427,9 +427,12 @@ class Center(QWidget):
             diff = (zoned.utcoffset()-host.utcoffset()).total_seconds()/3600
             diff_label = f'{diff:+g} 小时' if diff else '与作息时区相同'
             data,_,status = self.weather.record(city['id'])
-            day = next(rows_by_time(data.get('daily')),None) if data else None
+            day = next((row for row in rows_by_time(data.get('daily'))
+                        if provider_day(row['time'],data,'%Y-%m-%d') == zoned.date().isoformat()),None) if data else None
             solar = ' · 日出／日落 ' + local_timestamp(day.get('sunrise'),city,'%H:%M') + '／' + local_timestamp(day.get('sunset'),city,'%H:%M') if day else ''
-            lines.append(f"{city['name']}  ·  {zoned:%Y-%m-%d %H:%M:%S %Z}  ·  {diff_label}{solar}")
+            period = ('深夜' if zoned.hour < 6 else '早晨' if zoned.hour < 10 else
+                      '白天' if zoned.hour < 18 else '傍晚' if zoned.hour < 22 else '夜晚')
+            lines.append(f"{city['name']}  ·  {zoned:%Y-%m-%d %H:%M:%S %Z}  ·  {period} · {diff_label}{solar}")
         if not lines:
             lines = ['暂无独立时钟。可把天气城市加入时钟，或直接新增 IANA 时区。']
         self.clocklist.clear()
@@ -488,7 +491,9 @@ class Center(QWidget):
             return
         c = data['current']
         units = data.get('current_units',{})
-        daily = list(rows_by_time(data.get('daily')))
+        reference = c.get('time',0) if state == 'test' else datetime.now(timezone.utc).timestamp()
+        today = datetime.fromtimestamp(reference,ZoneInfo(city['timezone'])).date().isoformat()
+        daily = [row for row in rows_by_time(data.get('daily')) if provider_day(row['time'],data,'%Y-%m-%d') >= today]
         d = daily[0] if daily else {}
         temp = lambda value:convert_temp(value,self.s['weather']['temperature_unit'])
         name = NAMES[CODE_CATEGORY.get(c.get('weather_code'),'unknown')]
@@ -506,9 +511,10 @@ class Center(QWidget):
                   f"{source} · 数据时刻 {forecast} · 获取时间 {fetched}")
         if state == 'stale' and city['id'] in self.weather.error:
             detail += '\n' + self.weather.error[city['id']]
+        hourly = [h for h in rows_by_time(data.get('hourly')) if h['time'] >= reference][:24]
+        if len(daily) < 7 or not hourly:
+            detail += f'\n预报可用范围：未来 {len(daily[:7])} 天、{len(hourly)} 个小时；缺失时段不会用旧预报补齐。'
         self.weather_card.setText(detail)
-        now = c.get('time',0)
-        hourly = [h for h in rows_by_time(data.get('hourly')) if h['time'] >= now][:24]
         fill_table(self.hour_table,[(local_timestamp(h['time'],city,'%m-%d %H:%M %Z'),
                   NAMES[CODE_CATEGORY.get(h.get('weather_code'),'unknown')],temp(h.get('temperature_2m')),
                   measured(h.get('precipitation_probability'),'%'),measured(h.get('precipitation'),' mm',1)) for h in hourly])
@@ -570,7 +576,8 @@ class Center(QWidget):
         lay.addWidget(self.quote)
         self.entry_tabs(lay,[('note','桌面便签'),('book','书架'),('quote','摘录'),
                              ('reflection','读书感悟'),('idea','创作灵感')])
-        buttons(lay,[('新建桌面便签',self.c.quick_note),('导出文字',self.export_text)])
+        buttons(lay,[('换一句',lambda:self.update_quote(force=True)),
+                     ('新建桌面便签',self.c.quick_note),('导出文字',self.export_text)])
 
     def export_text(self):
         name,_ = QFileDialog.getSaveFileName(self,'导出阅读与灵感','Lumi-阅读与灵感.txt','文本 (*.txt)')
@@ -586,8 +593,8 @@ class Center(QWidget):
         self.update_quote()
         self.c.content_changed()
 
-    def update_quote(self):
-        sentence,by = daily_sentence(self.store)
+    def update_quote(self,force=False):
+        sentence,by = daily_sentence(self.store,force=force)
         self.quote.setText(f'文学日历 · {local_time(self.s):%m 月 %d 日}\n{sentence}\n{by}')
 
     def build_wardrobe(self):
@@ -797,7 +804,8 @@ class Center(QWidget):
         self.spin(behavior,'降雨提醒展望（小时）',('weather','rain_hours'),1,12)
         self.choose(behavior,'季节主题',('theme',),[('随月份','auto'),('关闭','off'),('春','spring'),
             ('夏','summer'),('秋','autumn'),('冬','winter'),('节日','party')])
-        self.choose(behavior,'季节按地区',('hemisphere',),[('北半球','north'),('南半球','south')])
+        self.choose(behavior,'季节按地区',('hemisphere',),
+                    [('跟随天气城市（未选城市按北半球）','auto'),('北半球','north'),('南半球','south')])
         self.spin(behavior,'空闲后入睡（分钟）',('behavior','idle_sleep_after_seconds'),1,240,scale=60)
         self.text_setting(behavior,'作息 IANA 时区（可留空）',('schedule_zone',),is_zone=True)
 
@@ -1083,7 +1091,16 @@ class Center(QWidget):
         for dialog in tuple(self.c.tool_dialogs.values()):
             dialog.close()
         self.c.quick_menu.close_notes()
+        if self.c.action_dialog:
+            self.c.action_dialog.reject()
+        if self.c.file_dialog:
+            self.c.file_dialog.reject()
         self.chat.clear()
+        self.c.deferred.clear()
+        self.s['deferred_notifications'] = {}
+        self.c.reminder_text = ''
+        self.c.pet.bubble_text = ''
+        self.c.pet.update()
         with self.store.db:
             self.store.db.execute("DELETE FROM entry WHERE kind <> 'focus'")
         for slot in self.s.get('quick_menu',{}).get('slots',[]):

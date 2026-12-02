@@ -1,0 +1,31 @@
+test_failure_modes_preserve_success_timestamp_and_mark_cache_stale (test_weather_audit_review.WeatherLifecycleAudit.test_failure_modes_preserve_success_timestamp_and_mark_cache_stale) ... WARNING:root:Weather request failed: HTTP=0 status=请求超时
+WARNING:root:Weather request failed: HTTP=503 status=服务返回 HTTP 503
+WARNING:root:Weather request failed: HTTP=429 status=服务返回 HTTP 429
+WARNING:root:Weather request failed: HTTP=200 status=天气服务返回了无法识别的数据
+ok
+test_late_canceled_city_response_cannot_replace_selected_city (test_weather_audit_review.WeatherLifecycleAudit.test_late_canceled_city_response_cannot_replace_selected_city) ... ok
+test_malformed_weather_code_is_unknown_without_crashing_success_callback (test_weather_audit_review.WeatherLifecycleAudit.test_malformed_weather_code_is_unknown_without_crashing_success_callback) ... ok
+test_out_of_range_model_timestamp_cannot_replace_valid_cache (test_weather_audit_review.WeatherLifecycleAudit.test_out_of_range_model_timestamp_cannot_replace_valid_cache) ... WARNING:root:Weather request failed: HTTP=200 status=天气服务返回了无法识别的数据
+ok
+test_parameter_error_does_not_schedule_an_automatic_retry (test_weather_audit_review.WeatherLifecycleAudit.test_parameter_error_does_not_schedule_an_automatic_retry) ... WARNING:root:Weather request failed: HTTP=400 status=服务返回 HTTP 400
+ok
+test_rate_limit_honors_retry_after_and_stops_automatic_retry_after_two_attempts (test_weather_audit_review.WeatherLifecycleAudit.test_rate_limit_honors_retry_after_and_stops_automatic_retry_after_two_attempts) ... WARNING:root:Weather request failed: HTTP=429 status=服务返回 HTTP 429
+WARNING:root:Weather request failed: HTTP=503 status=服务返回 HTTP 503
+WARNING:root:Weather request failed: HTTP=503 status=服务返回 HTTP 503
+ok
+test_repeated_refresh_is_coalesced_while_pending_and_for_thirty_seconds (test_weather_audit_review.WeatherLifecycleAudit.test_repeated_refresh_is_coalesced_while_pending_and_for_thirty_seconds) ... ok
+test_return_to_canceled_uncached_city_restarts_fetch_without_fifteen_minute_gap (test_weather_audit_review.WeatherLifecycleAudit.test_return_to_canceled_uncached_city_restarts_fetch_without_fifteen_minute_gap) ... ok
+test_untrusted_threshold_types_fall_back_to_safe_defaults (test_weather_audit_review.WeatherLifecycleAudit.test_untrusted_threshold_types_fall_back_to_safe_defaults) ... ok
+test_future_rain_deduplicates_and_stale_disabled_quiet_data_never_notifies (test_weather_controller_audit.WeatherControllerAudit.test_future_rain_deduplicates_and_stale_disabled_quiet_data_never_notifies) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_all_display_and_behavior_consumers_receive_canonical_units (test_weather_units.WeatherUnits.test_all_display_and_behavior_consumers_receive_canonical_units) ... ok
+test_missing_units_bad_values_and_unknown_codes_remain_unknown (test_weather_units.WeatherUnits.test_missing_units_bad_values_and_unknown_codes_remain_unknown) ... ok
+test_recent_fetch_of_old_model_data_is_stale_and_cannot_drive_actions (test_weather_units.WeatherUnits.test_recent_fetch_of_old_model_data_is_stale_and_cannot_drive_actions) ... ok
+test_sunrise_fallback_uses_current_provider_day_and_unknown_stays_unknown (test_weather_units.WeatherUnits.test_sunrise_fallback_uses_current_provider_day_and_unknown_stays_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.474s
+
+OK

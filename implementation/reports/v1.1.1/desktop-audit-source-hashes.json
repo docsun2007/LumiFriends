@@ -1,0 +1,13 @@
+{
+  "at_utc": "2026-12-02T11:21:05.535860+00:00",
+  "files": {
+    "src/lumi_friends/desktop_tasks.py": "45cd9ae59c64befb1256fc7538ca847cf5c80b5ea5b13640d916db100a2e23f6",
+    "src/lumi_friends/selection.py": "f2d2a157b86dbf61212b12033e576083ad6b93323e848d4362747cb04439eb02",
+    "src/lumi_friends/shortcuts.py": "f3587259733d7ae25bc2f44b8f6162706ff365f86a35535627b65e35e6faf084",
+    "tests/check_lifecycle_acceptance.py": "d23801db8735111720e1f2db16e71584f075723b1577302a0f430a42b35f7bc2",
+    "tests/test_windows_runtime_contracts.py": "7c3a5f4b315f42e3732542be02a4ae2f4ff159b26594318b92733c76d31f0ec4",
+    "tests/test_desktop_tasks.py": "1cb60022c711c373f652829b9759f8af396456040352bce12c0995ff3108a4f0",
+    "tests/test_selection.py": "653159ceca869331caf2b014c389a4de3c885fb0eeb48ce4eb178a4de294fc8a",
+    "tests/test_shortcuts.py": "0a6f6e85da29de520e050d7d650c71fadce2c26deb29a3f9b1b31b71cbc349e8"
+  }
+}

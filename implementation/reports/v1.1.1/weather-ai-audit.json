@@ -1,0 +1,307 @@
+{
+  "audit": "F048-F066 and F094-F097",
+  "at_utc": "2026-12-02T11:22:20.326342+00:00",
+  "environments": [
+    "Linux Qt offscreen",
+    "Windows CPython 3.12 / Wine / Qt offscreen"
+  ],
+  "real_external": [
+    "Open-Meteo geocoding and forecast, five calls per recorded live run"
+  ],
+  "secrets_used": false,
+  "live_ai_test": false,
+  "automated_tests_each_environment": 64,
+  "source_sha256": {
+    "implementation/src/lumi_friends/weather.py": "e916e88ec82f33f58acd87fbf394ae3461f882705669377842f8ac66aa3f71fe",
+    "implementation/src/lumi_friends/chat.py": "ea350c2c99be06a9fde11d449cafb4d5aa10c205ec5cb04f909be2689f685d19",
+    "implementation/src/lumi_friends/ai_profiles.py": "6cfb6274043a18caa4f75bfde07d8c151797e73c9d79e72fce0a39cc6fcf6605"
+  },
+  "features": [
+    {
+      "id": "F048",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "青岛和温哥华真实Qt HTTP当前天气；原始响应、模型/抓取时刻、返回单位、详情数值逐项核对。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-boundaries.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F049",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "中文/拼音/英文真实地理查询；两国城市明确选择、切换、排序、删除和Store重开持久化。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F050",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "真实天气胶囊显示；Qt点击进入详情；关闭胶囊后角色保持可见；角色切换不增加请求。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F051",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "真实详情与响应/胶囊同源；温度、时刻、来源核对；异常单位和缺值归为未知。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-boundaries.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F052",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "未来24小时，抽查第1/12/24行时刻温度；DST边界规则测试通过。过往小时筛选修复由root控制中心集成。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F053",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "真实两城市7日预报；provider日期语义/年界测试通过。少于7日解释和跨日旧行筛选由root集成。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F054",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "晴天码与未知码分类、四角色环境共享：数据/自动测试PASS。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "本代理未独立完成四角色相关自然动作与道具锚点目视验收；需合并root图形代理本轮矩阵证据。不是未实现，也不能把规则测试称为视觉全通过。"
+    },
+    {
+      "id": "F055",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "雨/毛毛雨/冻雨/雷暴区分，局部雨具实现静态复核：数据/自动测试PASS。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "本代理未独立完成四角色相关自然动作与道具锚点目视验收；需合并root图形代理本轮矩阵证据。不是未实现，也不能把规则测试称为视觉全通过。"
+    },
+    {
+      "id": "F056",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "雪类天气码与未来雨提醒排雪规则：数据/自动测试PASS。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "本代理未独立完成四角色相关自然动作与道具锚点目视验收；需合并root图形代理本轮矩阵证据。不是未实现，也不能把规则测试称为视觉全通过。"
+    },
+    {
+      "id": "F057",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "风速/阵风单位统一、阈值与滞回：数据/自动测试PASS。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "本代理未独立完成四角色相关自然动作与道具锚点目视验收；需合并root图形代理本轮矩阵证据。不是未实现，也不能把规则测试称为视觉全通过。"
+    },
+    {
+      "id": "F058",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "真实青岛/温哥华昼夜字段、当日太阳回退、DST规则：数据/自动测试PASS。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "本代理未独立完成四角色相关自然动作与道具锚点目视验收；需合并root图形代理本轮矩阵证据。不是未实现，也不能把规则测试称为视觉全通过。"
+    },
+    {
+      "id": "F059",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "冷热单位/阈值/滞回/缺值和提示触发路径：数据/自动测试PASS。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "本代理未独立完成四角色相关自然动作与道具锚点目视验收；需合并root图形代理本轮矩阵证据。不是未实现，也不能把规则测试称为视觉全通过。"
+    },
+    {
+      "id": "F060",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "实际Controller注入未来预报，确认“可能”文案、3小时去重、关闭/勿扰/旧模型数据/缺失概率均不新增提醒。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-boundaries.log"
+      ],
+      "remaining": "注入测试，不声称测试时真实地点即将降雨。"
+    },
+    {
+      "id": "F061",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "真实抓取和数据时刻分别保存；失败不刷新成功时间；模型已旧时即使刚抓取也不能标fresh。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F062",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "缓存错误与老化自动验证；旧缓存不驱动动作，>24h不可用；未知码不映射晴天。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": "故障为本机错误服务器/响应注入，不是拔断网络物理链路。"
+    },
+    {
+      "id": "F063",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "Qt异步请求；30秒合并、429 Retry-After、有限重试、坏JSON、旧响应代次隔离、A→B→A取消恢复。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F064",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "真实两城市太阳时刻按IANA显示；缺失/超范围时刻未知；太阳回退匹配当前提供方日界。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json",
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F065",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "所有配置WMO码（包括97）与未知/非标量/布尔值回退；幻想彩蛋不修改天气快照，测试入口默认关闭。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "F066",
+      "status": "NOT_RUN",
+      "implemented": true,
+      "verified": "四角色读取相同真实天气环境且切换不发请求；自动衣饰/专注叠层代码复核。",
+      "evidence": [
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "四角色×晴雨雪风夜冷热与专注阅读叠层的画面锚定/动画验收交root图形代理，需合并其本轮证据。"
+    },
+    {
+      "id": "F094",
+      "status": "IMPLEMENTED_PENDING_EXTERNAL",
+      "implemented": true,
+      "verified": "本机真实Qt HTTP服务器验证JSON/SSE、停止/迟到响应、401/429/503/超时/拒绝连接/坏JSON/截断SSE，未返回假成功。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": "没有用户服务密钥；未调用真实收费AI提供方。"
+    },
+    {
+      "id": "F095",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "多配置UUID隔离、origin/服务类型绑定、迁移、切换、导入、删除；本轮Windows API真实DPAPI加解密独立往返，备份/配置无测试密钥。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "credentials-windows.json",
+        "credentials-windows.log"
+      ],
+      "remaining": "DPAPI运行在Windows Python/Wine；原生Windows跨机器/跨用户拒绝解密未实测。"
+    },
+    {
+      "id": "F096",
+      "status": "PASS",
+      "implemented": true,
+      "verified": "四角色persona/关闭开关；20条当前会话上限；metadata不上传；主动天气与本地任务不进context；切换/重启不跨服务上传旧会话。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log"
+      ],
+      "remaining": "完整UI上下文勾选/长期记忆有productivity集成报告；本代理本轮主要验证传输与密钥边界。"
+    },
+    {
+      "id": "F097",
+      "status": "IMPLEMENTED_PENDING_EXTERNAL",
+      "implemented": true,
+      "verified": "天气/地理/AI错误可见，缓存不伪造fresh；无AI配置本地功能可用。",
+      "evidence": [
+        "weather-ai-linux-tests.log",
+        "weather-ai-wine-tests.log",
+        "weather-live/result.json",
+        "weather-live-wine-offscreen/result.json"
+      ],
+      "remaining": "媒体/音频的外部权限与硬件验证由对应代理报告；真实AI服务未配置。"
+    }
+  ]
+}

@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/docsun2007/LumiFriends/releases/tag/v1.1.0"><strong>下载 Windows 预览版</strong></a>
+  <a href="https://github.com/docsun2007/LumiFriends/releases/tag/v1.1.1"><strong>下载 Windows 预览版</strong></a>
   · <a href="implementation/用户说明.md">中文使用说明</a>
-  · <a href="implementation/reports/1.1.0-验收报告.md">验收报告</a>
+  · <a href="implementation/reports/1.1.1-验收报告.md">验收报告</a>
 </p>
 
 Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支持真实天气联动、专注计时、便签书架、16 个角色彩蛋与可选 AI 对话。
@@ -18,16 +18,22 @@ Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支
 
 | 版本 | 启动方式 |
 | --- | --- |
-| [Windows x64 安装版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.0-downloads/LumiFriends-Setup-1.1.0.exe) | 双击安装程序。从开始菜单启动，或在安装时选择创建桌面快捷方式。 |
-| [Windows x64 便携版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.0-downloads/LumiFriends-Portable-1.1.0-win-x64.zip) | 解压整个 ZIP，进入 `LumiFriends` 文件夹，双击 `LumiFriends.exe`。保留旁边的 `_internal` 文件夹。 |
+| [Windows x64 安装版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Setup-1.1.1.exe) | 双击安装程序。从开始菜单启动，或在安装时选择创建桌面快捷方式。 |
+| [Windows x64 便携版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Portable-1.1.1-win-x64.zip) | 解压整个 ZIP，进入 `LumiFriends` 文件夹，双击 `LumiFriends.exe`。保留旁边的 `_internal` 文件夹。 |
 
-[全部下载文件与校验值](https://github.com/docsun2007/LumiFriends/tree/v1.1.0-downloads) · [更新记录](CHANGELOG.md)
+[全部下载文件与校验值](https://github.com/docsun2007/LumiFriends/tree/v1.1.1-downloads) · [更新记录](CHANGELOG.md)
 
-**当前版本 1.1.0**，双击聊天、悬停快捷按钮、角色主动气泡一起加入；还支持多 AI 配置、聊天提醒与待办、可管理的长期记忆、快捷启动、选中文字处理、语音和桌面文件任务。升级时先从托盘选择“退出程序”，再安装新版或把便携版解压到新文件夹；原有待办、书架、设置和角色选择会继续保留。
+**当前版本 1.1.1**，双击聊天、悬停快捷按钮、角色主动气泡一起加入；还支持多 AI 配置、聊天提醒与待办、可管理的长期记忆、快捷启动、选中文字处理、语音和桌面文件任务。升级时先从托盘选择“退出程序”，再安装新版或把便携版解压到新文件夹；原有待办、书架、设置和角色选择会继续保留。
 
 首次启动会显示 **Nori 小企鹅**，并打开城市选择界面。可以点击 **青岛**、**上海**，也可以搜索其他城市；选择后开始查询真实天气。按住角色即可拖动，**双击角色打开聊天小窗**；右键角色或系统托盘图标仍可打开控制中心、切换角色、开始专注。
 
 点 **×** 只隐藏对应窗口，桌宠仍驻留在系统托盘，正在运行的计时会继续。通过托盘或默认快捷键 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> 找回桌宠。要结束进程，在菜单中选 **退出程序**。
+
+## 1.1.1：把日常使用的边界补齐
+
+天气快速切城、过期预报显示、勿扰期间多项日程、托盘恢复、透明留白点击、语音静音和资料导入都重新检查并修复。文学日历可以「换一句」，季节新增跟随天气城市，聊天气泡可以单独关闭。卸载默认保留资料，也提供明确的清理选项。原有字体家族和四位角色素材继续保留。
+
+[本轮逐项验收](implementation/reports/1.1.1-验收报告.md) · [朋友圈截图与文案](docs/promo/README.md)
 
 ## 四位桌面伙伴
 
@@ -57,9 +63,9 @@ Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支
 
 | Nori · 围巾暖黄 | Milo · 柔和蓝绿 |
 | :---: | :---: |
-| <img src="docs/images/ring-penguin.webp" alt="Nori 与六个暖黄色快捷按钮" width="350"> | <img src="docs/images/ring-otter.webp" alt="Milo 与六个蓝绿色快捷按钮" width="350"> |
+| <img src="docs/images/ring-penguin.png" alt="Nori 与六个暖黄色快捷按钮" width="350"> | <img src="docs/images/ring-otter.png" alt="Milo 与六个蓝绿色快捷按钮" width="350"> |
 | **Sora · 书页暖色** | **Lumi · 冰蓝色** |
-| <img src="docs/images/ring-dragon.webp" alt="Sora 与六个暖棕色快捷按钮" width="350"> | <img src="docs/images/ring-lumi.webp" alt="Lumi 与六个冰蓝色快捷按钮" width="350"> |
+| <img src="docs/images/ring-dragon.png" alt="Sora 与六个暖棕色快捷按钮" width="350"> | <img src="docs/images/ring-lumi.png" alt="Lumi 与六个冰蓝色快捷按钮" width="350"> |
 
 *四角色环绕按钮来自 Windows Qt 程序在 Wine 中的实际画面；背景与字体回退受测试环境影响，程序未更换原有字体。切换角色保留按钮配置。*
 
@@ -76,9 +82,9 @@ Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支
 
 双击桌宠，聊天小窗会出现在它身边。直接输入消息，**Enter 发送、Shift+Enter 换行**；生成中可以点“停止”。关闭小窗后桌宠继续陪伴，右键菜单的其他功能照常保留。
 
-![Nori 的聊天小窗，保留角色名字、消息时间与完整聊天记录入口。](docs/images/mini-chat.webp)
+![Nori 聊天小窗中的真实本地待办确认，保留消息时间与完整记录入口。](docs/promo/03-chat-task.png)
 
-*Windows Qt 程序在 Wine 中运行的聊天小窗；使用本机模拟回复检查界面，不代表真实 AI 服务验收。*
+*1.1.1 Windows EXE 在 Wine 中实际运行：输入添加待办指令后先确认，确认前没有创建任务。此图展示本地功能，没有调用付费 AI。*
 
 小窗和控制中心 **AI 对话** 共用聊天记录。点击小窗里的 **完整聊天记录** 可以打开大窗口继续阅读与聊天。从 1.1.0 开始，最近最多 500 条消息保存在本机，重启后仍可查看，记录保留当时说话的角色与时间。清空聊天记录会同时清空两个界面。
 
@@ -244,16 +250,16 @@ ChatGPT 与 OpenAI API 分别管理账单和额度。请以 API 控制台显示�
 
 ## 界面实拍
 
-![在 Wine 中实际运行的 Windows 版控制中心。Nori 小企鹅显示在窗口内和桌面右下角。](docs/images/control-center.webp)
+![1.1.1 实际运行的专注计时、便签与阅读中的 Nori。](docs/promo/05-focus-notes.png)
 
-*控制中心，截取自 1.0.2 Windows 构建在 Wine 中的实际运行画面。兼容环境可能使用字体回退，Windows 程序继续沿用原有字体设置。*
+*1.1.1 的实际专注与便签界面。兼容环境可能使用字体回退，Windows 程序继续沿用原有字体设置。更多 [五张截图与朋友圈文案](docs/promo/README.md)。*
 
 <details>
 <summary>展开天气页和托盘菜单截图</summary>
 
-![首次城市选择界面，提供青岛、上海和搜索其他城市入口。](docs/images/weather-panel.webp)
+![上海真实天气及来源、模型时刻与获取时刻。](docs/promo/04-weather.png)
 
-*首次城市选择界面，截取自 1.0.2 Windows 构建在 Wine 中的实际运行画面。*
+*1.1.1 的上海真实天气查询，原始 API 响应保存在验收记录。首次启动仍由用户先选城市。*
 
 ![Windows 构建在 Wine 中显示的托盘菜单，可切换角色、打开控制中心以及退出程序。](docs/images/tray-menu.webp)
 
@@ -263,7 +269,9 @@ ChatGPT 与 OpenAI API 分别管理账单和额度。请以 API 控制台显示�
 
 ## 构建与测试状态
 
-目标平台为 Windows 10（1809 或更高版本）及 Windows 11 x64。1.1.0 是未签名的预览版。本次升级的验证范围包括聊天小窗、共享记录、主动问候、文件确认、多配置隔离、提醒和待办、专注、记忆、快捷入口、文字处理、语音协议及悬停按钮；各项实际结果和证据见验收报告。1.0.2 的真实天气、托盘与安装复测保留为历史证据。原生 Windows 多屏和混合 DPI、真实麦克风与扬声器、真实 AI／语音账号及部分动画过渡仍有未验收项。[验收报告](implementation/reports/1.1.0-验收报告.md) · [105 项功能矩阵](implementation/reports/逐项功能矩阵.csv)
+原始 105 项功能中，**94 项已实现、11 项部分实现**；部分角色动作与美术细节仍需完善，F102 的 250 MiB 内存目标在本轮 Wine 实测中未达到。本轮共 181 项自动测试：Linux 180 通过、1 跳过；Windows Python/Wine 179 通过、2 跳过。自动测试通过不代表所有功能已在原生 Windows 和真实硬件上完成验收。
+
+目标平台为 Windows 10（1809 或更高版本）及 Windows 11 x64。1.1.1 是未签名的预览版。本次升级的验证范围包括聊天小窗、共享记录、主动问候、文件确认、多配置隔离、提醒和待办、专注、记忆、快捷入口、文字处理、语音协议及悬停按钮；各项实际结果和证据见验收报告。本轮重新查询了 Open-Meteo 并核对数据；自动测试、兼容层实际程序检查与未完成项在报告中分别记录。原生 Windows 多屏和混合 DPI、真实麦克风与扬声器、真实 AI／语音账号及部分动画过渡仍有未验收项。[验收报告](implementation/reports/1.1.1-验收报告.md) · [105 项功能矩阵](implementation/reports/逐项功能矩阵.csv)
 
 项目使用 Python、PySide6 和 SQLite。Windows 打包需要 **CPython 3.12.10 x64** 和 **NSIS 3.11**。在仓库根目录执行以下 PowerShell 命令。
 

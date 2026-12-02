@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDateEdit, QDialog, QDialog
     QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
     QMessageBox, QPushButton, QSpinBox, QTabWidget, QTextEdit, QVBoxLayout, QWidget)
 
-from .data import event_label, event_occurrence, local_time
+from .data import event_label, event_occurrence, local_time, validate_wall_clock
 
 FIELDS = {
     'task': [('title','任务','line'),('day','日期','date'),('body','备注','text')],
@@ -146,18 +146,21 @@ class EntryEditor(QDialog):
                 out[key] = w.currentData()
             else:
                 out[key] = w.text().strip()
-        if not out['title'] and self.kind in ('note','quote','idea','reflection'):
+        if not out['title'] and self.kind == 'quote':
+            out['title'] = '出处未填写'
+        if not out['title'] and self.kind in ('note','idea','reflection'):
             out['title'] = (out['body'].splitlines() or [''])[0][:50]
         if not out['title'] or (self.kind == 'quote' and not out['body']):
             QMessageBox.information(self,'请补充内容','填写标题或正文后再保存。')
             return
         if self.kind == 'event':
             try:
-                ZoneInfo(out['zone'])
+                zone = ZoneInfo(out['zone'])
                 if out['hour']:
                     out['hour'] = datetime.strptime(out['hour'],'%H:%M').strftime('%H:%M')
-            except (ValueError, ZoneInfoNotFoundError):
-                QMessageBox.warning(self,'日期设置无效','请填写有效的 IANA 时区与 HH:mm 时刻。')
+                    validate_wall_clock(datetime.fromisoformat(out['day']+'T'+out['hour']).replace(tzinfo=zone))
+            except (ValueError, ZoneInfoNotFoundError) as error:
+                QMessageBox.warning(self,'日期设置无效','请填写有效的 IANA 时区与 HH:mm 时刻。\n'+str(error))
                 return
         self.store.put(self.kind,out,self.entry.get('id'))
         self.accept()
@@ -247,6 +250,9 @@ class EntryList(QWidget):
             self.detail.clear()
             return
         meta = [(e.get('author','')),e.get('page',''),e.get('memo','')]
+        if self.kind == 'quote':
+            meta = [e.get('author') or '作者未填写',
+                    e.get('title') or '出处未填写',e.get('page',''),e.get('memo','')]
         if self.kind == 'event':
             now = local_time(self.store.settings)
             when = event_occurrence(e,now)
@@ -356,17 +362,22 @@ class Note(QWidget):
         super().closeEvent(event)
 
 
-def daily_sentence(store):
+def daily_sentence(store, force=False):
     today = local_time(store.settings).date().isoformat()
     rows = sorted(store.rows('quote'),key=lambda e:e['id'])
     if rows:
         cache = store.settings.get('daily_quote',{})
         chosen = next((x for x in rows if cache.get('date') == today and x['id'] == cache.get('id')),None)
-        if not chosen:
+        if force and chosen and len(rows) > 1:
+            chosen = rows[(rows.index(chosen)+1) % len(rows)]
+            store.settings['daily_quote'] = dict(date=today,id=chosen['id'])
+            store.save()
+        elif not chosen:
             offset = int.from_bytes(hashlib.sha256(today.encode()).digest()[:4],'big') % len(rows)
             chosen = rows[offset]
             store.settings['daily_quote'] = dict(date=today,id=chosen['id'])
             store.save()
-        description = ' · '.join(v for v in (chosen.get('author'),chosen.get('title')) if v)
-        return chosen['body'], description or '私人摘录'
+        description = ' · '.join((chosen.get('author') or '作者未填写',
+                                  chosen.get('title') or '出处未填写'))
+        return chosen['body'], description
     return '把今天写成一页，留一行给还没发生的事。','Lumi & Friends 原创示例'

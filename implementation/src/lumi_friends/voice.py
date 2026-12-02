@@ -4,11 +4,14 @@ Microphone bytes stay in memory and are uploaded only after an explicit recordin
 Transcription is returned for review, never submitted to Chat by this module.
 """
 from copy import deepcopy
+from array import array
 import io
 import json
+import math
 from pathlib import Path
 import threading
 import time
+import sys
 from urllib.parse import urlsplit, urlunsplit
 from uuid import uuid4
 import wave
@@ -19,7 +22,7 @@ from PySide6.QtWidgets import (QCheckBox, QDialog, QDialogButtonBox, QFormLayout
                                QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit,
                                QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
-from .data import atomic_json
+from .data import atomic_json, local_time, quiet_hours
 from .weather import Http
 from .windows import Credential, WINDOWS
 
@@ -159,7 +162,26 @@ def capture_microphone(stop, ready):
         audio.terminate()
 
 
-def play_wav(raw, stop):
+def scale_pcm(raw, width, gain):
+    """Scale bounded integer PCM without changing its sample rate or duration."""
+    if gain >= 1:
+        return raw
+    if width == 1:
+        return bytes(round((sample-128)*gain)+128 for sample in raw)
+    if width in (2,4):
+        values = array('h' if width == 2 else 'i')
+        values.frombytes(raw)
+        if sys.byteorder != 'little':
+            values.byteswap()
+        values = array(values.typecode,(round(sample*gain) for sample in values))
+        if sys.byteorder != 'little':
+            values.byteswap()
+        return values.tobytes()
+    return b''.join(round(int.from_bytes(raw[i:i+3],'little',signed=True)*gain).to_bytes(3,'little',signed=True)
+                    for i in range(0,len(raw),3))
+
+
+def play_wav(raw, stop, volume=1.):
     """Playback in a worker, cancellable between short audio blocks."""
     if not WINDOWS:
         raise OSError('语音播放需要 Windows 和可用的输出设备')
@@ -174,7 +196,10 @@ def play_wav(raw, stop):
                 block = source.readframes(max(256, rate // 25))
                 if not block:
                     break
-                stream.write(block)
+                gain = volume() if callable(volume) else volume
+                if gain <= 0:
+                    break
+                stream.write(scale_pcm(block,width,max(0.,min(1.,gain))))
     finally:
         if stream is not None:
             try:
@@ -212,6 +237,8 @@ class VoiceTransport(QObject):
         issue = ''
         def read():
             nonlocal issue
+            if reply.bytesAvailable() <= 0:
+                return
             raw = bytes(reply.readAll())
             if len(data) + len(raw) > MAX_RESPONSE_BYTES:
                 issue = '语音服务响应超过大小限制'
@@ -275,14 +302,14 @@ class Voice(QObject):
         self._credential_origin = ''
         if self._origin_file.exists():
             try:
-                value = json.loads(self._origin_file.read_text())
+                value = json.loads(self._origin_file.read_text(encoding='utf-8'))
                 if isinstance(value, str):
                     self._credential_origin = value
             except (OSError, ValueError):
                 pass
         self.transport = transport if transport is not None else VoiceTransport(self)
         self._capture = capture or capture_microphone
-        self._player = player or play_wav
+        self._player = player or (lambda raw,stop:play_wav(raw,stop,self._output_volume))
         self._generation = 0
         self._stop = threading.Event()
         self._workers = []
@@ -309,6 +336,23 @@ class Voice(QObject):
         self._phase, self.status = phase, status
         self.status_changed.emit(status)
         self.changed.emit()
+
+    def _output_volume(self):
+        if self.settings.get('quiet'):
+            return 0.
+        reminders = self.settings.get('reminders',{})
+        if reminders.get('dnd_enabled'):
+            schedule = reminders.get('dnd_schedule',{})
+            try:
+                if quiet_hours(local_time(self.settings),schedule.get('start','22:00'),schedule.get('end','08:00')):
+                    return 0.
+            except (KeyError,TypeError,ValueError):
+                return 0.
+        try:
+            volume = float(self.settings.get('sound_volume',100))/100
+            return max(0.,min(1.,volume)) if math.isfinite(volume) else 0.
+        except (TypeError,ValueError):
+            return 0.
 
     def _origin(self, base):
         parts = urlsplit(audio_endpoint(base, 'speech'))
@@ -425,6 +469,10 @@ class Voice(QObject):
     def speak(self, text, character='penguin'):
         if not isinstance(text, str) or not text.strip():
             return False
+        if self._output_volume() <= 0:
+            self.cancel(quiet=True)
+            self._state('idle', '安静模式、勿扰时段或音量为 0，已停止朗读')
+            return False
         try:
             url, model, token = self._connection('speech')
             voice = model_id(self.config['voices'].get(character, 'alloy'), '音色 ID')
@@ -521,7 +569,8 @@ class VoiceSettingsDialog(QDialog):
             self.voices[character] = entry
             form.addRow(name + ' 音色 ID', entry)
         hint = QLabel('服务需兼容 /audio/transcriptions 和 /audio/speech，并支持 WAV。\n'
-                      '默认模型与音色为 OpenAI 兼容示例，其他服务请填写其实际支持的值。')
+                      '默认模型与音色为 OpenAI 兼容示例，其他服务请填写其实际支持的值。\n'
+                      '朗读音量与「设置 → 提醒 → 音量」共用；安静和勿扰时段不朗读。')
         hint.setWordWrap(True)
         form.addRow(hint)
         self.key = QLineEdit()

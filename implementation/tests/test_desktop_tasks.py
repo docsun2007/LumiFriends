@@ -1,6 +1,8 @@
 from pathlib import Path
+import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from lumi_friends.desktop_tasks import FileDraft, MAX_CONTENT_BYTES, create_file, parse_desktop_request, validate_draft
 
@@ -73,6 +75,39 @@ class DesktopTasks(unittest.TestCase):
                 create_file(FileDraft('escape.txt', 'bad'), root/'redirect')
             self.assertEqual(original.read_text(), 'keep')
             self.assertFalse((other/'escape.txt').exists())
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows directory handle semantics')
+    def test_windows_parent_is_pinned_during_write_and_released_afterward(self):
+        import ctypes
+        try:
+            ctypes.WinDLL('ntdll').wine_get_version
+        except AttributeError:
+            pass
+        else:
+            self.skipTest('Wine permits renaming a no-delete-share directory; native Windows semantics require native validation')
+        with tempfile.TemporaryDirectory() as tmp:
+            desktop = Path(tmp)/'desktop'
+            desktop.mkdir()
+            moved = Path(tmp)/'redirected'
+            original_open = os.open
+            blocked = []
+            def attempt_rename(path, *args, **kwargs):
+                try:
+                    desktop.rename(moved)
+                except OSError:
+                    blocked.append(True)
+                else:
+                    blocked.append(False)
+                return original_open(path, *args, **kwargs)
+            with patch('lumi_friends.desktop_tasks.os.open', side_effect=attempt_rename):
+                created = create_file(FileDraft('safe.txt', 'content'), desktop)
+            self.assertEqual(blocked, [True])
+            self.assertEqual(created.read_text(encoding='utf-8'), 'content')
+            with self.assertRaises(FileExistsError):
+                create_file(FileDraft('safe.txt', 'replace'), desktop)
+            # Success and collision paths both close every directory handle.
+            desktop.rename(moved)
+            self.assertEqual((moved/'safe.txt').read_text(encoding='utf-8'), 'content')
 
 
 if __name__ == '__main__':

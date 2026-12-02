@@ -1,0 +1,5 @@
+{
+  "src/lumi_friends/pet.py": "e0f148d78e2e610907528fd9f3f84363e8e8f049ddc814ee9a3f36d5ca7ea95a",
+  "tests/check_pet_hit_windows.py": "9f82a87c63cf177e16945826413f3804ba56924509eeea322210a6eec910f442",
+  "tests/check_quick_menu.py": "ef362fca3b5fcb5977dbeeda858a6a4f3facdfeb98a9fa557a1951b8673f55cd"
+}

@@ -1,0 +1,13 @@
+test_16_natural_rules_preview_completion_and_drag_preemption (test_animation_acceptance.AnimationAcceptance.test_16_natural_rules_preview_completion_and_drag_preemption) ... ok
+test_blink_changes_only_original_face_region_for_all_roles (test_animation_acceptance.AnimationAcceptance.test_blink_changes_only_original_face_region_for_all_roles) ... ok
+test_entering_modes_cancels_old_automatic_actions_and_pending_work (test_animation_acceptance.AnimationAcceptance.test_entering_modes_cancels_old_automatic_actions_and_pending_work) ... ok
+test_hidden_weather_conditions_and_old_interactions_do_not_trigger (test_animation_acceptance.AnimationAcceptance.test_hidden_weather_conditions_and_old_interactions_do_not_trigger) ... ok
+test_no_catchup_after_hidden_or_mode_resume_and_twenty_second_gap (test_animation_acceptance.AnimationAcceptance.test_no_catchup_after_hidden_or_mode_resume_and_twenty_second_gap) ... ok
+test_reading_page_uses_all_original_book_positions_and_reduced_motion (test_animation_acceptance.AnimationAcceptance.test_reading_page_uses_all_original_book_positions_and_reduced_motion) ... ok
+test_same_priority_auto_keeps_current_but_manual_preview_can_replace (test_animation_acceptance.AnimationAcceptance.test_same_priority_auto_keeps_current_but_manual_preview_can_replace) ... ok
+test_unknown_daylight_does_not_draw_sun_or_moon (test_animation_acceptance.AnimationAcceptance.test_unknown_daylight_does_not_draw_sun_or_moon) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.235s
+
+OK

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "platform": "win32",
+  "qt_platform": "windows",
+  "single_click": true,
+  "double_click_chat": true,
+  "right_click_menu": true,
+  "drag": true,
+  "shared_history": true,
+  "local_mock_ai_requests": 2,
+  "role_switch": true,
+  "file_preview_before_write": true,
+  "file_cancel": true,
+  "proactive_gates": 11,
+  "proactive_bubble_reply": true,
+  "history_survives_controller_restart": true,
+  "explicit_exit": true,
+  "native_windows_validation": false,
+  "external_ai_validation": false
+}

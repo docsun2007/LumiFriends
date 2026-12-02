@@ -1,8 +1,11 @@
 ﻿Unicode true
 Target amd64-unicode
 !include "MUI2.nsh"
+!include "nsDialogs.nsh"
+Var RemoveData
+Var RemoveDataBox
 !define APP "Lumi & Friends"
-!define VERSION "1.1.0"
+!define VERSION "1.1.1"
 !define UNREG "Software\Microsoft\Windows\CurrentVersion\Uninstall\LumiFriends"
 
 Name "${APP}"
@@ -12,7 +15,7 @@ InstallDirRegKey HKCU "${UNREG}" "InstallLocation"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ManifestDPIAware true
-VIProductVersion "1.1.0.0"
+VIProductVersion "1.1.1.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${APP}"
 VIAddVersionKey /LANG=2052 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=2052 "FileDescription" "Lumi & Friends 安装程序"
@@ -29,6 +32,7 @@ VIAddVersionKey /LANG=2052 "LegalCopyright" "Lumi & Friends"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
+UninstPage custom un.DataPage un.DataLeave
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "SimpChinese"
 
@@ -54,6 +58,29 @@ FunctionEnd
 Function un.onInit
   SetShellVarContext current
   Call un.CheckRunning
+FunctionEnd
+
+Function un.DataPage
+  nsDialogs::Create 1018
+  Pop $0
+  ${If} $0 == error
+    Abort
+  ${EndIf}
+  ${NSD_CreateLabel} 0 0 100% 45u "默认保留聊天记录、便签、书架、设置及密钥，重新安装后可以继续使用。$\r$\n资料目录：$LOCALAPPDATA\LumiFriends"
+  Pop $0
+  ${NSD_CreateCheckbox} 0 55u 100% 24u "同时永久删除本机 Lumi & Friends 用户资料"
+  Pop $RemoveDataBox
+  ${NSD_SetState} $RemoveDataBox ${BST_UNCHECKED}
+  nsDialogs::Show
+FunctionEnd
+
+Function un.DataLeave
+  ${NSD_GetState} $RemoveDataBox $RemoveData
+  ${If} $RemoveData == ${BST_CHECKED}
+    MessageBox MB_ICONEXCLAMATION|MB_YESNO|MB_DEFBUTTON2 "确定永久删除本机聊天记录、便签、书架、设置和已保存密钥？请先导出需要保留的资料。" IDYES confirmed
+    Abort
+    confirmed:
+  ${EndIf}
 FunctionEnd
 
 Section "应用程序和开始菜单快捷方式" Core
@@ -87,4 +114,7 @@ Section "Uninstall"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir /r "$INSTDIR\_internal"
   RMDir "$INSTDIR"
+  ${If} $RemoveData == ${BST_CHECKED}
+    RMDir /r "$LOCALAPPDATA\LumiFriends"
+  ${EndIf}
 SectionEnd

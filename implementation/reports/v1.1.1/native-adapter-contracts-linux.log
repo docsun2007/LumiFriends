@@ -1,0 +1,7 @@
+test_autostart_is_user_scoped_quoted_and_removes_only_owned_value (test_windows_runtime_contracts.RuntimeContracts.test_autostart_is_user_scoped_quoted_and_removes_only_owned_value) ... ok
+test_foreground_distinguishes_shell_own_process_maximized_and_other_monitor (test_windows_runtime_contracts.RuntimeContracts.test_foreground_distinguishes_shell_own_process_maximized_and_other_monitor) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK

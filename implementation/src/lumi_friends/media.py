@@ -10,6 +10,9 @@ from PySide6.QtCore import QObject, QTimer, Signal
 
 from .windows import WINDOWS
 
+MODES = frozenset(('off','playback_state','loopback_energy_rhythm'))
+DEVICE_REFRESH_SECONDS = 10
+
 
 class Energy:
     def __init__(self):
@@ -57,6 +60,11 @@ class Media(QObject):
         self.retry.timeout.connect(self._start)
 
     def configure(self, mode):
+        if mode not in MODES:
+            self.configure('off')
+            self.status = '音乐联动模式无效，请重新选择播放状态或输出节奏模式'
+            self.changed.emit()
+            return
         if mode == self.mode:
             return
         self.generation += 1
@@ -75,6 +83,11 @@ class Media(QObject):
         self.changed.emit()
 
     def _start(self):
+        # A previously queued QTimer timeout must never reopen an audio stream
+        # after hiding/disabling the feature.
+        if self.mode == 'off' or not WINDOWS:
+            self.retry.stop()
+            return
         if self.worker and self.worker.is_alive():
             return
         self.retry.stop()
@@ -163,7 +176,10 @@ class Media(QObject):
                 stream = audio.open(format=pyaudio.paInt16, channels=channels, rate=sample_rate,
                                     input=True, input_device_index=int(device['index']),
                                     frames_per_buffer=frames, stream_callback=audio_frame)
-                refresh_at = time.monotonic()+90
+                # PortAudio caches its device list at initialization. Recreate
+                # periodically so changing the default output cannot leave the
+                # previous endpoint selected for a minute and a half.
+                refresh_at = time.monotonic()+DEVICE_REFRESH_SECONDS
                 while not stop.wait(.25):
                     now = time.monotonic()
                     if now >= refresh_at or not stream.is_active():

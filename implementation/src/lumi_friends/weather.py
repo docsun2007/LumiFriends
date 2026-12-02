@@ -1,5 +1,6 @@
 """Open-Meteo transport, forecasting and semantic weather state."""
 from dataclasses import dataclass
+import copy
 from datetime import datetime, timezone
 import json
 import logging
@@ -61,6 +62,86 @@ def rows_by_time(series):
                    for key, values in series.items() if isinstance(values, list)}
 
 
+def normalize_snapshot(snapshot):
+    """Validate provider scalars and normalize measurements before any consumer.
+
+    API request units are a preference, not proof of response units. Preserve
+    source units for diagnostics; unknown/missing measurement units mean unknown
+    values, never fabricated zeroes or temperatures interpreted in the wrong unit.
+    """
+    if (not isinstance(snapshot, dict) or not isinstance(snapshot.get('current'), dict)
+            or not isinstance(snapshot.get('current_units'), dict)):
+        raise ValueError('Missing weather current data or units')
+    result = copy.deepcopy(snapshot)
+    if (number(result['current'].get('time'), 0, 253402214400) is None
+            or result['current_units'].get('time') not in ('unixtime', 's')):
+        raise ValueError('Invalid weather model timestamp or time unit')
+    original_units = {}
+
+    def normalize(value, field, unit):
+        if field in ('time', 'sunrise', 'sunset'):
+            return number(value, 0, 253402214400) if unit in ('unixtime', 's') else None
+        if field == 'weather_code':
+            return value if type(value) is int and 0 <= value <= 999 else None
+        if field == 'is_day':
+            return value if type(value) is int and value in (0, 1) else None
+        value = number(value)
+        if value is None:
+            return None
+        if field.startswith('temperature_2m') or field == 'apparent_temperature':
+            if unit in ('°F', 'fahrenheit'):
+                value = (value-32)/1.8
+            elif unit not in ('°C', 'celsius'):
+                return None
+            return number(value, -100, 90)
+        if field.startswith(('wind_speed_', 'wind_gusts_')):
+            return wind_speed(value, unit)
+        if field in ('precipitation', 'precipitation_sum', 'rain', 'showers', 'snowfall', 'snowfall_sum'):
+            multiplier = {'mm': 1, 'cm': 10, 'inch': 25.4, 'in': 25.4}.get(unit)
+            if multiplier is None:
+                return None
+            value *= multiplier / (10 if field.startswith('snowfall') else 1)
+            return number(value, 0, 10000)
+        if field in ('relative_humidity_2m', 'cloud_cover', 'precipitation_probability',
+                     'precipitation_probability_max'):
+            return number(value, 0, 100) if unit == '%' else None
+        if field == 'wind_direction_10m':
+            return number(value, 0, 360) if unit == '°' else None
+        return value
+
+    def canonical(field, existing):
+        if field.startswith('temperature_2m') or field == 'apparent_temperature':
+            return '°C'
+        if field.startswith(('wind_speed_', 'wind_gusts_')):
+            return 'm/s'
+        if field.startswith('snowfall'):
+            return 'cm'
+        if field in ('precipitation', 'precipitation_sum', 'rain', 'showers'):
+            return 'mm'
+        return existing
+
+    for section in ('current', 'hourly', 'daily'):
+        values = result.get(section)
+        if not isinstance(values, dict):
+            result[section] = {}
+            continue
+        units = result.get(section+'_units')
+        units = units if isinstance(units, dict) else {}
+        original_units[section] = copy.deepcopy(units)
+        cleaned, converted_units = {}, {}
+        for field, value in values.items():
+            unit = units.get(field)
+            if section == 'current':
+                cleaned[field] = normalize(value, field, unit)
+            elif isinstance(value, list):
+                cleaned[field] = [normalize(item, field, unit) for item in value]
+            converted_units[field] = canonical(field, unit)
+        result[section], result[section+'_units'] = cleaned, converted_units
+    result['source_units'] = result.get('source_units', original_units)
+    result['utc_offset_seconds'] = number(result.get('utc_offset_seconds'), -86400, 86400) or 0
+    return result
+
+
 @dataclass(frozen=True)
 class Environment:
     category: str = 'unknown'
@@ -75,7 +156,8 @@ class Environment:
 
 
 def classify(snapshot, age, previous=Environment(), custom=None):
-    if not snapshot or age > FRESHNESS['weather_action_max_age_seconds']:
+    if (not snapshot or not isinstance(snapshot.get('current'), dict)
+            or age > FRESHNESS['weather_action_max_age_seconds']):
         return Environment()
     current = snapshot['current']
     units = snapshot.get('current_units', {})
@@ -85,16 +167,22 @@ def classify(snapshot, age, previous=Environment(), custom=None):
     wind = wind_speed(current.get('wind_speed_10m'), units.get('wind_speed_10m', 'm/s'))
     gust = wind_speed(current.get('wind_gusts_10m'), units.get('wind_gusts_10m', 'm/s'))
     thresholds = dict(cold=5, hot=30, wind=8, gust=12)
-    thresholds.update(custom or {})
-    category = CODE_CATEGORY.get(current.get('weather_code'), 'unknown')
+    if isinstance(custom, dict):
+        for name, (low, high) in dict(cold=(-50, 25), hot=(20, 60), wind=(2, 60), gust=(2, 100)).items():
+            if number(custom.get(name), low, high) is not None:
+                thresholds[name] = custom[name]
+    code = current.get('weather_code')
+    category = CODE_CATEGORY.get(code, 'unknown') if type(code) is int else 'unknown'
     wind_limit = thresholds['wind'] - 2 if previous.windy else thresholds['wind']
     gust_limit = thresholds['gust'] - 2 if previous.windy else thresholds['gust']
     windy = any(v is not None and v >= limit for v, limit in ((wind, wind_limit), (gust, gust_limit)))
     is_day = current.get('is_day')
-    night = is_day == 0 if is_day in (0, 1) else None
+    night = is_day == 0 if type(is_day) is int and is_day in (0, 1) else None
     if night is None:
         now = number(current.get('time'), 0)
-        day = next(rows_by_time(snapshot.get('daily')), None)
+        day = next((row for row in rows_by_time(snapshot.get('daily'))
+                    if now is not None and provider_day(row['time'], snapshot, '%Y-%m-%d')
+                    == provider_day(now, snapshot, '%Y-%m-%d')), None)
         if now is not None and day and number(day.get('sunrise'), 0) and number(day.get('sunset'), 0):
             night = not day['sunrise'] <= now < day['sunset']
     return Environment(category, temp, wind,
@@ -275,6 +363,13 @@ class Weather(QObject):
                 self.cache = {}
         except (OSError, ValueError, KeyError, TypeError):
             self.cache = {}
+        # Cache files are external data as well. Old known units are normalized;
+        # malformed entries are unavailable until a successful fetch replaces them.
+        for city_id, item in list(self.cache.items()):
+            try:
+                item['data'] = normalize_snapshot(item['data'])
+            except (ValueError, KeyError, TypeError, AttributeError):
+                self.cache.pop(city_id, None)
         self.environment = Environment()
         self.error, self.attempts, self.retry_until = {}, {}, {}
         self.last_request = {}
@@ -338,6 +433,11 @@ class Weather(QObject):
             return
         if city_id == self.settings['active_city']:
             return
+        previous_id = self.settings['active_city']
+        if 'weather-active' in self.http.active:
+            # A cancelled attempt did not deliver a usable update. Switching
+            # back must not strand an uncached city behind the 15-minute poll.
+            self.last_request.pop(previous_id, None)
         self.generation += 1
         self.http.cancel('weather-active')
         self.active_retry.stop()
@@ -346,7 +446,12 @@ class Weather(QObject):
         self.environment = Environment()
         self.store.save()
         self.update_environment()
-        self.refresh()
+        started = self.refresh()
+        if city_id is not None and not started and not self.record()[0]:
+            now = time.monotonic()
+            delay = max(30-(now-self.last_request.get(city_id, -1e10)),
+                        self.retry_until.get(city_id, 0)-now, 0)+.1
+            self.active_retry.start(min(2_147_480_000, math.ceil(delay*1000)))
         self.changed.emit()
 
     def search(self, term):
@@ -383,7 +488,11 @@ class Weather(QObject):
         if not isinstance(cached, dict):
             return None, float('inf'), 'unavailable'
         data, fetched = cached.get('data'), number(cached.get('fetched'), 0)
-        age = max(0, time.time() - fetched) if fetched else float('inf')
+        now = time.time()
+        age = max(0, now - fetched) if fetched else float('inf')
+        model_time = number(data.get('current', {}).get('time'), 0, 253402214400) if isinstance(data, dict) and isinstance(data.get('current'), dict) else None
+        if model_time is not None:
+            age = max(age, now-model_time)
         if not isinstance(data, dict) or not isinstance(data.get('current'), dict) or age > FRESHNESS['display_cache_max_age_seconds']:
             return None, age, 'unavailable'
         return data, age, 'stale' if city_id in self.error or age > FRESHNESS['fresh_max_age_seconds'] else 'fresh'
@@ -447,11 +556,7 @@ class Weather(QObject):
             return
         if not error:
             try:
-                snapshot = json.loads(body)
-                if number(snapshot['current'].get('time'), 0) is None:
-                    raise ValueError('Missing model timestamp')
-                if not isinstance(snapshot.get('current_units'), dict):
-                    raise ValueError('Missing model units')
+                snapshot = normalize_snapshot(json.loads(body))
             except (ValueError, TypeError, KeyError, AttributeError):
                 error = '天气服务返回了无法识别的数据'
         if error:
@@ -485,10 +590,17 @@ class Weather(QObject):
 def local_timestamp(timestamp, city, fmt='%m-%d %H:%M'):
     if not city or number(timestamp, 0) is None:
         return '暂无'
-    return datetime.fromtimestamp(timestamp, ZoneInfo(city['timezone'])).strftime(fmt)
+    try:
+        return datetime.fromtimestamp(timestamp, ZoneInfo(city['timezone'])).strftime(fmt)
+    except (ValueError, OverflowError, OSError, KeyError, TypeError):
+        return '暂无'
 
 
-def provider_day(timestamp, data):
+def provider_day(timestamp, data, fmt='%m-%d'):
     if number(timestamp, 0) is None:
         return '暂无'
-    return datetime.fromtimestamp(timestamp + (data.get('utc_offset_seconds') or 0), timezone.utc).strftime('%m-%d')
+    try:
+        offset = number(data.get('utc_offset_seconds'), -86400, 86400) or 0
+        return datetime.fromtimestamp(timestamp + offset, timezone.utc).strftime(fmt)
+    except (ValueError, OverflowError, OSError, TypeError):
+        return '暂无'

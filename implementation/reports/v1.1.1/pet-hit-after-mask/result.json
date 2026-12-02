@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "platform": "win32",
+  "qt_platform": "windows",
+  "native_windows_validation": false,
+  "mask_disabled": false,
+  "expected_blank": "pass",
+  "dpr": 1.0,
+  "source_process": 32,
+  "cases": [
+    {
+      "point": [
+        573,
+        450
+      ],
+      "window_at_point": 65670,
+      "window_pid": 292,
+      "name": "transparent-0",
+      "alpha": 0,
+      "receiver_delta": 1,
+      "expected": 1
+    },
+    {
+      "point": [
+        866,
+        450
+      ],
+      "window_at_point": 65670,
+      "window_pid": 292,
+      "name": "transparent-1",
+      "alpha": 0,
+      "receiver_delta": 1,
+      "expected": 1
+    },
+    {
+      "point": [
+        720,
+        297
+      ],
+      "window_at_point": 65670,
+      "window_pid": 292,
+      "name": "transparent-2",
+      "alpha": 0,
+      "receiver_delta": 1,
+      "expected": 1
+    },
+    {
+      "point": [
+        729,
+        432
+      ],
+      "window_at_point": 65648,
+      "window_pid": 32,
+      "name": "opaque-body",
+      "alpha": 247,
+      "receiver_delta": 0,
+      "pet_interactions": 1
+    },
+    {
+      "point": [
+        729,
+        432
+      ],
+      "window_at_point": 65670,
+      "window_pid": 292,
+      "name": "global-click-through",
+      "receiver_delta": 1
+    },
+    {
+      "point": [
+        573,
+        450
+      ],
+      "window_at_point": 196766,
+      "window_pid": 32,
+      "name": "same-process-button",
+      "button_clicks": 1,
+      "expected": 1
+    }
+  ],
+  "receiver_process": 292
+}

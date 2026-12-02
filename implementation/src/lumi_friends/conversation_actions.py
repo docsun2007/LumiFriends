@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 import re
 from zoneinfo import ZoneInfo
 
-from .data import Store, local_time
+from .data import Store, local_time, validate_wall_clock
 
 
 _NUM = r'(?:\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百]+|半)'
@@ -139,11 +139,8 @@ def _wall_time(value, now):
         candidate += timedelta(days=1)
     if candidate.timestamp() <= now.timestamp():
         raise ValueError('这个提醒时刻已经过去，请填写未来的时间。')
-    # Reject nonexistent and ambiguous local times rather than silently moving a reminder.
-    if datetime.fromtimestamp(candidate.timestamp(),now.tzinfo).replace(tzinfo=None) != candidate.replace(tzinfo=None):
-        raise ValueError('该时刻在夏令时切换中不存在，请换一个明确时刻。')
-    if candidate.replace(fold=0).utcoffset() != candidate.replace(fold=1).utcoffset():
-        raise ValueError('该时刻在夏令时切换中重复，请换一个明确时刻。')
+    # Use the same DST policy as calendar creation and imported timed events.
+    validate_wall_clock(candidate)
     return candidate
 
 

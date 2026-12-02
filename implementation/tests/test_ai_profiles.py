@@ -76,7 +76,7 @@ class AiProfiles(unittest.TestCase):
         self.assertEqual(manager.credential.session, '')
         manager.switch(first_id)
         self.assertEqual(manager.credential.session, 'legacy-fixture-secret')
-        self.assertNotIn('legacy-fixture-secret', self.store.settings_path.read_text())
+        self.assertNotIn('legacy-fixture-secret', self.store.settings_path.read_text(encoding='utf-8'))
         self.assertNotIn(b'legacy-fixture-secret', manager.credential.file.read_bytes())
 
     def test_per_profile_credentials_survive_switch_and_restart_without_inheriting(self):
@@ -166,7 +166,7 @@ class AiProfiles(unittest.TestCase):
         self.store.settings['ai_profiles'][0]['secret'] = 'injected-top-fixture-secret'
         backup = self.directory/'backup.json'
         self.store.export(backup)
-        raw = backup.read_text()
+        raw = backup.read_text(encoding='utf-8')
         for secret in ('first-fixture-secret', 'injected-fixture-secret', 'injected-top-fixture-secret'):
             self.assertNotIn(secret, raw)
         settings, entries = Store.read_backup(backup)

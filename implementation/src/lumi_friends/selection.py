@@ -171,6 +171,9 @@ class SelectionCapture(QObject):
                 return
             clipboard = QApplication.clipboard()
             value = clipboard.text()
+            if self.user.GetClipboardSequenceNumber() != sequence:
+                self._finish('', '读取时剪贴板发生变化，请重新选择或粘贴文字。', restore=False)
+                return
             self._restore(sequence)
             self._finish(value, '已读取选中文字；请选择操作后再发送。' if value else '没有复制到文字，请手动粘贴。', restore=False)
         elif time.monotonic() >= self.deadline:

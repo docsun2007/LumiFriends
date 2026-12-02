@@ -1,6 +1,7 @@
 """Voice contracts with in-memory WAV, mocked recording/HTTP/playback and no credentials."""
 import io
 import json
+from datetime import datetime
 import os
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 from pathlib import Path
@@ -12,13 +13,13 @@ import unittest
 from unittest.mock import patch
 import wave
 
-from PySide6.QtCore import QObject, QByteArray, Signal
-from PySide6.QtNetwork import QNetworkRequest
+from PySide6.QtCore import QObject, QByteArray, QTimer, Signal
+from PySide6.QtNetwork import QHostAddress, QNetworkRequest, QTcpServer
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from lumi_friends.voice import (Voice, VoiceSettingsDialog, VoiceTransport, audio_endpoint,
-                                transcription_body, wav_info)
+                                transcription_body, wav_info, scale_pcm, play_wav)
 
 
 def wav_bytes(seconds=.3):
@@ -61,6 +62,9 @@ class FakeReply(QObject):
     def readAll(self):
         result, self.raw = self.raw, b''
         return QByteArray(result)
+
+    def bytesAvailable(self):
+        return len(self.raw)
 
     def attribute(self, key):
         return self.status
@@ -284,6 +288,55 @@ class VoiceTests(unittest.TestCase):
         transport.close()
         transport.deleteLater()
 
+    def test_real_qt_local_fixture_http_errors_redirect_timeout_keep_ui_responsive(self):
+        server=QTcpServer()
+        self.assertTrue(server.listen(QHostAddress.SpecialAddress.LocalHost,0))
+        base=f'http://127.0.0.1:{server.serverPort()}'
+        paths=[]
+        def accepted():
+            socket=server.nextPendingConnection()
+            buffer=bytearray()
+            responded=[False]
+            socket.disconnected.connect(socket.deleteLater)
+            def read():
+                buffer.extend(bytes(socket.readAll()))
+                if responded[0] or b'\r\n\r\n' not in buffer:return
+                responded[0]=True
+                path=bytes(buffer).split(b' ',2)[1].decode()
+                paths.append(path)
+                def respond():
+                    if path=='/redirect':
+                        packet=f'HTTP/1.1 302 Found\r\nLocation: {base}/must-not-receive-key\r\nContent-Length: 0\r\nConnection: close\r\n\r\n'.encode()
+                    else:
+                        packet=b'HTTP/1.1 429 Too Many Requests\r\nContent-Length: 18\r\nConnection: close\r\n\r\nprivate-debug-body'
+                    socket.write(packet)
+                    socket.disconnectFromHost()
+                if path=='/slow':QTimer.singleShot(200,socket,respond)
+                else:respond()
+            socket.readyRead.connect(read)
+        server.newConnection.connect(accepted)
+        transport=VoiceTransport()
+        heartbeat=QTimer()
+        heartbeat.setInterval(5)
+        beats=[]
+        heartbeat.timeout.connect(lambda:beats.append(True))
+        heartbeat.start()
+        try:
+            for path,timeout,expected in (('/error',1,'HTTP 429'),('/redirect',1,'未转发密钥'),('/slow',.08,'超时')):
+                result=[]
+                transport.request(base+path,b'{}','application/json','TEST-ONLY',lambda *args:result.append(args),timeout=timeout)
+                self.until(lambda:bool(result))
+                self.assertIn(expected,result[0][2])
+                self.assertNotIn('private-debug',result[0][2])
+            self.assertNotIn('/must-not-receive-key',paths)
+            self.assertGreaterEqual(len(beats),5)
+        finally:
+            heartbeat.stop()
+            transport.close()
+            server.close()
+            transport.deleteLater()
+            server.deleteLater()
+
     def test_settings_key_is_separate_and_dialog_closure_cancels(self):
         saved=[]
         controller=SimpleNamespace(voice=self.voice,s=self.settings,
@@ -306,6 +359,65 @@ class VoiceTests(unittest.TestCase):
         dialog.delete_key()
         self.assertEqual(self.voice.credential.session,'')
         dialog.deleteLater()
+
+    def test_invalid_previous_url_can_be_repaired_without_leaking_key(self):
+        self.settings['voice']['base_url']='old broken url'
+        self.voice.credential.session='TEST-ONLY-OLD'
+        controller=SimpleNamespace(voice=self.voice,s=self.settings,
+                                   store=SimpleNamespace(save=lambda:None))
+        dialog=VoiceSettingsDialog(controller)
+        dialog.base.setText('http://127.0.0.1:9999/v1')
+        self.assertTrue(dialog.apply())
+        self.assertEqual(self.settings['voice']['base_url'],'http://127.0.0.1:9999/v1')
+        self.assertEqual(self.voice.credential.session,'')
+        dialog.deleteLater()
+
+    def test_shared_volume_and_quiet_prevent_paid_tts_when_muted(self):
+        self.settings['sound_volume']=25
+        self.assertEqual(self.voice._output_volume(),.25)
+        self.settings['sound_volume']=0
+        self.assertFalse(self.voice.speak('muted'))
+        self.assertEqual(self.transport.requests,[])
+        self.settings['sound_volume']=100
+        self.settings['quiet']=True
+        self.assertFalse(self.voice.speak('quiet'))
+        self.assertEqual(self.transport.requests,[])
+        self.settings['quiet']=False
+        self.settings['sound_volume']=float('nan')
+        self.assertEqual(self.voice._output_volume(),0.)
+        self.settings['sound_volume']=1000
+        self.assertEqual(self.voice._output_volume(),1.)
+        self.settings['reminders']={'dnd_enabled':True,'dnd_schedule':{'start':'22:00','end':'08:00'}}
+        with patch('lumi_friends.voice.local_time',return_value=datetime(2026,12,2,23,0)):
+            self.assertFalse(self.voice.speak('quiet hours'))
+            self.assertEqual(self.transport.requests,[])
+        with patch('lumi_friends.voice.local_time',return_value=datetime(2026,12,3,8,0)):
+            self.assertEqual(self.voice._output_volume(),1.)
+
+    def test_pcm_volume_all_widths_and_live_playback_mute(self):
+        for width in (1,2,3,4):
+            if width==1:
+                raw=bytes([0,128,254])
+                expected=bytes([64,128,191])
+            else:
+                raw=b''.join(value.to_bytes(width,'little',signed=True) for value in (-100,0,100))
+                expected=b''.join(value.to_bytes(width,'little',signed=True) for value in (-50,0,50))
+            self.assertEqual(scale_pcm(raw,width,.5),expected)
+        writes=[]
+        closed=[]
+        class Stream:
+            def write(self,data):writes.append(data)
+            def stop_stream(self):closed.append('stopped')
+            def close(self):closed.append('closed')
+        class Audio:
+            def get_format_from_width(self,width):return width
+            def open(self,**kwargs):return Stream()
+            def terminate(self):closed.append('terminated')
+        gains=iter([.5,0.])
+        with patch('lumi_friends.voice.WINDOWS',True),patch.dict('sys.modules',{'pyaudiowpatch':SimpleNamespace(PyAudio=Audio)}):
+            play_wav(wav_bytes(),threading.Event(),lambda:next(gains))
+        self.assertEqual(len(writes),1)
+        self.assertEqual(closed,['stopped','closed','terminated'])
 
 
 if __name__ == '__main__':

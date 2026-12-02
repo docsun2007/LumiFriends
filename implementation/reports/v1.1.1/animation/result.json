@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "qt_platform": "offscreen",
+  "fps": 20,
+  "source_render_only": true,
+  "native_windows_validation": false,
+  "weather_combinations": 28,
+  "focus_reading_combinations": 4,
+  "size_pose_combinations": 48,
+  "source_role_swaps": 20,
+  "eggs": [
+    {
+      "id": "penguin.ice_glide",
+      "duration_seconds": 6.5,
+      "unique_sampled_frames": 28,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "penguin.scarf_gust",
+      "duration_seconds": 4.8,
+      "unique_sampled_frames": 15,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "penguin.paper_boat",
+      "duration_seconds": 6.5,
+      "unique_sampled_frames": 26,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "penguin.star_nap",
+      "duration_seconds": 6.0,
+      "unique_sampled_frames": 26,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "otter.cup_cloud",
+      "duration_seconds": 5.2,
+      "unique_sampled_frames": 23,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "otter.precious_pebble",
+      "duration_seconds": 6.2,
+      "unique_sampled_frames": 27,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "otter.floating_break",
+      "duration_seconds": 7.0,
+      "unique_sampled_frames": 20,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "otter.rain_on_cup",
+      "duration_seconds": 5.5,
+      "unique_sampled_frames": 24,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "dragon.page_warmth",
+      "duration_seconds": 5.6,
+      "unique_sampled_frames": 25,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "dragon.sleepy_puff",
+      "duration_seconds": 5.4,
+      "unique_sampled_frames": 24,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "dragon.leaf_bookmark",
+      "duration_seconds": 5.9,
+      "unique_sampled_frames": 26,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "dragon.wing_shelter",
+      "duration_seconds": 6.1,
+      "unique_sampled_frames": 27,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "lumi.tail_snowflake",
+      "duration_seconds": 5.2,
+      "unique_sampled_frames": 23,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "lumi.little_aurora",
+      "duration_seconds": 7.5,
+      "unique_sampled_frames": 32,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "lumi.frost_pawprints",
+      "duration_seconds": 6.7,
+      "unique_sampled_frames": 15,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "lumi.book_nest",
+      "duration_seconds": 6.6,
+      "unique_sampled_frames": 29,
+      "deterministic_render": "PASS",
+      "natural_art_acceptance": "NOT_RUN"
+    }
+  ],
+  "remaining_art_work": [
+    "纸船抓握仍为原翅局部遮挡，未补全抓握逐帧",
+    "小龙页角已有局部翻卷，护书翅膀与合书仍未完整拆层",
+    "Lumi围尾仍以原睡姿和淡化过渡，未完成自然尾部绕身",
+    "四角色全天气全动作锚点仍需原生连续美术验收"
+  ]
+}

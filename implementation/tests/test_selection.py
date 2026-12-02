@@ -1,9 +1,9 @@
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from PySide6.QtCore import QMimeData
 
-from lumi_friends.selection import (MAX_CLIPBOARD_BYTES, MAX_TEXT, SelectionDialog,
+from lumi_friends.selection import (MAX_CLIPBOARD_BYTES, MAX_TEXT, SelectionCapture, SelectionDialog,
                                    mime_from_snapshot, restore_clipboard, snapshot_mime)
 
 
@@ -80,6 +80,32 @@ class SelectedText(unittest.TestCase):
         SelectionDialog.submit(dialog, 'translate')
         dialog.c.send_selection.assert_not_called()
         dialog.accept.assert_not_called()
+
+    def test_capture_discards_text_changed_while_reading_without_overwriting_copy(self):
+        user = SimpleNamespace(GetClipboardSequenceNumber=Mock(side_effect=[2, 3]),
+                               GetClipboardOwner=Mock(return_value=123))
+        capture = SimpleNamespace(phase='copy', marker_sequence=1, foreground_pid=42,
+                                  user=user, _pid=Mock(return_value=42),
+                                  _restore=Mock(), _finish=Mock())
+        clipboard = SimpleNamespace(text=Mock(return_value='unrelated new clipboard text'))
+        with patch('lumi_friends.selection.QApplication.clipboard', return_value=clipboard):
+            SelectionCapture._poll(capture)
+        capture._restore.assert_not_called()
+        self.assertEqual(capture._finish.call_args.args[0], '')
+        self.assertFalse(capture._finish.call_args.kwargs['restore'])
+
+    def test_capture_rejects_copy_from_unrelated_process_before_reading_text(self):
+        user = SimpleNamespace(GetClipboardSequenceNumber=Mock(return_value=2),
+                               GetClipboardOwner=Mock(return_value=123))
+        capture = SimpleNamespace(phase='copy', marker_sequence=1, foreground_pid=42,
+                                  user=user, _pid=Mock(return_value=99),
+                                  _restore=Mock(), _finish=Mock())
+        with patch('lumi_friends.selection.QApplication.clipboard') as clipboard:
+            SelectionCapture._poll(capture)
+        clipboard.assert_not_called()
+        capture._restore.assert_not_called()
+        self.assertEqual(capture._finish.call_args.args[0], '')
+        self.assertFalse(capture._finish.call_args.kwargs['restore'])
 
 
 if __name__ == '__main__':

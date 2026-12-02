@@ -1,0 +1,12 @@
+test_chime_volume_clamp_mute_and_device_or_file_errors_do_not_escape (test_media_sound_audit.MediaSoundAuditTests.test_chime_volume_clamp_mute_and_device_or_file_errors_do_not_escape) ... ok
+test_energy_tracks_fast_slow_pulses_and_returns_to_silence (test_media_sound_audit.MediaSoundAuditTests.test_energy_tracks_fast_slow_pulses_and_returns_to_silence) ... ok
+test_loopback_failure_falls_back_to_explicit_state_mode (test_media_sound_audit.MediaSoundAuditTests.test_loopback_failure_falls_back_to_explicit_state_mode) ... ok
+test_loopback_uses_output_device_reenumerates_and_releases_every_stream (test_media_sound_audit.MediaSoundAuditTests.test_loopback_uses_output_device_reenumerates_and_releases_every_stream) ... ok
+test_media_switch_disable_and_queued_restart_never_open_audio (test_media_sound_audit.MediaSoundAuditTests.test_media_switch_disable_and_queued_restart_never_open_audio) ... ok
+test_playback_state_play_pause_switch_and_no_session (test_media_sound_audit.MediaSoundAuditTests.test_playback_state_play_pause_switch_and_no_session) ... ok
+test_unavailable_playback_reports_failure_without_fake_sync (test_media_sound_audit.MediaSoundAuditTests.test_unavailable_playback_reports_failure_without_fake_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.017s
+
+OK

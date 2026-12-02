@@ -7,6 +7,7 @@ import logging
 import math
 import os
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import sys
 import time
 
@@ -36,7 +37,7 @@ from .media import Media
 from .notebook import Note
 from .pet import Pet
 from .sound import Chime
-from .weather import Http, NAMES, Weather, convert_temp, local_timestamp, rain_hours
+from .weather import CODE_CATEGORY, Http, NAMES, Weather, convert_temp, local_timestamp, rain_hours
 from .windows import (WINDOWS, Credential, InstallerGuard, NativeEvents, autostart_status, foreground,
                       idle_seconds, set_autostart)
 
@@ -166,6 +167,7 @@ class Controller(QObject):
         self.center = None
         self.notes = {}
         self.deferred = {}
+        self.restore_deferred()
         self.period = 'day'
         self.weather_event = -1e10
         self.next_weather_ui = 0
@@ -278,6 +280,10 @@ class Controller(QObject):
 
     def show_pet(self, clear_input=True):
         self.policy.user = False
+        # Explicit restore from the tray or a second launch must work even when
+        # desktop-only mode had hidden the pet behind the foreground app.
+        self.desktop_revealed_until = time.monotonic()+4
+        self.policy.away = False
         if clear_input and self.s['window']['click_through']:
             self.s['window']['click_through'] = False
             self.apply_window_settings()
@@ -468,7 +474,7 @@ class Controller(QObject):
         city = self.weather.city()
         snapshot,_,state = self.weather.record()
         if city and snapshot:
-            category = NAMES[self.weather.environment.category]
+            category = NAMES[CODE_CATEGORY.get(snapshot['current'].get('weather_code'),'unknown')]
             temp = convert_temp(snapshot['current'].get('temperature_2m'),self.s['weather']['temperature_unit'])
             suffix = ' · 开发模拟' if state=='test' else ' · 缓存' if state=='stale' else ''
             self.pet.weather_text = f"{city['name']} · {category} · {temp}{suffix}"
@@ -770,6 +776,7 @@ class Controller(QObject):
         self.tick()
 
     def reload_settings(self):
+        self.restore_deferred()
         self.quick_menu.close_notes()
         for dialog in tuple(self.tool_dialogs.values()):
             dialog.close()
@@ -811,7 +818,9 @@ class Controller(QObject):
             if not retained:
                 return
             if self.s['notification_mode'] == 'defer' or self.policy.locked or self.policy.suspended:
-                self.deferred[key] = (time.monotonic()+7200,title,body)
+                self.deferred[key] = (time.time()+7200,title,body)
+                self.s['deferred_notifications'] = dict(self.deferred)
+                self.store.save()
                 return
         if self.tray_available():
             self.tray.showMessage(title,body,self.icon(),6000)
@@ -840,15 +849,34 @@ class Controller(QObject):
                 self.notify(title,body,key)
                 self.last_reminder = time.monotonic()
                 self.reminder_active[key] = 0
-        if ordinary:
-            for key,(expiry,title,body) in list(self.deferred.items()):
-                self.deferred.pop(key)
-                if expiry > time.monotonic():
-                    self.notify(title,body,key,True)
+        if ordinary and self.deferred:
+            due = [(title,body) for expiry,title,body in self.deferred.values() if expiry > time.time()]
+            self.deferred.clear()
+            self.s['deferred_notifications'] = {}
+            self.store.save()
+            if len(due) == 1:
+                self.notify(*due[0],'deferred',True)
+            elif due:
+                body = '；'.join(title for title,_ in due[:6])
+                if len(due) > 6:
+                    body += '……可在日程与专注页查看。'
+                self.notify(f'有 {len(due)} 项待送达提醒',body,'deferred',True)
+
+    def restore_deferred(self):
+        self.deferred = {}
+        raw = self.s.get('deferred_notifications',{})
+        if not isinstance(raw,dict):
+            return
+        for key,value in list(raw.items())[-512:]:
+            if (isinstance(key,str) and isinstance(value,(list,tuple)) and len(value)==3
+                    and type(value[0]) in (int,float) and math.isfinite(value[0])
+                    and time.time() < value[0] <= time.time()+7200
+                    and all(isinstance(text,str) and len(text)<=4000 for text in value[1:])):
+                self.deferred[key] = value
 
     def events(self,now):
         changed = False
-        near = False
+        near = ''
         deliver_due_reminders(self,now)
         for entry in self.store.rows('event'):
             if entry.get('chat_reminder'):
@@ -870,12 +898,16 @@ class Controller(QObject):
             if entry.get('notify') and -previous <= diff <= lead:
                 key = f"event-{entry['id']}-{target}-{lead}"
                 if not self.store.marked(key):
-                    self.store.mark(key)
                     self.notify(entry['title'],'今天有一项日程。' if diff<=0 else '已到你设定的提前提醒时间。',
-                                'agenda',True)
+                                key,True)
+                    self.store.mark(key)
             if self.s['celebrations'] and entry.get('dress') and (
                     -previous <= diff <= max(lead,86400)):
-                near = True
+                # Birthday/anniversary decorations take priority when several
+                # dates overlap; travel uses a separate accessory theme.
+                kind = 'travel' if entry.get('symbol') == 'travel' else 'party'
+                if near != 'party':
+                    near = kind
                 key = f"outfit-{entry['id']}-{target}"
                 if not self.store.marked(key) and not (self.policy.hidden() or self.behavior.quiet or self.s['paused']):
                     self.store.mark(key)
@@ -888,7 +920,7 @@ class Controller(QObject):
                 first = date.fromisoformat(first)
                 anniversary = annual_date(first,now.year)
                 if now.year > first.year and 0 <= (anniversary-now.date()).days <= 1:
-                    near = True
+                    near = 'party'
                     key = f'lumi-anniversary-{now.year}'
                     if not self.store.marked(key) and not (self.policy.hidden() or self.behavior.quiet or self.s['paused']):
                         self.store.mark(key)
@@ -896,7 +928,7 @@ class Controller(QObject):
                         self.behavior.play('celebrate',priority=35,duration=2.6)
             except ValueError:
                 pass
-        return near or changed
+        return near
 
     def system_sample(self,now_mono):
         shown = self.center and self.center.isVisible() and self.center.stack.currentWidget() == self.center.pages['media']
@@ -909,14 +941,20 @@ class Controller(QObject):
         self.last_system = now_mono
         try:
             cpu = psutil.cpu_percent(interval=None)
+            cpu_text = '采样中' if first else f'{cpu:.0f}%'
+        except (psutil.Error,OSError,RuntimeError):
+            cpu_text = '暂不可用'
+        try:
             mem = psutil.virtual_memory()
+            memory = f'{mem.percent:.0f}% · {mem.used/1024**3:.1f} / {mem.total/1024**3:.1f} GiB'
+        except (psutil.Error,OSError,RuntimeError):
+            memory = '暂不可用'
+        try:
             batt = psutil.sensors_battery()
         except (psutil.Error,OSError,RuntimeError):
-            self.system_text = '当前无法读取系统资源。'
-            return
-        cpu_text = '采样中' if first else f'{cpu:.0f}%'
+            batt = None
         battery = f'{batt.percent:.0f}% · '+('接通电源' if batt.power_plugged else '电池供电') if batt else '未检测到电池'
-        self.system_text = f'CPU  {cpu_text}\n内存  {mem.percent:.0f}% · {mem.used/1024**3:.1f} / {mem.total/1024**3:.1f} GiB\n电池  {battery}\n更新于 {datetime.now():%H:%M:%S}'
+        self.system_text = f'CPU  {cpu_text}\n内存  {memory}\n电池  {battery}\n更新于 {datetime.now():%H:%M:%S}'
         low = bool(batt and not batt.power_plugged and batt.percent <= 15)
         if sensitive and low and not self.battery_low:
             self.notify('电量偏低','可以接通电源。','battery')
@@ -936,6 +974,8 @@ class Controller(QObject):
         dnd = self.s['reminders']['dnd_schedule']
         self.behavior.quiet = self.s['quiet'] or (self.s['reminders']['dnd_enabled']
                                                 and quiet_hours(now,dnd['start'],dnd['end']))
+        if self.behavior.quiet and (self.voice.busy or self.voice.recording):
+            self.voice.cancel()
         was_paused = self.behavior.paused
         self.behavior.paused = self.s['paused']
         if self.behavior.paused and not was_paused:
@@ -1022,10 +1062,15 @@ class Controller(QObject):
         theme = self.s['theme']
         if theme == 'auto':
             month = now.month
-            if self.s['hemisphere'] == 'south':
+            hemisphere = self.s['hemisphere']
+            city = self.weather.city()
+            if hemisphere == 'auto' and city:
+                month = now.astimezone(ZoneInfo(city['timezone'])).month
+                hemisphere = 'south' if city['lat'] < 0 else 'north'
+            if hemisphere == 'south':
                 month = (month+5)%12+1
             theme = ['winter','spring','summer','autumn'][(month%12)//3]
-        self.pet.theme = 'party' if self.event_theme else theme
+        self.pet.theme = self.event_theme or theme
         self.reminders(dt,now,idle)
         self.system_sample(mono)
         self.tray.setToolTip('Lumi & Friends · '+self.pet_status())

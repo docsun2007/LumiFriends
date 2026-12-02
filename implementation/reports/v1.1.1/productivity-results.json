@@ -1,0 +1,58 @@
+{
+  "report": "productivity-audit.md",
+  "generated_at": "2026-12-02T19:27:24.493153+08:00",
+  "scope": "F067-F089 targeted source Qt/data/controller regression and local chat actions/memory consent",
+  "runs": [
+    {
+      "environment": "Linux Qt offscreen",
+      "passed": 14,
+      "failed": 0,
+      "seconds": 8.719,
+      "log": "productivity-linux.log"
+    },
+    {
+      "environment": "Windows Python/Qt under Wine offscreen",
+      "passed": 14,
+      "failed": 0,
+      "seconds": 8.85,
+      "log": "productivity-windows-offscreen.log"
+    }
+  ],
+  "test_methods": [
+    "test_F067_F068_world_clock_dst_independent_order_and_reopen",
+    "test_F069_F071_F072_F077_focus_full_rounds_suspend_reboot_and_task_history",
+    "test_F070_four_role_reading_capsule_and_focus_hidden_continuation",
+    "test_F073_F074_F078_date_only_leap_repeat_zones_and_event_editor",
+    "test_F075_F078_event_reminder_once_delete_and_manual_outfit_lock",
+    "test_F068_calendar_editor_rejects_dst_gap_overlap_but_accepts_date_only",
+    "test_F078_F086_deferred_events_survive_restart_and_merge_once",
+    "test_F088_all_hat_options_have_renderable_art_on_all_roles",
+    "test_F076_task_ui_edit_complete_restore_filter_delete_and_restart",
+    "test_F079_note_autosave_close_pin_and_deleted_record_not_recreated",
+    "test_F080_F081_F082_F083_books_quotes_daily_switch_and_backup",
+    "test_F084_F085_F086_reminder_suppression_snooze_idle_and_no_burst",
+    "test_F087_F088_F089_growth_costume_per_role_restore_and_hemisphere",
+    "test_new_chat_action_confirmation_and_memory_opt_in_integration"
+  ],
+  "source_sha256": {
+    "src/lumi_friends/notebook.py": "1d10840ec4d4bdaedb59090d061bb4d83393825b1821920b378809aa7f2a71ff",
+    "src/lumi_friends/conversation_actions.py": "a4b84c87a79cb24cbdcc585c4b04e07b1dd0bf274706cdef9a85f426329537bb",
+    "src/lumi_friends/data.py": "c84e476bbf1d024b6bd0723b124911993271e5650bda87a8c949a7b23a84c510",
+    "src/lumi_friends/app.py": "65f2bb3b9ca1833f9e425ce1922581542e7c4ea7df32fa08a20a6327d1da27b4",
+    "src/lumi_friends/control.py": "0276cf85d72e892b89af5126363f76062972b2831c838c57b06d65c967d9d6e1",
+    "tests/test_productivity_acceptance.py": "8582dba9475efa7f272d7c37cef09abb7b34117af849d48ef44bf2ab784e86b0"
+  },
+  "not_verified": [
+    "native Windows physical hardware or OS session",
+    "physical sleep/wake",
+    "abrupt process kill/crash recovery",
+    "real Windows IME",
+    "continuous animation aesthetics and moving accessory anchors",
+    "real AI/voice provider request"
+  ],
+  "known_boundary": "Ordinary events not previously deferred have about 180 seconds of offline catch-up; saved deferred notices expire after two hours. Chat-created reminders use persistent overdue delivery separately.",
+  "evidence_directories": [
+    "productivity-qt-linux",
+    "productivity-qt-windows-offscreen"
+  ]
+}

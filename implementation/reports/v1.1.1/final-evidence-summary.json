@@ -1,0 +1,20 @@
+{
+  "runtime_and_packaging_hashes": 28,
+  "functions": 105,
+  "implemented": 94,
+  "partially_implemented": 11,
+  "scenarios": 73,
+  "limited_environment_substeps_pass": 69,
+  "native_windows_scenarios_not_run": 73,
+  "packaged_guide_matches_source": true,
+  "artifact_hashes_match": true,
+  "unit_tests_each_platform": 181,
+  "linux_pass_skip": [
+    180,
+    1
+  ],
+  "wine_pass_skip": [
+    179,
+    2
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://geocoding-api.open-meteo.com/v1/search?name=%E9%9D%92%E5%B2%9B&language=zh&count=15",
+  "key": "city-search",
+  "fetched_at_utc": "2026-12-02T11:20:41.377623+00:00",
+  "status": 200,
+  "error": "",
+  "bytes": 796
+}

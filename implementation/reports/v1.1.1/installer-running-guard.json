@@ -1,0 +1,6 @@
+{
+  "exit_code": 2,
+  "installed_unchanged": true,
+  "status": "PASS",
+  "scope": "Windows installer under Wine; final frozen EXE holds installer guard"
+}

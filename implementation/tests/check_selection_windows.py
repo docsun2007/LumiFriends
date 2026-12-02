@@ -39,7 +39,9 @@ original=snapshot_mime(app.clipboard().mimeData())
 prior=QMimeData();prior.setText('PREVIOUS CLIPBOARD FIXTURE');prior.setHtml('<b>PREVIOUS CLIPBOARD FIXTURE</b>')
 prior.setData('application/x-selection-test',b'original-rich-format')
 app.clipboard().setMimeData(prior)
-state={'registered':False,'foreground':False,'callback':False,'selected_matches':False,'restored_text':False,'restored_html':False,'restored_custom':False}
+state={'platform':sys.platform,'qt_platform':app.platformName(),'native_windows_validation':False,
+       'fixture_app':'classic Notepad','registered':False,'foreground':False,'callback':False,
+       'selected_matches':False,'restored_text':False,'restored_html':False,'restored_custom':False}
 window=QWidget()
 notepad=None
 finished=False

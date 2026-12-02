@@ -128,7 +128,7 @@ class Core(unittest.TestCase):
             source.export(backup)
             settings,rows = Store.read_backup(backup)
             self.assertNotIn('api_key',settings['ai'])
-            invalid = json.loads(backup.read_text())
+            invalid = json.loads(backup.read_text(encoding='utf-8'))
             invalid['entries'].append(dict(kind='event',id='invalid',title='Bad date',updated=1,day='Bad'))
             malformed = p/'malformed.json'
             malformed.write_text(json.dumps(invalid),encoding='utf-8')

@@ -1,0 +1,8 @@
+test_actual_final_canvas_keeps_weather_shadow_labels_and_bubble_controls (test_pet_input_region.PetInputRegionTests.test_actual_final_canvas_keeps_weather_shadow_labels_and_bubble_controls) ... ok
+test_dpr_coverage_preserves_faint_pixel_and_internal_hole_in_logical_coordinates (test_pet_input_region.PetInputRegionTests.test_dpr_coverage_preserves_faint_pixel_and_internal_hole_in_logical_coordinates) ... ok
+test_fully_transparent_pixels_are_holes_but_all_visible_alpha_is_kept (test_pet_input_region.PetInputRegionTests.test_fully_transparent_pixels_are_holes_but_all_visible_alpha_is_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.391s
+
+OK

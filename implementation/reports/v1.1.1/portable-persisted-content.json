@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "task": 1,
+    "note": 1,
+    "chat_message": 2
+  },
+  "active_city": "1796236",
+  "character": "penguin",
+  "position": {
+    "screen": "\\\\.\\DISPLAY1",
+    "x": 1.0,
+    "y": 0.5622837370242214
+  }
+}

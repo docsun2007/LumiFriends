@@ -1,0 +1,17 @@
+{
+  "scope": "Final Windows EXE under Wine; not native Windows performance",
+  "phase": "visible",
+  "exe": "\\tmp\\Lumi 1.1.1 \u6700\u7ec8\u4fbf\u643a\\LumiFriends\\LumiFriends.exe",
+  "pid": 32,
+  "seconds": 300.36,
+  "samples": 150,
+  "logical_cores": 5,
+  "platform": "Windows-10-10.0.19043-SP0",
+  "cpu_median": 0.0,
+  "cpu_p95": 0.1,
+  "cpu_one_core_median": 0.0,
+  "rss_median_mib": 279.754,
+  "rss_peak_mib": 282.574,
+  "rss_growth_mib": 8.641,
+  "native_windows_validation": false
+}

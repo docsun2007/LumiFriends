@@ -1,0 +1,15 @@
+{
+  "platform": "win32",
+  "qt_platform": "windows",
+  "native_windows_validation": false,
+  "fixture_app": "classic Notepad",
+  "registered": true,
+  "foreground": true,
+  "callback": true,
+  "selected_matches": true,
+  "restored_text": true,
+  "restored_html": true,
+  "restored_custom": true,
+  "edit_found": true,
+  "status": "PASS"
+}

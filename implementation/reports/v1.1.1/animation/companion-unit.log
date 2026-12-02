@@ -1,0 +1,13 @@
+test_bad_elapsed_values_do_not_advance_the_timer (test_companion.CompanionTests.test_bad_elapsed_values_do_not_advance_the_timer) ... ok
+test_first_message_waits_full_interval_and_suppression_freezes_clock (test_companion.CompanionTests.test_first_message_waits_full_interval_and_suppression_freezes_clock) ... ok
+test_long_tick_emits_one_message_without_follow_up_backlog (test_companion.CompanionTests.test_long_tick_emits_one_message_without_follow_up_backlog) ... ok
+test_no_immediate_repeats_even_after_character_switch (test_companion.CompanionTests.test_no_immediate_repeats_even_after_character_switch) ... ok
+test_only_current_available_weather_is_used (test_companion.CompanionTests.test_only_current_available_weather_is_used) ... ok
+test_random_intervals_stay_in_chosen_ranges (test_companion.CompanionTests.test_random_intervals_stay_in_chosen_ranges) ... ok
+test_reset_after_chat_and_frequency_changes (test_companion.CompanionTests.test_reset_after_chat_and_frequency_changes) ... ok
+test_time_context_and_hot_weather_follow_supplied_state (test_companion.CompanionTests.test_time_context_and_hot_weather_follow_supplied_state) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

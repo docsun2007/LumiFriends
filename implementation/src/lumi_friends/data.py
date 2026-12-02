@@ -4,6 +4,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from functools import lru_cache
 import json
 import logging
+import math
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
@@ -53,6 +54,18 @@ def merge(default, incoming):
     return result
 
 
+def finite_json(value):
+    """Reject JSON extensions NaN/Infinity before persistence or restoration."""
+    if isinstance(value,float) and not math.isfinite(value):
+        raise ValueError('资料包含无效数值')
+    if isinstance(value,dict):
+        for item in value.values():
+            finite_json(item)
+    elif isinstance(value,list):
+        for item in value:
+            finite_json(item)
+
+
 def default_settings():
     original = config('app_defaults')
     return merge(original, {
@@ -62,11 +75,11 @@ def default_settings():
         'schedule_zone': '', 'activity': 'nearby', 'activity_rect': None,
         'hotkey': 'Ctrl+Alt+L', 'weather_thresholds': {}, 'focus_timer': {},
         'default_city_resolved': False, 'daily_quote': {}, 'system_zone': 'Asia/Shanghai',
-        'sound_volume': 25, 'theme': 'auto', 'hemisphere': 'north',
+        'sound_volume': 25, 'theme': 'auto', 'hemisphere': 'auto',
         'celebrations': True, 'weather_capsule': True, 'focus_capsule': True,
         'bubble': True, 'offered_tip': False, 'maximized_exclusions': [],
         'reminders': {'active_start': '08:00', 'active_end': '22:00'},
-        'reminder_snooze': 0, 'notification_mode': 'retain', 'rain_notice': {},
+        'reminder_snooze': 0, 'notification_mode': 'retain', 'deferred_notifications': {}, 'rain_notice': {},
         'weather': {'rain_hours': 3, 'rain_probability': 60}, 'battery_notice': '', 'growth_bonus': False,
         'ai': {'persona': True, 'stream': True, 'base_url': '', 'model': '', 'provider': 'compatible'},
     })
@@ -127,6 +140,7 @@ class Store:
 
     @staticmethod
     def _settings(values):
+        finite_json(values)
         if not isinstance(values, dict) or values.get('version') != SETTINGS_VERSION:
             raise ValueError('设置版本不兼容')
         # Only keys from the supported schema can be imported. Credentials are stored separately.
@@ -170,10 +184,14 @@ class Store:
             if not isinstance(city, dict) or not isinstance(city.get('id'), str) or not isinstance(city.get('name'), str):
                 raise ValueError('城市条目格式错误')
             ZoneInfo(city['timezone'])
-            if 'lat' in city and not -90 <= float(city['lat']) <= 90:
-                raise ValueError('纬度超出范围')
-            if 'lon' in city and not -180 <= float(city['lon']) <= 180:
-                raise ValueError('经度超出范围')
+            for key,limit in (('lat',90),('lon',180)):
+                if key in city:
+                    coordinate=float(city[key])
+                    if isinstance(city[key],bool) or not -limit <= coordinate <= limit:
+                        raise ValueError('经纬度超出范围')
+                    city[key]=coordinate
+        if any('lat' not in city or 'lon' not in city for city in result.get('cities',[])):
+            raise ValueError('天气城市缺少经纬度')
         # Retire automatically inserted locations from pre-1.0.2 settings.
         # Manual favorites and independently added clocks remain user choices.
         legacy = {city['id'] for city in result.get('cities', [])
@@ -229,7 +247,7 @@ class Store:
     def export(self, path):
         settings = copy.deepcopy(self.settings)
         # Local-only state is restored independently on the destination computer.
-        for key in ('position', 'focus_timer', 'offered_tip', 'paused'):
+        for key in ('position', 'focus_timer', 'offered_tip', 'paused', 'deferred_notifications'):
             settings.pop(key, None)
         if isinstance(settings.get('ai'),dict):
             settings['ai'] = {k:v for k,v in settings['ai'].items() if k in default_settings()['ai']}
@@ -247,6 +265,7 @@ class Store:
         if path.stat().st_size > 96 * 1024 * 1024:
             raise ValueError('备份超过 96 MB')
         raw = json.loads(path.read_text(encoding='utf-8'))
+        finite_json(raw)
         if not isinstance(raw,dict) or raw.get('format') != 'lumi-friends-backup' or raw.get('version') != 1:
             raise ValueError('备份格式或版本不兼容')
         try:
@@ -307,15 +326,26 @@ class Store:
         if kind in ('task','event','reflection','idea') and (kind == 'event' or entry.get('day')):
             date.fromisoformat(entry['day'])
         if kind == 'event':
-            ZoneInfo(entry['zone'])
+            zone=ZoneInfo(entry['zone'])
             if entry.get('hour'):
-                time.fromisoformat(entry['hour'])
+                hour=time.fromisoformat(entry['hour'])
+                candidate=datetime.combine(date.fromisoformat(entry['day']),hour,zone)
+                validate_wall_clock(candidate)
             if type(entry.get('lead',0)) is not int or not 0 <= entry.get('lead',0) <= 10080:
                 raise ValueError('日程提醒无效')
 
     def import_backup(self, settings, entries, restore_settings):
+        # Validate the complete import before inserting anything, including
+        # callers other than the file picker. A failed settings write rolls the
+        # content transaction back rather than reporting a partial import.
+        if restore_settings:
+            self._settings(settings)
+        for entry in entries:
+            finite_json(entry)
+            self.validate_entry(entry)
         existing = {entry['id'] for entry in self.rows()}
         inserted = 0
+        updated = None
         with self.db:
             for entry in entries:
                 if entry['id'] in existing:
@@ -325,12 +355,13 @@ class Store:
                                 (entry['id'], entry['kind'], json.dumps(fields, ensure_ascii=False),
                                  entry['updated']))
                 inserted += 1
-        if restore_settings:
-            settings = copy.deepcopy(settings)
-            settings.setdefault('startup', {}).pop('autostart', None)
-            settings.setdefault('window', {}).pop('click_through', None)
-            updated = merge(self.settings, settings)
-            atomic_json(self.settings_path, updated)
+            if restore_settings:
+                settings = copy.deepcopy(settings)
+                settings.setdefault('startup', {}).pop('autostart', None)
+                settings.setdefault('window', {}).pop('click_through', None)
+                updated = merge(self.settings, settings)
+                atomic_json(self.settings_path, updated)
+        if updated is not None:
             self.settings.clear()
             self.settings.update(updated)
         return inserted
@@ -374,6 +405,13 @@ def annual_date(base, year):
         except ValueError:
             return date(year, 2, 28)
     return base.replace(year=year)
+
+
+def validate_wall_clock(when):
+    if when.astimezone(UTC).astimezone(when.tzinfo).replace(tzinfo=None) != when.replace(tzinfo=None):
+        raise ValueError('日程时刻在夏令时切换中不存在，请换一个明确时刻。')
+    if when.replace(fold=0).utcoffset() != when.replace(fold=1).utcoffset():
+        raise ValueError('日程时刻在夏令时切换中重复，请换一个明确时刻。')
 
 
 def event_occurrence(entry, now):

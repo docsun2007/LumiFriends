@@ -1,0 +1,20 @@
+{
+  "scope": "Final NSIS installer under Wine, isolated current-user profile; not native Windows",
+  "before_exe_sha256": "cd7e0f5bcda6775e0ceb05a8e695251f0e1d87b4252caf3fca0d6c9811fc3351",
+  "userdata_sha256": "4d1b7ec4cd8fdd286027d6364ecbd51eaa7135c6bdbf877341293cceb85b03b0",
+  "installed_files_checked": 1263,
+  "installed_files_match": true,
+  "upgrade_retains_database": true,
+  "start_menu_shortcut": true,
+  "setup_sha256": "7ef9afc7373dd8fe723d337331aa3c61f6ab7078893847d0c8b5fda233a989e5",
+  "silent_uninstall_keeps_userdata": true,
+  "uninstall_removes_start_shortcut": true,
+  "reinstall_retains_fixture": true,
+  "upgrade_from_version": "1.1.0",
+  "nsis_label_newline_fixed": true,
+  "decline_permanent_cleanup_keeps_program_and_data": true,
+  "cleanup_checkbox_default_unchecked": true,
+  "cleanup_confirmation_default_no": true,
+  "explicit_checkbox_and_yes_removes_userdata": true,
+  "original_isolated_profile_restored": true
+}

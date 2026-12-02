@@ -1,0 +1,12 @@
+{
+  "scope": "Final EXE two five-minute observations under Wine; no nativeWindows claim",
+  "exe_sha256": "5a556778ea1a879985f77038a92788d529d422b1e314475f6b1020b52439a394",
+  "visible_duration_seconds": 300.36,
+  "hidden_duration_seconds": 300.37,
+  "rss_target_250_mib": "FAIL",
+  "native_windows_performance": "NOT_RUN",
+  "final_exe_20_minute_mixed": "NOT_RUN",
+  "handle_count": "UNAVAILABLE: Wine returns zero",
+  "cpu_note": "Quantized sampling, normalized by five logical cores; no claim of zero CPU use",
+  "rss_note": "Working set after visiting multiple features; not cold-start minimum; no leak conclusion."
+}

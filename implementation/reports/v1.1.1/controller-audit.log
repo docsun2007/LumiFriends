@@ -1,0 +1,28 @@
+test_clear_content_erases_deferred_private_reminders_across_restart (test_acceptance_controller.AcceptanceControllerTests.test_clear_content_erases_deferred_private_reminders_across_restart) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_event_themes_differ_and_disabled_stays_clear (test_acceptance_controller.AcceptanceControllerTests.test_event_themes_differ_and_disabled_stays_clear) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_independent_resource_failures_and_quiet_cancel (test_acceptance_controller.AcceptanceControllerTests.test_independent_resource_failures_and_quiet_cancel) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_literary_calendar_change_button_keeps_stable_daily_choice (test_acceptance_controller.AcceptanceControllerTests.test_literary_calendar_change_button_keeps_stable_daily_choice) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_old_forecast_rows_filtered_and_cached_capsule_explained (test_acceptance_controller.AcceptanceControllerTests.test_old_forecast_rows_filtered_and_cached_capsule_explained) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.813s
+
+OK

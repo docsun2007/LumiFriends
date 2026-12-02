@@ -5,11 +5,12 @@ from collections import deque
 import time
 
 from PySide6.QtCore import QPoint, QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import (QBrush, QColor, QCursor, QFont, QGuiApplication, QImage,
-                           QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
+from PySide6.QtGui import (QBitmap, QBrush, QColor, QCursor, QFont, QGuiApplication, QImage,
+                           QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QPolygonF, QRegion)
 from PySide6.QtWidgets import QApplication, QWidget
 
 from .behavior import CHARACTERS
+from .animation import anchors, localized_blink, page_phase, paint_page, smooth
 from .data import BUNDLE
 from .weather import RAIN
 
@@ -21,7 +22,7 @@ HEAD = {'penguin':(.57,.23), 'otter':(.53,.28), 'dragon':(.61,.29), 'lumi':(.61,
 HAND = {'penguin':(.76,.60), 'otter':(.65,.49), 'dragon':(.66,.60), 'lumi':(.71,.70)}
 
 
-@lru_cache(43)
+@lru_cache(24)
 def bitmap(path):
     # The supplied sheets retain almost-transparent matte speckle around the art.
     # Drop those pixels before the native compositor builds its input region.
@@ -42,6 +43,28 @@ def constrained(origin, size, area):
     lowx, lowy = area.left(), area.top()
     return QPoint(max(lowx, min(area.right()-size.width()+1, origin.x())),
                   max(lowy, min(area.bottom()-size.height()+1, origin.y())))
+
+
+def alpha_region(image, logical_size):
+    """Keep every painted pixel, including translucent shadows, in logical DIP.
+
+    QWidget.setMask supplies an OS window region, so holes pass through to other
+    processes too. WM_NCHITTEST/HTTRANSPARENT only searches the same thread and
+    is not sufficient here. Qt builds the monochrome mask and region in C++.
+    """
+    # MaskInColor marks pixels matching transparent ARGB 0 as transparent.
+    # createAlphaMask's default threshold would cut off faint visible artwork.
+    mask = image.createMaskFromColor(0, Qt.MaskMode.MaskInColor)
+    if image.size() != logical_size:
+        # Downsample binary coverage rather than the original alpha: a single
+        # alpha=1 source pixel must not disappear through alpha averaging.
+        # Qt's mask uses white for holes and black for occupied pixels.
+        coverage = mask.convertToFormat(QImage.Format.Format_ARGB32).scaled(
+            logical_size, Qt.AspectRatioMode.IgnoreAspectRatio,
+            Qt.TransformationMode.SmoothTransformation)
+        mask = coverage.createMaskFromColor(0xffffffff, Qt.MaskMode.MaskInColor)
+    mask.setDevicePixelRatio(1)
+    return QRegion(QBitmap.fromImage(mask))
 
 
 class Pet(QWidget):
@@ -78,6 +101,7 @@ class Pet(QWidget):
         self.bubble_text = ''
         self.bubble_until = 0.
         self.bubble_rect = QRectF()
+        self.bubble_close_rect = QRectF()
         self.click_timer = QTimer(self, singleShot=True)
         self.click_timer.timeout.connect(self.interaction.emit)
         self.theme = ''
@@ -88,6 +112,9 @@ class Pet(QWidget):
         self.transition_start = 0.
         self.current_frame = None
         self.current_target = QRectF()
+        self.rendered_image = QImage()
+        self.input_region = QRegion()
+        self._applied_region = None
         self.close_rect = QRectF()
         self.period = 'day'
         self.media = None
@@ -196,7 +223,13 @@ class Pet(QWidget):
             return
         if button != Qt.MouseButton.LeftButton:
             return
-        if self.bubble_rect.contains(local) and self.bubble_until > time.monotonic():
+        if self.bubble_close_rect.contains(local) and self.bubble_until > time.monotonic():
+            self.click_timer.stop()
+            self.bubble_text = ''
+            self.bubble_until = 0
+            self.bubble_rect = self.bubble_close_rect = QRectF()
+            self.update()
+        elif self.bubble_rect.contains(local) and self.bubble_until > time.monotonic():
             self.click_timer.stop()
             self.chat_requested.emit()
         elif self.close_rect.contains(local):
@@ -402,7 +435,7 @@ class Pet(QWidget):
                 if environment.windy:
                     family, weight = 'wind',wave*dome
                     transform[2] = 3.2*wave*dome
-                if category == 'clear' and not environment.night:
+                if category == 'clear' and environment.night is False:
                     if cid == 'lumi' and .24 < phase < .76:
                         pose,family = 'sleep',None
                         transform[2] = -49*math.sin((phase-.24)/.52*math.pi)
@@ -519,6 +552,9 @@ class Pet(QWidget):
         parent = BUNDLE/'runtime_art' if (BUNDLE/'runtime_art').exists() else BUNDLE/'implementation'/'runtime_art'
         wear = self.outfit()
         costume = wear.get('scarf','') if cid in ('penguin','lumi') else 'nocup' if cid == 'otter' and wear.get('hide_cup') else ''
+        if (cid == 'otter' and action and action.egg and action.egg['id'] == 'otter.precious_pebble'
+                and 1 <= t < 4.9):
+            costume = 'nocup'
         root = parent/cid/costume
         if family and pose in ('idle','read'):
             steps = 6 if family == 'idle' else 8
@@ -540,11 +576,22 @@ class Pet(QWidget):
                 visual = manifest['poses'].get(pose,manifest['poses']['idle'])['file']
                 variant = root/f'{pose}.png'
             location = variant if costume and variant.is_file() else BUNDLE/visual
-        return state, bitmap(location), phase, t, transform
+        frame = bitmap(location)
+        self.render_pose, self.render_costume = pose, costume
+        if pose == 'blink' and state in ('idle','pet','yawn','easter_egg'):
+            idle_path = root/'idle.png' if costume and (root/'idle.png').is_file() else BUNDLE/manifest['poses']['idle']['file']
+            frame = localized_blink(bitmap(idle_path), frame, cid)
+            self.render_pose = 'idle'
+        return state, frame, phase, t, transform
 
     def paintEvent(self, event):
         now = time.monotonic()
-        p = QPainter(self)
+        dpr = self.devicePixelRatioF()
+        image = QImage(math.ceil(self.width()*dpr), math.ceil(self.height()*dpr),
+                       QImage.Format.Format_ARGB32_Premultiplied)
+        image.setDevicePixelRatio(dpr)
+        image.fill(0)
+        p = QPainter(image)
         p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
         n = self.size_dip
         scale = n/622
@@ -553,7 +600,7 @@ class Pet(QWidget):
         rect = QRectF((self.width()-span)/2, footing-690*scale, span, span)
         self.body = rect.adjusted(span*.12, span*.09, -span*.12, -span*.11)
         state, frame, phase, t, transform = self.sprites(now)
-        state_id = self.behavior.character + state
+        state_id = (self.behavior.character, state, self.render_pose, self.render_costume)
         if state_id != self.last_state:
             self.last_frame = getattr(self, 'frame', None)
             self.transition_start = now
@@ -580,9 +627,28 @@ class Pet(QWidget):
             p.setOpacity(fade)
         p.drawPixmap(rect, frame, QRectF(frame.rect()))
         p.setOpacity(1.)
+        action = self.behavior.action
+        egg_id = action.egg['id'] if action and action.egg else ''
+        if self.render_pose == 'read':
+            paint_page(p, rect, self.behavior.character, page_phase(state,t,egg_id,self.reduced))
         self.effect(p, rect, state, phase, now, behind=False)
         p.restore()
         self.paint_labels(p, now, rect)
+        p.end()
+        self.rendered_image = image
+        display = QPainter(self)
+        display.drawImage(QPoint(0, 0), image)
+        display.end()
+        region = alpha_region(image, self.size())
+        self.input_region = region
+        # An empty QWidget mask means "remove mask" (a full input rectangle).
+        # A fully transparent frame instead gets a region outside the widget.
+        applied = region if not region.isEmpty() else QRegion(-1, -1, 1, 1)
+        if applied != self._applied_region:
+            self._applied_region = applied
+            # The offscreen test plugin has no native input surface or masks.
+            if QGuiApplication.platformName() != 'offscreen':
+                self.setMask(applied)
 
     def prop(self, p, name, x, y, size):
         pic = bitmap(BUNDLE/'assets'/'props'/f'{name}.png')
@@ -598,15 +664,14 @@ class Pet(QWidget):
         mode = self.settings['behavior']
         x = lambda value: r.x()+value*r.width()
         y = lambda value: r.y()+value*r.height()
-        hx, hy = HEAD[cid]
-        ax, ay = HAND[cid]
+        (hx,hy),(ax,ay) = anchors(cid,getattr(self,'render_pose','idle'))
         if behind:
             if mode['weather_accessories_enabled'] and e and e.available:
                 if e.category in RAIN:
                     self.prop(p,'umbrella',x(ax+.16),y(max(.28,ay-.19)),n*.58)
-                elif e.night:
+                elif e.night is True:
                     self.prop(p,'moon',x(.85),y(.17),n*.30)
-                elif e.category == 'clear':
+                elif e.category == 'clear' and e.night is False:
                     self.prop(p,'sun',x(.85),y(.20),n*.29)
                 elif e.category in ('cloudy','fog'):
                     p.setOpacity(.30 if e.category == 'fog' else .5)
@@ -634,7 +699,7 @@ class Pet(QWidget):
             elif hat == 'spring':
                 self.flower(p,x(hx-.11),y(hy-.10),n*.09)
             else:
-                head_y = hy-.15 if state != 'sleep' else .38 if cid != 'lumi' else .37
+                head_y = hy-.15
                 self.prop(p,hat,x(hx-.10),y(head_y),n*(.26 if hat.endswith('hat') or hat.endswith('cap') else .14))
         if mode['weather_accessories_enabled'] and e and e.available:
             if e.category in RAIN or e.category == 'snow':
@@ -661,16 +726,32 @@ class Pet(QWidget):
                     self.small_effect(p,'breath',x(.73),y(.48),n*.13,phase)
         if state == 'easter_egg':
             effect = self.behavior.action.egg['id'].split('.')[1]
+            elapsed = now-self.behavior.action.start
             if self.outfit().get('hide_cup') and effect in ('cup_cloud','rain_on_cup'):
                 effect = 'breath' if effect=='cup_cloud' else 'puddle'
             points = {
                 'ice_glide':(.52,.87),'paper_boat':(.71,.83),'star_nap':(.67,.65),
-                'cup_cloud':(.67,.51),'precious_pebble':(.63,.58),'rain_on_cup':(.60,.48),
+                'cup_cloud':(.60,.43),'precious_pebble':(.60,.48),'rain_on_cup':(.60,.43),
                 'page_warmth':(.71,.56),'sleepy_puff':(.72,.50),'leaf_bookmark':(.72,.59),
                 'little_aurora':(.75,.50),'tail_snowflake':(.32,.73),'book_nest':(.66,.76),
             }
             fx,fy = points.get(effect,(.76,.69))
-            if effect=='frost_pawprints' and self.footprints and self.facing == 1:
+            if effect == 'paper_boat':
+                self.small_effect(p,'puddle',x(.73),y(.84),n*.24,phase)
+                if .9 <= elapsed < 6.2:
+                    progress = smooth((elapsed-2.3)/1.2)
+                    bx = .77*(1-progress)+(.72+.04*max(0,elapsed-3.5)/2)*progress
+                    by = .60*(1-progress)+.84*progress
+                    self.small_effect(p,'boat_only',x(bx),y(by),n*.20,phase)
+                    if elapsed < 3.5:
+                        # Redraw the original foreground wing over the held boat.
+                        p.save()
+                        clip = QPainterPath()
+                        clip.addEllipse(QRectF(x(.735),y(.555),r.width()*.080,r.height()*.13))
+                        p.setClipPath(clip)
+                        p.drawPixmap(r,self.frame,QRectF(self.frame.rect()))
+                        p.restore()
+            elif effect=='frost_pawprints' and self.footprints and self.facing == 1:
                 for loc,start in self.footprints:
                     age = (now-start)/2.8
                     if age < 1:
@@ -697,16 +778,17 @@ class Pet(QWidget):
         p.translate(x,y)
         p.scale(s,s)
         p.setPen(Qt.PenStyle.NoPen)
-        if kind in ('ice_glide','puddle','paper_boat','rain_on_cup'):
+        if kind in ('ice_glide','puddle','paper_boat','rain_on_cup','boat_only'):
             p.setBrush(QColor(136,195,226,140))
             offset = .55 if kind in ('ice_glide','puddle') else .12
-            p.drawEllipse(QRectF(-.69,offset,1.31,.27))
+            if kind != 'boat_only':
+                p.drawEllipse(QRectF(-.69,offset,1.31,.27))
             p.setPen(QPen(QColor('#d1edf2'),.027))
-            for i in range(3):
+            for i in range(0 if kind == 'boat_only' else 3):
                 p.drawArc(QRectF(-.5+i*.13,offset+.03+i*.015,.8-i*.15,.22),0,180*16)
             p.setPen(Qt.PenStyle.NoPen)
-            if kind == 'paper_boat':
-                x1 = (phase-.5)*.72
+            if kind in ('paper_boat','boat_only'):
+                x1 = 0 if kind == 'boat_only' else (phase-.5)*.72
                 p.setBrush(QColor('#fdf0ce'))
                 p.drawPolygon(QPolygonF([QPointF(x1-.34,.11),QPointF(x1+.36,.11),
                                          QPointF(x1+.17,.28),QPointF(x1-.21,.26)]))
@@ -811,11 +893,14 @@ class Pet(QWidget):
             if action.egg['id']=='lumi.little_aurora':
                 msg += '（幻想）'
         self.bubble_rect = QRectF()
+        self.bubble_close_rect = QRectF()
         if msg:
             msg = ' '.join(msg.split())
             metrics = p.fontMetrics()
-            w = min(self.width()-12,metrics.horizontalAdvance(msg)+22)
-            available = int(w-16)
+            dismissible = bool(self.bubble_text and self.bubble_until > now and not (action and action.egg and action.manual))
+            extra = 23 if dismissible else 0
+            w = min(self.width()-12,metrics.horizontalAdvance(msg)+22+extra)
+            available = int(w-16-extra)
             first = ''
             for character in msg:
                 if metrics.horizontalAdvance(first+character) > available:
@@ -829,7 +914,13 @@ class Pet(QWidget):
             p.setBrush(QColor(249,247,235,244))
             p.drawRoundedRect(box,12,12)
             p.setPen(QColor('#3d4d54'))
-            p.drawText(box.adjusted(8,3,-8,-3),Qt.AlignmentFlag.AlignCenter,msg)
+            p.drawText(box.adjusted(8,3,-8-extra,-3),Qt.AlignmentFlag.AlignCenter,msg)
+            if dismissible:
+                close = QRectF(box.right()-22,box.center().y()-9,18,18)
+                self.bubble_close_rect = close
+                p.setPen(QPen(QColor('#677477'),1.3))
+                p.drawLine(close.center()+QPointF(-3,-3),close.center()+QPointF(3,3))
+                p.drawLine(close.center()+QPointF(3,-3),close.center()+QPointF(-3,3))
 
 
 IMAGE_CACHE = {}
@@ -837,7 +928,7 @@ IMAGE_CACHE = {}
 
 def frame_image(key, frame):
     if key not in IMAGE_CACHE:
-        if len(IMAGE_CACHE) >= 32:
+        if len(IMAGE_CACHE) >= 4:
             IMAGE_CACHE.pop(next(iter(IMAGE_CACHE)))
         IMAGE_CACHE[key] = frame.toImage()
     return IMAGE_CACHE[key]

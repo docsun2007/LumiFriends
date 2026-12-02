@@ -1,0 +1,8 @@
+test_legacy_string_coordinates_normalize_and_weather_city_requires_location (test_backup_atomicity.BackupAtomicityTests.test_legacy_string_coordinates_normalize_and_weather_city_requires_location) ... ok
+test_nonfinite_backup_rejected_before_changes (test_backup_atomicity.BackupAtomicityTests.test_nonfinite_backup_rejected_before_changes) ... ok
+test_settings_write_failure_rolls_back_new_entries (test_backup_atomicity.BackupAtomicityTests.test_settings_write_failure_rolls_back_new_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.127s
+
+OK

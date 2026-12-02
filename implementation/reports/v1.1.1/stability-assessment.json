@@ -1,0 +1,34 @@
+{
+  "measurement": "20-minute pre-final source mixed-use run, Windows Qt under Wine",
+  "timed_run": "PASS",
+  "duration_seconds": 1201.74,
+  "samples": 599,
+  "source_matches_final": false,
+  "changed_modules_after_start": [
+    "app.py",
+    "control.py",
+    "conversation_actions.py",
+    "data.py",
+    "desktop_tasks.py",
+    "notebook.py",
+    "pet.py",
+    "selection.py",
+    "voice.py",
+    "__init__.py"
+  ],
+  "cpu_one_core_median_percent": 4.0,
+  "cpu_normalized_median_percent": 0.8,
+  "cpu_normalized_p95_percent": 1.38,
+  "logical_cores": 5,
+  "rss_final_mib": 258.016,
+  "rss_growth_mib": 2.86,
+  "growth_target_30_mib": "PASS",
+  "rss_target_250_mib": "FAIL",
+  "thread_count": [
+    8,
+    8
+  ],
+  "handles": "Wine returns 0; unavailable, not proof of zero handles",
+  "interference": "Other Windows Qt tests briefly opened windows during sampling; build/test work also ran on host. No native Windows performance claim.",
+  "remaining": "Final cache changes and native Windows twenty-minute mix not covered; packaged idle/hidden sampled separately."
+}

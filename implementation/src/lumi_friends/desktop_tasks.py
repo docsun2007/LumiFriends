@@ -4,6 +4,7 @@ No model response is interpreted as a filesystem command. The chat controller ma
 parse an explicit user request into a draft, then show its filename and contents.
 """
 from dataclasses import dataclass
+from contextlib import contextmanager, ExitStack
 import os
 from pathlib import Path
 import re
@@ -118,6 +119,47 @@ def _open_posix(directory: Path, filename: str) -> int:
         os.close(handle)
 
 
+@contextmanager
+def _locked_windows_directory(directory: Path):
+    """Pin every real directory until writing ends, refusing rename/reparse races.
+
+    OPEN_REPARSE_POINT inspects the directory itself. Omitting FILE_SHARE_DELETE
+    prevents its replacement while the next child and final file are opened.
+    The first handle pins the drive/share root, so every following path lookup
+    traverses only ancestors already checked and held open.
+    """
+    import ctypes as C
+    from ctypes import wintypes as W
+    kernel = C.WinDLL('kernel32', use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = [W.LPCWSTR, W.DWORD, W.DWORD, W.LPVOID, W.DWORD, W.DWORD, W.HANDLE]
+    create.restype = W.HANDLE
+    inspect = kernel.GetFileInformationByHandleEx
+    inspect.argtypes = [W.HANDLE, C.c_int, W.LPVOID, W.DWORD]
+    inspect.restype = W.BOOL
+    close = kernel.CloseHandle
+    close.argtypes, close.restype = [W.HANDLE], W.BOOL
+    class Attributes(C.Structure):
+        _fields_ = [('flags', W.DWORD), ('tag', W.DWORD)]
+    handles = []
+    try:
+        for current in reversed((directory, *directory.parents)):
+            handle = create(str(current), 0x80, 0x1 | 0x2, None, 3,
+                            0x02000000 | 0x00200000, None)
+            if handle in (None, C.c_void_p(-1).value):
+                raise OSError(C.get_last_error(), '无法安全锁定桌面目录，请稍后重试。')
+            handles.append(handle)
+            info = Attributes()
+            if not inspect(handle, 9, C.byref(info), C.sizeof(info)):
+                raise OSError(C.get_last_error(), '无法验证桌面目录。')
+            if info.flags & 0x400 or not info.flags & 0x10:
+                raise OSError('桌面目录包含链接或目录联接，不能安全地创建文件。')
+        yield
+    finally:
+        for handle in reversed(handles):
+            close(handle)
+
+
 def create_file(draft: FileDraft, directory: Path | None = None) -> Path:
     """Create a confirmed UTF-8 draft exclusively; never replace an existing file.
 
@@ -129,14 +171,17 @@ def create_file(draft: FileDraft, directory: Path | None = None) -> Path:
     _check_directory(directory)
     target = directory / draft.filename
     try:
-        if os.name == 'posix' and os.open in os.supports_dir_fd:
-            descriptor = _open_posix(directory, draft.filename)
-        else:
-            descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0), 0o600)
-        with os.fdopen(descriptor, 'wb') as stream:
-            stream.write(draft.content.encode('utf-8'))
-            stream.flush()
-            os.fsync(stream.fileno())
+        with ExitStack() as guard:
+            if os.name == 'nt':
+                guard.enter_context(_locked_windows_directory(directory))
+            if os.name == 'posix' and os.open in os.supports_dir_fd:
+                descriptor = _open_posix(directory, draft.filename)
+            else:
+                descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0), 0o600)
+            with os.fdopen(descriptor, 'wb') as stream:
+                stream.write(draft.content.encode('utf-8'))
+                stream.flush()
+                os.fsync(stream.fileno())
     except FileExistsError as error:
         raise FileExistsError(f'桌面已有“{draft.filename}”，请换一个名称；已有文件没有被修改。') from error
     return target

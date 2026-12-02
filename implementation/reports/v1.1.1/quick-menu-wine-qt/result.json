@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "platform": "win32",
+  "qt_platform": "windows",
+  "roles": 4,
+  "masked_pet_input": true,
+  "chat_button": true,
+  "close_notes": true,
+  "native_mouse_gestures": true,
+  "chat_and_tool_dialog_suppression": true,
+  "explicit_shutdown": true,
+  "native_windows_validation": false
+}

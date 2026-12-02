@@ -1,0 +1,24 @@
+{
+  "markdown_files": 29,
+  "local_image_references": 23,
+  "broken": [],
+  "promo_pngs": [
+    "01-desktop-menu.png",
+    "02-characters.png",
+    "03-chat-task.png",
+    "04-weather.png",
+    "05-focus-notes.png"
+  ],
+  "final_tests": {
+    "total": 181,
+    "linux_pass": 180,
+    "linux_skip": 1,
+    "wine_pass": 179,
+    "wine_skip": 2
+  },
+  "implementation": {
+    "implemented": 95,
+    "partial": 10
+  },
+  "native_windows_real_ai_real_audio_verified": false
+}

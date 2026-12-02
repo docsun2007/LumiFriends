@@ -1,0 +1,72 @@
+test_F067_F068_world_clock_dst_independent_order_and_reopen (test_productivity_acceptance.ProductivityAcceptance.test_F067_F068_world_clock_dst_independent_order_and_reopen) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F068_calendar_editor_rejects_dst_gap_overlap_but_accepts_date_only (test_productivity_acceptance.ProductivityAcceptance.test_F068_calendar_editor_rejects_dst_gap_overlap_but_accepts_date_only) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F069_F071_F072_F077_focus_full_rounds_suspend_reboot_and_task_history (test_productivity_acceptance.ProductivityAcceptance.test_F069_F071_F072_F077_focus_full_rounds_suspend_reboot_and_task_history) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F070_four_role_reading_capsule_and_focus_hidden_continuation (test_productivity_acceptance.ProductivityAcceptance.test_F070_four_role_reading_capsule_and_focus_hidden_continuation) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F073_F074_F078_date_only_leap_repeat_zones_and_event_editor (test_productivity_acceptance.ProductivityAcceptance.test_F073_F074_F078_date_only_leap_repeat_zones_and_event_editor) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F075_F078_event_reminder_once_delete_and_manual_outfit_lock (test_productivity_acceptance.ProductivityAcceptance.test_F075_F078_event_reminder_once_delete_and_manual_outfit_lock) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F076_task_ui_edit_complete_restore_filter_delete_and_restart (test_productivity_acceptance.ProductivityAcceptance.test_F076_task_ui_edit_complete_restore_filter_delete_and_restart) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F078_F086_deferred_events_survive_restart_and_merge_once (test_productivity_acceptance.ProductivityAcceptance.test_F078_F086_deferred_events_survive_restart_and_merge_once) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F079_note_autosave_close_pin_and_deleted_record_not_recreated (test_productivity_acceptance.ProductivityAcceptance.test_F079_note_autosave_close_pin_and_deleted_record_not_recreated) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support propagateSizeHints()
+ok
+test_F080_F081_F082_F083_books_quotes_daily_switch_and_backup (test_productivity_acceptance.ProductivityAcceptance.test_F080_F081_F082_F083_books_quotes_daily_switch_and_backup) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F084_F085_F086_reminder_suppression_snooze_idle_and_no_burst (test_productivity_acceptance.ProductivityAcceptance.test_F084_F085_F086_reminder_suppression_snooze_idle_and_no_burst) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F087_F088_F089_growth_costume_per_role_restore_and_hemisphere (test_productivity_acceptance.ProductivityAcceptance.test_F087_F088_F089_growth_costume_per_role_restore_and_hemisphere) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_F088_all_hat_options_have_renderable_art_on_all_roles (test_productivity_acceptance.ProductivityAcceptance.test_F088_all_hat_options_have_renderable_art_on_all_roles) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+ok
+test_new_chat_action_confirmation_and_memory_opt_in_integration (test_productivity_acceptance.ProductivityAcceptance.test_new_chat_action_confirmation_and_memory_opt_in_integration) ... qt.core.qobject.connect: QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
+This plugin does not support raise()
+This plugin does not support raise()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.719s
+
+OK

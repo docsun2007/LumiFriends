@@ -1,0 +1,11 @@
+test_battery_low_charging_missing_and_single_notification (test_system_audio_contracts.SystemAudioContractsTests.test_battery_low_charging_missing_and_single_notification) ... ok
+test_cross_midnight_quiet_boundaries_and_defaults (test_system_audio_contracts.SystemAudioContractsTests.test_cross_midnight_quiet_boundaries_and_defaults) ... ok
+test_hidden_panel_sampling_and_no_battery_alert (test_system_audio_contracts.SystemAudioContractsTests.test_hidden_panel_sampling_and_no_battery_alert) ... ok
+test_media_policy_disabled_hidden_quiet_paused_is_off (test_system_audio_contracts.SystemAudioContractsTests.test_media_policy_disabled_hidden_quiet_paused_is_off) ... ok
+test_system_panel_first_sample_timestamp_and_low_frequency (test_system_audio_contracts.SystemAudioContractsTests.test_system_panel_first_sample_timestamp_and_low_frequency) ... ok
+test_voice_secrets_audio_and_origin_files_never_enter_backup (test_system_audio_contracts.SystemAudioContractsTests.test_voice_secrets_audio_and_origin_files_never_enter_backup) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.018s
+
+OK

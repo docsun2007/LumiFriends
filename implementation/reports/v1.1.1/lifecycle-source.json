@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "environment": "linux / Qt offscreen",
+  "native_windows_validation": false,
+  "foreground_and_monitors": "injected adapters",
+  "tray_availability": "simulated True",
+  "results": {
+    "F003": "PASS: real button hides/shows same controller",
+    "F004": "PASS: closing Qt windows preserves controller/focus; tray availability simulated",
+    "F005": "PASS: required menu actions, four real role actions, tray Trigger desktop-only recovery; native icon pending",
+    "F007": "PASS: 3 actual child processes use primary lock/IPC, wake and exit",
+    "F011": "PASS: Qt transparency/borderless flags; real wallpaper compositing pending",
+    "F014": "PASS: 80/160/300 actual rendered character frames; native DPI quality pending",
+    "F015": "PASS: topmost flag; external window stacking pending",
+    "F016": "PASS: floating flag; external window stacking pending",
+    "F017": "PASS: injected foreground transition/debounce; Explorer/Win+D pending",
+    "F018": "PASS: transparent-input flag and recovery; external-process click pending",
+    "F019": "PASS: recover hidden/offscreen/click-through and reset default size",
+    "F013": "PASS: negative monitor clamp math; physical multi-monitor/DPI/hotplug NOT_RUN",
+    "F020": "PASS: rectangle/nearby bounds and edge turn; drag checked in companion flow",
+    "F021": "PASS: all four simulated taskbar edges; real auto-hide pending",
+    "F022": "PASS: fullscreen/maximized/manual-hidden/excluded app adapters",
+    "F024": "PASS: nonactivating/no-focus flags and separate bubble dismissal; editor focus/native IME pending",
+    "F006": "PASS: shutdown stops timers/IPC/services and visible windows",
+    "F008": "PASS: role/size/activity/position/settings reopen from disk; hotplug pending"
+  }
+}

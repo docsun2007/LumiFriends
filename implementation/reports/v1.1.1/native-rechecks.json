@@ -1,0 +1,56 @@
+{
+  "at_utc": "2026-12-02T11:38:07.806862+00:00",
+  "status": "PASS",
+  "platform": "win32",
+  "qt_platform": "windows",
+  "runtime": "Windows CPython/PySide6 under Wine",
+  "native_windows_validation": false,
+  "test_profiles": "isolated temporary directories",
+  "external_ai_validation": false,
+  "microphone_and_speech_service": false,
+  "order": [
+    "check_selection_windows.py",
+    "check_quick_menu.py",
+    "check_companion_flow.py",
+    "check_productivity_flow.py"
+  ],
+  "evidence": [
+    "selection-native-wine.json",
+    "quick-menu-wine-qt/result.json",
+    "companion-wine-qt/result.json",
+    "productivity-flow-wine-qt/result.json",
+    "post-native-tests-exit.log"
+  ],
+  "after_exit": {
+    "center": null,
+    "pet": null,
+    "tray": null,
+    "chat": null
+  },
+  "source_sha256": {
+    "pet.py": "bb7a02028b63aaf11f18c0af96074ce4ad9edbd36547b9a985f9962b8ee63139",
+    "ai_profiles.py": "6cfb6274043a18caa4f75bfde07d8c151797e73c9d79e72fce0a39cc6fcf6605",
+    "voice.py": "826a1e107d930ab9929ec8be4c182b87c1584a741e98c015f4bd9aed18892eed",
+    "control.py": "5f3101d369a91f3d7ebbf31eeac4f0eae11556dc122836c666558da587563e44",
+    "quick_menu.py": "3a98d1d7ee2df77872dacce6485aaa369c6a3294c14ea3e107eaab736aa75ac1",
+    "companion.py": "ac4c2d68cc27b9413e9713d1b48b9bcb2366c875fb21058e5c8d6bb825af2199",
+    "chat.py": "ea350c2c99be06a9fde11d449cafb4d5aa10c205ec5cb04f909be2689f685d19",
+    "chat_window.py": "39b46dbeefd5b3f3e39207be7d4443f8042a39b9d77d6194dca559b66454e4b7",
+    "media.py": "e1df370111732b3bf5a848d2c8b52ead0dcae71afcc57af2376782ee0de6deba",
+    "animation.py": "a606766de7b7498586af204a3ebd9200848b20633b8115b577f4ad730026147c",
+    "behavior.py": "908baef44ecd2573932f0880ffd7145f2e075a77727ed4106d19566330076cc5",
+    "windows.py": "a205caa86d3b234712f0718df9ff123c80dc26424f989fd000d1a8a2a8c59ba4",
+    "memory.py": "81738c7a748b878c6a44eafaf7929ff5ff92550c8a599d20cb2fc506ce139304",
+    "data.py": "520994f01eb4134bdbb276b3ff5084ab99fda4012228ad2d7623f5a0de0fe94c",
+    "selection.py": "f2d2a157b86dbf61212b12033e576083ad6b93323e848d4362747cb04439eb02",
+    "desktop_tasks.py": "45cd9ae59c64befb1256fc7538ca847cf5c80b5ea5b13640d916db100a2e23f6",
+    "conversation_actions.py": "a4b84c87a79cb24cbdcc585c4b04e07b1dd0bf274706cdef9a85f426329537bb",
+    "sound.py": "f96a15b56f1197f8fd3e3e24b6db9fb79b77b5f15e4272160ccde196ae8f5c71",
+    "shortcuts.py": "f3587259733d7ae25bc2f44b8f6162706ff365f86a35535627b65e35e6faf084",
+    "weather.py": "e916e88ec82f33f58acd87fbf394ae3461f882705669377842f8ac66aa3f71fe",
+    "notebook.py": "1d10840ec4d4bdaedb59090d061bb4d83393825b1821920b378809aa7f2a71ff",
+    "ai_profiles_ui.py": "29afb2acb615524234fe009b03e503f1112fa5879bd42a16500d2606b4e19cfa",
+    "__init__.py": "13eeb00198e22d15489c0045c6b5a8a9d6253bfb7ecd584af1735f367683cb32",
+    "app.py": "65f2bb3b9ca1833f9e425ce1922581542e7c4ea7df32fa08a20a6327d1da27b4"
+  }
+}

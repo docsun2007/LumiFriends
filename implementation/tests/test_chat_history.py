@@ -157,9 +157,9 @@ class ChatHistory(unittest.TestCase):
         self.chat.add_local_message('你好', 'penguin')
         backup = self.root/'backup.json'
         self.store.export(backup)
-        data = json.loads(backup.read_text())
+        data = json.loads(backup.read_text(encoding='utf-8'))
         data['entries'][0]['role'] = 'system'
-        backup.write_text(json.dumps(data))
+        backup.write_text(json.dumps(data), encoding='utf-8')
         with self.assertRaises(ValueError):
             Store.read_backup(backup)
 
