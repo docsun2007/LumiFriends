@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/docsun2007/LumiFriends/releases/tag/v1.1.1"><strong>下载 Windows 预览版</strong></a>
+  <a href="https://github.com/docsun2007/LumiFriends/releases/tag/v1.1.2"><strong>下载 Windows 预览版</strong></a>
   · <a href="implementation/用户说明.md">中文使用说明</a>
   · <a href="implementation/reports/1.1.1-验收报告.md">验收报告</a>
 </p>
@@ -18,16 +18,20 @@ Lumi & Friends — Nori、Milo、Sora 与 Lumi 四位 Windows 桌面伙伴，支
 
 | 版本 | 启动方式 |
 | --- | --- |
-| [Windows x64 安装版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Setup-1.1.1.exe) | 双击安装程序。从开始菜单启动，或在安装时选择创建桌面快捷方式。 |
-| [Windows x64 便携版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.1-downloads/LumiFriends-Portable-1.1.1-win-x64.zip) | 解压整个 ZIP，进入 `LumiFriends` 文件夹，双击 `LumiFriends.exe`。保留旁边的 `_internal` 文件夹。 |
+| [Windows x64 安装版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.2-downloads/LumiFriends-Setup-1.1.2.exe) | 双击安装程序。从开始菜单启动，或在安装时选择创建桌面快捷方式。 |
+| [Windows x64 便携版](https://raw.githubusercontent.com/docsun2007/LumiFriends/refs/tags/v1.1.2-downloads/LumiFriends-Portable-1.1.2-win-x64.zip) | 解压整个 ZIP，进入 `LumiFriends` 文件夹，双击 `LumiFriends.exe`。保留旁边的 `_internal` 文件夹。 |
 
-[全部下载文件与校验值](https://github.com/docsun2007/LumiFriends/tree/v1.1.1-downloads) · [更新记录](CHANGELOG.md)
+[全部下载文件与校验值](https://github.com/docsun2007/LumiFriends/tree/v1.1.2-downloads) · [更新记录](CHANGELOG.md)
 
-**当前版本 1.1.1**，双击聊天、悬停快捷按钮、角色主动气泡一起加入；还支持多 AI 配置、聊天提醒与待办、可管理的长期记忆、快捷启动、选中文字处理、语音和桌面文件任务。升级时先从托盘选择“退出程序”，再安装新版或把便携版解压到新文件夹；原有待办、书架、设置和角色选择会继续保留。
+**当前版本 1.1.2**，双击聊天、悬停快捷按钮、角色主动气泡一起加入；还支持多 AI 配置、聊天提醒与待办、可管理的长期记忆、快捷启动、选中文字处理、语音和桌面文件任务。升级时先从托盘选择“退出程序”，再安装新版或把便携版解压到新文件夹；原有待办、书架、设置和角色选择会继续保留。
 
 首次启动会显示 **Nori 小企鹅**，并打开城市选择界面。可以点击 **青岛**、**上海**，也可以搜索其他城市；选择后开始查询真实天气。按住角色即可拖动，**双击角色打开聊天小窗**；右键角色或系统托盘图标仍可打开控制中心、切换角色、开始专注。
 
 点 **×** 只隐藏对应窗口，桌宠仍驻留在系统托盘，正在运行的计时会继续。通过托盘或默认快捷键 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> 找回桌宠。要结束进程，在菜单中选 **退出程序**。
+
+## 1.1.2：修复缩放下的快捷按钮点击
+
+修复 Windows 显示缩放为 125%、150% 等比例时，六个悬停按钮能看到却点不开的问题。保留系统缩放和原有字体，无需重新配置 AI。[专项验证](implementation/reports/1.1.2-修复报告.md)。
 
 ## 1.1.1：把日常使用的边界补齐
 

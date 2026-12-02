@@ -1,0 +1,43 @@
+{
+  "columns": [
+    "penguin",
+    "otter",
+    "dragon",
+    "lumi"
+  ],
+  "rows": [
+    {
+      "label": "无帽饰",
+      "hat": "none"
+    },
+    {
+      "label": "睡帽",
+      "hat": "sleep_cap"
+    },
+    {
+      "label": "庆祝帽",
+      "hat": "party_hat"
+    },
+    {
+      "label": "秋叶",
+      "hat": "autumn_leaf"
+    },
+    {
+      "label": "雪花",
+      "hat": "snowflake"
+    },
+    {
+      "label": "春花",
+      "hat": "spring"
+    },
+    {
+      "label": "小太阳",
+      "hat": "sun"
+    },
+    {
+      "label": "陪伴星徽",
+      "hat": "growth_star"
+    }
+  ],
+  "screenshot_kind": "Qt source render contact sheet; static art presence only"
+}

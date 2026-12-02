@@ -266,9 +266,22 @@ class QuickMenu(QWidget):
             from ctypes import wintypes
             msg = wintypes.MSG.from_address(int(message))
             if msg.message == 0x0084:  # WM_NCHITTEST
-                point = QPoint(ctypes.c_short(msg.lParam & 0xffff).value,
-                               ctypes.c_short((msg.lParam >> 16) & 0xffff).value)
-                if not self.mask().contains(self.mapFromGlobal(point)):
+                # lParam uses native screen pixels; Qt mapFromGlobal expects
+                # device-independent coordinates. Convert in the HWND's own
+                # client space, including Qt's configured scale factor.
+                user = ctypes.WinDLL('user32', use_last_error=True)
+                user.ScreenToClient.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.POINT)]
+                user.GetClientRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
+                point = wintypes.POINT(ctypes.c_short(msg.lParam & 0xffff).value,
+                                       ctypes.c_short((msg.lParam >> 16) & 0xffff).value)
+                bounds = wintypes.RECT()
+                if not (user.ScreenToClient(msg.hwnd, ctypes.byref(point))
+                        and user.GetClientRect(msg.hwnd, ctypes.byref(bounds))
+                        and bounds.right > 0 and bounds.bottom > 0):
+                    return super().nativeEvent(event_type, message)
+                local = QPoint(math.floor(point.x * self.width() / bounds.right),
+                               math.floor(point.y * self.height() / bounds.bottom))
+                if not self.mask().contains(local):
                     return True, -1  # HTTRANSPARENT: next window in this thread
         return super().nativeEvent(event_type, message)
 
